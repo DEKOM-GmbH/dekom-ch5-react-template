@@ -1,22 +1,22 @@
 import { useState, useEffect } from "react";
-import { Progress } from "@heroui/react";
+import { CircularProgress } from "@heroui/react";
 
 interface AnalogSliderProps extends React.PropsWithChildren {
     joinNumber: string;
     children?: React.ReactNode;
     rangeMin?: number;
     rangeMax?: number;
-    invisibleJoinNumber?: string;
+    visibilityJoinNumber?: string;
     disabledJoinNumber?: string;
     debug?: boolean;
 }
 
-export function CrProgressBar(props: AnalogSliderProps) {
+export function CrProgressCircular(props: AnalogSliderProps) {
     // Check optional props and handle
     const rangeMin = props.rangeMin !== undefined ? props.rangeMin : 0;
     const rangeMax = props.rangeMax !== undefined ? props.rangeMax : 65535;
-    const invisibleJoinNumber =
-        props.invisibleJoinNumber !== undefined ? props.invisibleJoinNumber : "";
+    const visibilityJoinNumber =
+        props.visibilityJoinNumber !== undefined ? props.visibilityJoinNumber : "";
     const disabledJoinNumber =
         props.disabledJoinNumber !== undefined ? props.disabledJoinNumber : "";
     const debug = props.debug !== undefined ? props.debug : false;
@@ -37,12 +37,12 @@ export function CrProgressBar(props: AnalogSliderProps) {
         let invisibleSubscribe = "";
         let disabledSubscribe = "";
 
-        // If invisibleJoinNumber or disabledJoinNumber not provided, skip subscribing
-        if (props.invisibleJoinNumber == "") return;
+        // If visibilityJoinNumber or disabledJoinNumber not provided, skip subscribing
+        if (props.visibilityJoinNumber == "") return;
         else
             invisibleSubscribe = window.CrComLib.subscribeState(
                 "boolean",
-                invisibleJoinNumber,
+                visibilityJoinNumber,
                 (value: boolean) => setInvisibleState(value)
             );
 
@@ -62,11 +62,11 @@ export function CrProgressBar(props: AnalogSliderProps) {
                 analogSubscribe
             );
 
-            if (props.invisibleJoinNumber == "") return;
+            if (props.visibilityJoinNumber == "") return;
             else
                 window.CrComLib.unsubscribeState(
                     "boolean",
-                    invisibleJoinNumber,
+                    visibilityJoinNumber,
                     invisibleSubscribe
                 );
 
@@ -88,7 +88,7 @@ export function CrProgressBar(props: AnalogSliderProps) {
 
     return (
         <>
-            <Progress
+            <CircularProgress
                 aria-label="Crestron Progressbar"
                 label={props.children}
                 size="lg"

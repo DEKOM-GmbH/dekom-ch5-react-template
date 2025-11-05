@@ -36,9 +36,11 @@ interface DigitalButtonProps extends React.PropsWithChildren {
     joinNumber: string;
     joinNumberFb?: string;
     muteType?: MuteButtonType;
-    invisibleJoinNumber?: string;
+    visibilityJoinNumber?: string;
     disabledJoinNumber?: string;
     loadingJoinNumber?: string;
+    isIconOnly?: boolean,
+    className?: string,
     debug?: boolean;
 }
 
@@ -48,12 +50,14 @@ export function CrButton(props: DigitalButtonProps) {
         props.muteType !== undefined ? props.muteType : MuteButtonType.None;
     const joinNumberFb =
         props.joinNumberFb !== undefined ? props.joinNumberFb : props.joinNumber;
-    const invisibleJoinNumber =
-        props.invisibleJoinNumber !== undefined ? props.invisibleJoinNumber : "";
+    const visibilityJoinNumber =
+        props.visibilityJoinNumber !== undefined ? props.visibilityJoinNumber : "";
     const disabledJoinNumber =
         props.disabledJoinNumber !== undefined ? props.disabledJoinNumber : "";
     const loadingJoinNumber =
         props.loadingJoinNumber !== undefined ? props.loadingJoinNumber : "";
+    const isIconOnly = props.isIconOnly !== undefined ? props.isIconOnly : false;
+    const className = props.className !== undefined ? props.className : "";
     const debug = props.debug !== undefined ? props.debug : false;
 
     // Declare variable and its setter method with default value
@@ -73,12 +77,12 @@ export function CrButton(props: DigitalButtonProps) {
         let disabledSubscribe = "";
         let loadingSubscribe = "";
 
-        // If invisibleJoinNumber or disabledJoinNumber or loadingJoinNumber not provided, skip subscribing
-        if (props.invisibleJoinNumber == "") return;
+        // If visibilityJoinNumber or disabledJoinNumber or loadingJoinNumber not provided, skip subscribing
+        if (props.visibilityJoinNumber == "") return;
         else
             invisibleSubscribe = window.CrComLib.subscribeState(
                 "boolean",
-                invisibleJoinNumber,
+                visibilityJoinNumber,
                 (value: boolean) => setInvisibleState(value)
             );
 
@@ -106,11 +110,11 @@ export function CrButton(props: DigitalButtonProps) {
                 digitalSubscribe
             );
 
-            if (props.invisibleJoinNumber == "") return;
+            if (props.visibilityJoinNumber == "") return;
             else
                 window.CrComLib.unsubscribeState(
                     "boolean",
-                    invisibleJoinNumber,
+                    visibilityJoinNumber,
                     invisibleSubscribe
                 );
 
@@ -144,9 +148,10 @@ export function CrButton(props: DigitalButtonProps) {
             color={`${digitalState ? (muteType === MuteButtonType.None ? "secondary" : "danger") : "primary"}`}
             isDisabled={disabledState}
             isLoading={loadingState}
-            className={`m-2 ${invisibleState ? "invisible" : ""}`}
+            className={`m-2 ${invisibleState ? "invisible" : ""} ${className !== "" ? className : ""}`}
             onPressStart={() => sendDigitalHigh(props.joinNumber)}
             onPressEnd={() => sendDigitalLow(props.joinNumber)}
+            isIconOnly={isIconOnly}
         >
             {iconDisplay(digitalState, muteType)}
             {props.children}

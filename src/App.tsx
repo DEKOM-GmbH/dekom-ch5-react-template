@@ -4,11 +4,13 @@ import "./assets/css/App.css"; // Your CSS
 import { useMemo } from "react";
 import useWebXPanel from "./hooks/useWebXPanel";
 import { HeroUIProvider, ToastProvider } from '@heroui/react'
-import NavigationBar from "./components/Navbar";
-import BottomNavigationBar from "./components/BottomNavbar";
-import PageMain from "./components/PageMain";
 import { useNavigate, useHref, Routes, Route } from "react-router";
-import { CrProgressBar } from "./components/ProgressBar";
+import { CrProgressBar } from "./components/CrProgressBar";
+import PageStart from "./pages/PageStart";
+import PageMain from "./pages/PageMain";
+import ContentMain from "./pages/ContentMain";
+import CrPageRouter from "./components/CrPageRouter";
+import CrToastSpawner from "./components/CrToastSpawner";
 
 // Initialize eruda for panel/app debugging capabilities (in dev mode only)
 if (import.meta.env.VITE_APP_ENV === "development") {
@@ -37,14 +39,18 @@ function App() {
   return (
     <HeroUIProvider navigate={navigate} useHref={useHref}>
       <ToastProvider />
-      <NavigationBar />
+      
+      <CrPageRouter />
+      <CrToastSpawner />
 
       <Routes>
-        <Route path="/" element={<PageMain />} />
-        <Route path="hello" element={<CrProgressBar joinNumber="1"/>} />
+        <Route path="/" element={<PageStart />} />
+        <Route path="/main" element={<PageMain/>}>
+          <Route index element={<ContentMain />} />
+          <Route path="/main/audio" element={<CrProgressBar joinNumber="1"/>} />
+        </Route>
       </Routes>
 
-      <BottomNavigationBar />
     </HeroUIProvider>
   );
 }

@@ -1,22 +1,41 @@
 import { useState, useEffect } from "react";
-import { CircularProgress } from "@heroui/react";
+import { MuteButtonType } from "../assets/variables/enums";
+import { Slider } from "@heroui/react";
+
+function sendAnalogChange(joinNumber: string, value: number | number[]) {
+
+    window.CrComLib.publishEvent("number", joinNumber, value);
+}
+
+function formatAsPercentSimple(value: number, decimalPlaces: number = 0): string {
+    const percentage = (value * 100).toFixed(decimalPlaces);
+    return `${percentage}%`;
+}
 
 interface AnalogSliderProps extends React.PropsWithChildren {
     joinNumber: string;
+    joinNumberFb?: string;
+    orientation?: "vertical" | "horizontal";
     children?: React.ReactNode;
     rangeMin?: number;
     rangeMax?: number;
-    invisibleJoinNumber?: string;
+    step?: number;
+    muteType?: MuteButtonType;
+    visibilityJoinNumber?: string;
     disabledJoinNumber?: string;
     debug?: boolean;
 }
 
-export function CrProgressCircular(props: AnalogSliderProps) {
+export function CrSlider(props: AnalogSliderProps) {
     // Check optional props and handle
+    const orientation = props.orientation !== undefined ? props.orientation : "vertical"
     const rangeMin = props.rangeMin !== undefined ? props.rangeMin : 0;
     const rangeMax = props.rangeMax !== undefined ? props.rangeMax : 65535;
-    const invisibleJoinNumber =
-        props.invisibleJoinNumber !== undefined ? props.invisibleJoinNumber : "";
+    const step = props.step !== undefined ? props.step : 1;
+    const joinNumberFb =
+        props.joinNumberFb !== undefined ? props.joinNumberFb : props.joinNumber;
+    const visibilityJoinNumber =
+        props.visibilityJoinNumber !== undefined ? props.visibilityJoinNumber : "";
     const disabledJoinNumber =
         props.disabledJoinNumber !== undefined ? props.disabledJoinNumber : "";
     const debug = props.debug !== undefined ? props.debug : false;
@@ -30,19 +49,18 @@ export function CrProgressCircular(props: AnalogSliderProps) {
         // Subscribe to changes from control processor
         const analogSubscribe = window.CrComLib.subscribeState(
             "number",
-            props.joinNumber,
+            joinNumberFb,
             (value: number) => setAnalogState(value)
         );
-
         let invisibleSubscribe = "";
         let disabledSubscribe = "";
 
-        // If invisibleJoinNumber or disabledJoinNumber not provided, skip subscribing
-        if (props.invisibleJoinNumber == "") return;
+        // If visibilityJoinNumber or disabledJoinNumber not provided, skip subscribing
+        if (props.visibilityJoinNumber == "") return;
         else
             invisibleSubscribe = window.CrComLib.subscribeState(
                 "boolean",
-                invisibleJoinNumber,
+                visibilityJoinNumber,
                 (value: boolean) => setInvisibleState(value)
             );
 
@@ -58,15 +76,15 @@ export function CrProgressCircular(props: AnalogSliderProps) {
         return () => {
             window.CrComLib.unsubscribeState(
                 "number",
-                props.joinNumber,
+                joinNumberFb,
                 analogSubscribe
             );
 
-            if (props.invisibleJoinNumber == "") return;
+            if (props.visibilityJoinNumber == "") return;
             else
                 window.CrComLib.unsubscribeState(
                     "boolean",
-                    invisibleJoinNumber,
+                    visibilityJoinNumber,
                     invisibleSubscribe
                 );
 
@@ -82,22 +100,28 @@ export function CrProgressCircular(props: AnalogSliderProps) {
 
     if (debug) {
         console.log(
-            `Progress bar change with join number ${props.joinNumber} and program state is ${analogState}.`
+            `Slider change with join number ${props.joinNumber} and program state is ${analogState}.`
         );
     }
 
     return (
         <>
-            <CircularProgress
-                aria-label="Crestron Progressbar"
+            <Slider
+                aria-label="Crestron Slider"
                 label={props.children}
                 size="lg"
-                showValueLabel={true}
+                showTooltip={true}
+                hideValue={true}
                 minValue={rangeMin}
                 maxValue={rangeMax}
-                className={`m-4 ${invisibleState ? "invisible" : ""} ${disabledState ? "disabled" : ""}`}
+                step={step}
+                orientation={orientation}
+                className={`m-4 ${invisibleState ? "invisible" : ""} ${disabledState ? "disabled" : ""} ${orientation === "horizontal" ? "" : "h-[348px] w-[60px]"}`}
                 isDisabled={disabledState}
                 value={analogState}
+                getValue={(analogState) => formatAsPercentSimple(parseInt(analogState.toString()) / rangeMax)}
+                getTooltipValue={(analogState) => formatAsPercentSimple(parseInt(analogState.toString()) / rangeMax)}
+                onChange={(e) => sendAnalogChange(props.joinNumber, e)}
             />
             {debug === true ? analogState : ""}
         </>
