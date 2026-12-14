@@ -12,7 +12,7 @@ import {
 
 export const showcaseJoinMap = defineJoinMap({
   /** Sidebar: one request join per gallery page */
-  navigation: digitalJoinRange({ first: 2980, count: 11 }),
+  navigation: digitalJoinRange({ first: 2980, count: 12 }),
 
   /**
    * Tabs of the demo room pages. The main tabs follow the DEKOM convention
@@ -27,6 +27,19 @@ export const showcaseJoinMap = defineJoinMap({
     simulation: digitalJoin(2973),
     videoMatrix: digitalJoin(2974),
     audioMatrix: digitalJoin(2975),
+  },
+
+  /** Courtroom gallery page: attendance, start wizard, public / private display */
+  courtroom: {
+    /** One toggle per seat on the seating plan, feedback on the same join */
+    seats: digitalJoinRange({ first: 2461, count: 9 }),
+    /** Press: start the system (last wizard step); feedback: system running */
+    startSystem: digitalJoin(2471),
+    systemRunning: digitalJoin(2472),
+    stopSystem: digitalJoin(2473),
+    /** Evidence on the gallery display (asks first) and on the bench display */
+    showOnPublicDisplay: digitalJoin(2481),
+    showOnBenchDisplay: digitalJoin(2482),
   },
 
   /** Admin video matrix: crosspoint for output o (0-4) and input i (0-6) is 2851 + o * 10 + i */
@@ -67,6 +80,8 @@ export const showcaseJoinMap = defineJoinMap({
     floorIsOff: digitalJoin(2052),
     projectorPower: digitalJoin(2061),
     projectorWarmup: analogJoin(2061),
+    /** One analog join, one value per button: 1 HDMI 1, 2 HDMI 2, 3 DisplayPort, 4 Stream */
+    displayInput: analogJoin(2071),
   },
 
   audio: {
@@ -158,6 +173,7 @@ export const showcaseJoinMap = defineJoinMap({
 
   inputs: {
     pinAccepted: digitalJoin(2801),
+    processorPin: serialJoin(2803),
     roomName: serialJoin(2801),
     language: analogJoin(2801),
     signage: serialJoin(2802),

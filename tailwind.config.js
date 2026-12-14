@@ -1,5 +1,6 @@
 import { heroui } from "@heroui/react";
 import colors from "tailwindcss/colors";
+import plugin from "tailwindcss/plugin";
 
 // Fractions of the screen used for touch panel layouts (e.g. w-3/8, h-7/8, w-5/16)
 const fractions = Object.fromEntries(
@@ -44,6 +45,61 @@ function brandColor(hex, foreground = "#ffffff") {
   };
 }
 
+// Dark mode: the stone scale is the panel's neutral color (page background,
+// bars, secondary text). It reads from CSS variables that flip under .dark,
+// so bg-stone-100 is a light page in light mode and a dark page in dark mode,
+// and no page needs dark: classes. Anything that must stay dark in both modes
+// (overlays, a mixing console) uses black or zinc instead.
+const stoneShades = [
+  "50",
+  "100",
+  "200",
+  "300",
+  "400",
+  "500",
+  "600",
+  "700",
+  "800",
+  "900",
+  "950",
+];
+const darkStoneShade = {
+  50: "950",
+  100: "900",
+  200: "800",
+  300: "700",
+  400: "600",
+  // Secondary text stays readable on the dark page
+  500: "400",
+  600: "400",
+  700: "300",
+  800: "200",
+  900: "100",
+  950: "50",
+};
+const hexToRgbChannels = (hex) =>
+  [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)).join(" ");
+const stoneVariables = (shadeFor) =>
+  Object.fromEntries(
+    stoneShades.map((shade) => [
+      `--stone-${shade}`,
+      hexToRgbChannels(colors.stone[shadeFor(shade)]),
+    ]),
+  );
+const switchingStone = plugin(({ addBase }) =>
+  addBase({
+    ":root": stoneVariables((shade) => shade),
+    ".dark": stoneVariables((shade) => darkStoneShade[shade]),
+  }),
+);
+
+// Per project: change the brand colors here (used by the light and the dark theme)
+const brandColors = {
+  primary: brandColor("#c44700"),
+  secondary: brandColor("#009999"),
+  danger: brandColor("#d4021d"),
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -56,20 +112,34 @@ export default {
     extend: {
       width: fractions,
       height: fractions,
+      colors: {
+        stone: Object.fromEntries(
+          stoneShades.map((shade) => [
+            shade,
+            `rgb(var(--stone-${shade}) / <alpha-value>)`,
+          ]),
+        ),
+      },
     },
   },
   darkMode: "class",
   plugins: [
+    switchingStone,
     heroui({
       themes: {
-        // Per project: change the brand colors here
         light: {
           colors: {
             background: { DEFAULT: colors.stone[300] },
             default: { DEFAULT: colors.stone[200] },
-            primary: brandColor("#c44700"),
-            secondary: brandColor("#009999"),
-            danger: brandColor("#d4021d"),
+            ...brandColors,
+          },
+        },
+        // Used when the panel is switched to dark (config.ts → ui.theme, or the top bar toggle)
+        dark: {
+          colors: {
+            background: { DEFAULT: colors.stone[950] },
+            default: { DEFAULT: colors.stone[700] },
+            ...brandColors,
           },
         },
       },

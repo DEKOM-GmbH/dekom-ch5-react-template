@@ -1,0 +1,45 @@
+/* Small looping animations for live states. Plain CSS, so they run on old panel Chromium. */
+
+.equalizer-bar {
+  transform-origin: bottom;
+  animation: equalizer-bounce 0.9s ease-in-out infinite;
+}
+@keyframes equalizer-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.typing-dot {
+  animation: typing-blink 1.2s ease-in-out infinite;
+}
+@keyframes typing-blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-25%);
+  }
+}
+
+.signal-wave {
+  animation: signal-ripple 1.8s ease-out infinite;
+}
+@keyframes signal-ripple {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}

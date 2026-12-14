@@ -74,7 +74,7 @@ export function CrDirectionPad({
           join={centerJoin}
           isDisabled={isDisabled}
           radius="full"
-          className="col-start-2 row-start-2 size-16 min-w-0 bg-white shadow"
+          className="col-start-2 row-start-2 size-16 min-w-0 bg-content1 shadow"
         >
           {centerLabel}
         </CrButton>

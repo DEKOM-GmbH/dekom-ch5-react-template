@@ -22,7 +22,7 @@ export function DevelopmentBadge() {
   return (
     <div
       title={connection.environmentReason}
-      className="pointer-events-none fixed bottom-1 left-1 z-[200] flex items-center gap-1.5 rounded-full bg-stone-900/80 px-2.5 py-0.5 font-mono text-[11px] text-white"
+      className="pointer-events-none fixed bottom-1 left-1 z-[200] flex items-center gap-1.5 rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[11px] text-white"
     >
       <span className={`size-2 rounded-full ${statusColor}`} />
       {text}

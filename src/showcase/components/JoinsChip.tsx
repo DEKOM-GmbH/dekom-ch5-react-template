@@ -63,7 +63,7 @@ export function JoinsChip({ joins, code }: JoinsChipProps) {
         )}
         {code && (
           <>
-            <pre className="max-h-64 overflow-auto rounded-lg bg-stone-900 p-3 text-xs leading-relaxed text-stone-100">
+            <pre className="max-h-64 overflow-auto rounded-lg bg-zinc-900 p-3 text-xs leading-relaxed text-zinc-100">
               {code.trim()}
             </pre>
             <Button

@@ -1,3 +1,5 @@
+import type { Theme } from "../theme";
+
 export interface XPanelEnvironment {
   /** Processor IP or host name */
   host: string;
@@ -26,12 +28,21 @@ export interface ProjectConfig {
     development: Record<string, XPanelEnvironment>;
   };
   admin: {
-    /** PIN for the admin pages, checked on the panel */
+    /**
+     * PIN for the admin pages, checked on the panel. When the processor sends
+     * a PIN on joinMap.admin.processorPin, that one wins and this is the fallback.
+     */
     pin: string;
+    /** Close the PIN dialog after this many seconds without a key press (0 = never) */
+    pinDialogTimeoutSeconds: number;
   };
   ui: {
     /** Root font size in px; scales every rem-based size */
     rootFontSize: number;
+    /** Design on the first start. A panel keeps what it was switched to last. */
+    theme: Theme;
+    /** Show the light / dark switch in the top bar */
+    showThemeToggle: boolean;
   };
 }
 
@@ -55,6 +66,9 @@ export const defineProjectConfig = (config: ProjectConfig): ProjectConfig => {
         );
       }
     }
+  }
+  if (config.admin.pinDialogTimeoutSeconds < 0) {
+    problems.push("admin.pinDialogTimeoutSeconds must be 0 or more");
   }
   if (!/^\d+$/.test(config.admin.pin)) {
     problems.push("admin.pin must contain digits only");

@@ -12,11 +12,11 @@ export function FullScreenMessage({
     <div
       role="alertdialog"
       aria-live="assertive"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-stone-900/85 text-center text-white backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-black/85 text-center text-white backdrop-blur-sm"
     >
       <Spinner size="lg" color="white" />
       <p className="text-2xl font-semibold">{title}</p>
-      <p className="max-w-xl text-base text-stone-300">{hint}</p>
+      <p className="max-w-xl text-base text-white/70">{hint}</p>
     </div>
   );
 }

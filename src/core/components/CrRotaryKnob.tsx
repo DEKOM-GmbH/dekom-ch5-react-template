@@ -130,7 +130,7 @@ export function CrRotaryKnob({
           cx={center}
           cy={center}
           r={32}
-          className={`fill-white stroke-default-200 ${isDragging ? "drop-shadow-lg" : "drop-shadow"}`}
+          className={`fill-content1 stroke-default-200 ${isDragging ? "drop-shadow-lg" : "drop-shadow"}`}
           strokeWidth={1}
         />
         <circle

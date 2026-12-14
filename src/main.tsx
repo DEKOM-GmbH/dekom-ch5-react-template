@@ -3,9 +3,11 @@ import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router";
 import App from "./App.tsx";
 import { projectConfig } from "./config";
+import { startTheme } from "./core/theme";
 import { startWebXPanel } from "./core/xpanel";
 
 document.documentElement.style.fontSize = `${projectConfig.ui.rootFontSize}px`;
+startTheme(projectConfig.ui.theme);
 
 // npm run dev:emu: run the whole UI against the CrComLib emulator, no processor needed.
 // The import is behind a build-time constant, so panel builds don't contain the emulator.
@@ -36,7 +38,7 @@ startWebXPanel(projectConfig.xpanel);
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <MemoryRouter>
-      <main className="overflow-clip">
+      <main className="overflow-clip bg-background text-foreground">
         <App />
       </main>
     </MemoryRouter>

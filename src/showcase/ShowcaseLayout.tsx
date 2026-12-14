@@ -17,7 +17,7 @@ export default function ShowcaseLayout() {
     <div className="flex h-screen w-screen flex-col bg-stone-100">
       <NavbarTop />
       <div className="flex min-h-0 flex-1">
-        <nav className="flex w-52 shrink-0 flex-col gap-1 overflow-y-auto border-r border-stone-200 bg-white p-3">
+        <nav className="flex w-52 shrink-0 flex-col gap-1 overflow-y-auto border-r border-stone-200 bg-content1 p-3">
           <span className="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-stone-400">
             Galerie
           </span>

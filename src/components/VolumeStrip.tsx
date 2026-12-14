@@ -7,7 +7,7 @@ export default function VolumeStrip() {
   const { audio } = joinMap;
 
   return (
-    <aside className="flex w-28 flex-col items-center gap-4 border-l border-stone-200 bg-white py-6">
+    <aside className="flex w-28 flex-col items-center gap-4 border-l border-stone-200 bg-content1 py-6">
       <span className="text-sm font-medium text-stone-500">
         {strings.volumeStrip.label}
       </span>

@@ -87,12 +87,17 @@ export default function ShowcaseInputs() {
     >
       <ShowcaseSection
         title="PIN-Abfrage"
-        description="Derselbe Dialog wie für die Admin-Seite. Hier ist die PIN 1111; richtig pulst einen Join."
-        joins={{ "PIN richtig": inputs.pinAccepted }}
+        description="Derselbe Dialog wie für die Admin-Seite. Der Prozessor schickt hier die PIN 2468; ohne sie gilt die PIN aus config.ts. Nach 15 s ohne Eingabe schließt er sich."
+        joins={{
+          "PIN vom Prozessor": inputs.processorPin,
+          "PIN richtig": inputs.pinAccepted,
+        }}
         code={`<AdminPinDialog
   isOpen={isOpen}
   onOpenChange={setOpen}
-  pin={projectConfig.admin.pin}
+  fallbackPin={projectConfig.admin.pin}
+  processorPinJoin={joinMap.admin.processorPin}
+  timeoutSeconds={projectConfig.admin.pinDialogTimeoutSeconds}
   enterAdminJoin={joinMap.admin.enter}
 />`}
       >
@@ -105,7 +110,9 @@ export default function ShowcaseInputs() {
         <AdminPinDialog
           isOpen={isPinOpen}
           onOpenChange={setPinOpen}
-          pin="1111"
+          fallbackPin="1111"
+          processorPinJoin={inputs.processorPin}
+          timeoutSeconds={15}
           enterAdminJoin={inputs.pinAccepted}
         />
       </ShowcaseSection>

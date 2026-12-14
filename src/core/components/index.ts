@@ -21,3 +21,5 @@ export {
   OnScreenKeyboard,
   type OnScreenKeyboardProps,
 } from "./OnScreenKeyboard";
+export { CrAnalogButton, type CrAnalogButtonProps } from "./CrAnalogButton";
+export { CrConfirmButton, type CrConfirmButtonProps } from "./CrConfirmButton";

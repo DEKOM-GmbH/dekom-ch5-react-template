@@ -2,6 +2,7 @@ import { CircularProgress } from "@heroui/react";
 import { ProjectorIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
+  CrAnalogButton,
   CrButton,
   CrHoldToConfirmButton,
   CrMuteButton,
@@ -14,6 +15,7 @@ import { showcaseJoinMap } from "../showcaseJoins";
 const { buttons } = showcaseJoinMap;
 const sceneNames = ["Präsentation", "Video", "Diskussion", "Pause"];
 const variants = ["solid", "bordered", "flat", "faded", "shadow"] as const;
+const displayInputs = ["HDMI 1", "HDMI 2", "DisplayPort", "Stream"];
 
 /** A button with a live status ring: power state plus warm-up progress around it */
 function ProjectorPowerButton() {
@@ -223,6 +225,28 @@ export default function ShowcaseButtons() {
         bodyClassName="items-center"
       >
         <ProjectorPowerButton />
+      </ShowcaseSection>
+
+      <ShowcaseSection
+        title="Ein Analog-Join, ein Wert pro Button"
+        description="Eingangswahl, Layout, Sprache: jeder Button sendet seinen Wert, aktiv ist der, dessen Wert zurückkommt. Spart einen Digital-Join pro Auswahl."
+        joins={{ "Wert + Feedback": buttons.displayInput }}
+        code={`<CrAnalogButton join={joinMap.display.input} value={2}>
+  HDMI 2
+</CrAnalogButton>`}
+        bodyClassName="grid grid-cols-4 gap-3"
+      >
+        {displayInputs.map((label, index) => (
+          <CrAnalogButton
+            key={label}
+            join={buttons.displayInput}
+            value={index + 1}
+            size="lg"
+            className="h-16 min-w-0 px-2"
+          >
+            {label}
+          </CrAnalogButton>
+        ))}
       </ShowcaseSection>
     </ShowcasePage>
   );

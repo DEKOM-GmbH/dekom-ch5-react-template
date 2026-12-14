@@ -19,6 +19,7 @@ import { CrSerialText } from "../core/components";
 import { sendJoin } from "../core/joins";
 import { AdminPinDialog, ShutdownDialog } from "../core/overlays";
 import { findRouteForPath, routeSection } from "../core/router";
+import { ThemeToggleButton } from "../core/theme";
 import { XPanelIpIdPicker } from "../core/xpanel";
 import { joinMap } from "../joins";
 import { pageRoutes } from "../routes";
@@ -59,6 +60,11 @@ export default function NavbarTop() {
         <NavbarItem>
           <XPanelIpIdPicker />
         </NavbarItem>
+        {projectConfig.ui.showThemeToggle && (
+          <NavbarItem>
+            <ThemeToggleButton />
+          </NavbarItem>
+        )}
         <NavbarItem>
           {isAdminSection ? (
             <Button
@@ -100,7 +106,9 @@ export default function NavbarTop() {
       <AdminPinDialog
         isOpen={isAdminPinOpen}
         onOpenChange={setAdminPinOpen}
-        pin={projectConfig.admin.pin}
+        fallbackPin={projectConfig.admin.pin}
+        processorPinJoin={joinMap.admin.processorPin}
+        timeoutSeconds={projectConfig.admin.pinDialogTimeoutSeconds}
         enterAdminJoin={joinMap.admin.enter}
       />
     </Navbar>

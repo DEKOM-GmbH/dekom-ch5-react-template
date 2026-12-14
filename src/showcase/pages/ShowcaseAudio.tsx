@@ -50,7 +50,7 @@ export default function ShowcaseAudio() {
   </div>
 ))}`}
       >
-        <div className="flex justify-between gap-2 rounded-xl bg-stone-900 p-4 text-stone-100">
+        <div className="flex justify-between gap-2 rounded-xl bg-zinc-900 p-4 text-zinc-100">
           {audio.channelFaders.map((fader, index) => (
             <div
               key={fader.name}
@@ -74,7 +74,7 @@ export default function ShowcaseAudio() {
                   showTooltip={false}
                   hideValue
                   color="foreground"
-                  classNames={{ track: "bg-stone-700" }}
+                  classNames={{ track: "bg-zinc-700" }}
                 />
               </div>
               <CrMuteButton
@@ -84,7 +84,7 @@ export default function ShowcaseAudio() {
               />
             </div>
           ))}
-          <div className="mx-2 w-px bg-stone-700" />
+          <div className="mx-2 w-px bg-zinc-700" />
           <div className="flex w-36 flex-col items-center gap-3">
             <span className="h-5 text-sm font-semibold">Master</span>
             <div className="flex h-56 gap-3">
@@ -104,7 +104,7 @@ export default function ShowcaseAudio() {
                 orientation="vertical"
                 getTooltipValue={(value) => formatDecibel(Number(value))}
                 color="primary"
-                classNames={{ track: "bg-stone-700" }}
+                classNames={{ track: "bg-zinc-700" }}
               />
             </div>
             <CrMuteButton
