@@ -1,10 +1,11 @@
 // The showcase has two parts:
 // - a demo room: extra main and admin pages that behave like a real DEKOM panel
-//   (Videokonferenz 300, Kamera 400, Raum 500, admin 1100-1300)
+//   (Videokonferenz 300, Kamera 400, Raum 500, admin 1100-1500)
 // - the component gallery, numbered 2000-2100, reached through the "Galerie" tab
 // `npm run new-project` deletes the whole src/showcase folder and the lines
 // marked "showcase" in src/routes.ts, src/App.tsx and src/emulatorScenario.ts.
 import {
+  AudioWave01Icon,
   CallIcon,
   Camera01Icon,
   CircleArrowReload01Icon,
@@ -26,9 +27,11 @@ import {
 import type { IconSvgElement } from "@hugeicons/react";
 import type { ComponentType } from "react";
 import type { PageRoute } from "../core/router";
+import DemoAdminAudioMatrix from "./demoRoom/DemoAdminAudioMatrix";
 import DemoAdminMedia from "./demoRoom/DemoAdminMedia";
 import DemoAdminRoomSetup from "./demoRoom/DemoAdminRoomSetup";
 import DemoAdminSimulation from "./demoRoom/DemoAdminSimulation";
+import DemoAdminVideoMatrix from "./demoRoom/DemoAdminVideoMatrix";
 import DemoCamera from "./demoRoom/DemoCamera";
 import DemoConference from "./demoRoom/DemoConference";
 import DemoRoom from "./demoRoom/DemoRoom";
@@ -146,7 +149,9 @@ export const demoPageNumbers = {
   room: 500,
   roomSetup: 1100,
   mediaTechnology: 1200,
-  simulation: 1300,
+  videoMatrix: 1300,
+  audioMatrix: 1400,
+  simulation: 1500,
 } as const;
 
 const { demoNavigation } = showcaseJoinMap;
@@ -199,7 +204,7 @@ export const showcaseRoutes = {
       section: "admin",
       page: DemoAdminRoomSetup,
       navigation: {
-        label: "Raumkonfiguration",
+        label: "Räume",
         requestJoin: demoNavigation.roomSetup,
         icon: Settings02Icon,
       },
@@ -214,6 +219,30 @@ export const showcaseRoutes = {
         label: "Medientechnik",
         requestJoin: demoNavigation.mediaTechnology,
         icon: Tv02Icon,
+      },
+    },
+    {
+      pageNumber: demoPageNumbers.videoMatrix,
+      path: "/admin/video-matrix",
+      layout: "main",
+      section: "admin",
+      page: DemoAdminVideoMatrix,
+      navigation: {
+        label: "Videomatrix",
+        requestJoin: demoNavigation.videoMatrix,
+        icon: GridTableIcon,
+      },
+    },
+    {
+      pageNumber: demoPageNumbers.audioMatrix,
+      path: "/admin/audio-matrix",
+      layout: "main",
+      section: "admin",
+      page: DemoAdminAudioMatrix,
+      navigation: {
+        label: "Audiomatrix",
+        requestJoin: demoNavigation.audioMatrix,
+        icon: AudioWave01Icon,
       },
     },
     {

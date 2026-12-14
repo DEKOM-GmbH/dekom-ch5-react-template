@@ -25,6 +25,19 @@ export const showcaseJoinMap = defineJoinMap({
     roomSetup: digitalJoin(2971),
     mediaTechnology: digitalJoin(2972),
     simulation: digitalJoin(2973),
+    videoMatrix: digitalJoin(2974),
+    audioMatrix: digitalJoin(2975),
+  },
+
+  /** Admin video matrix: crosspoint for output o (0-4) and input i (0-6) is 2851 + o * 10 + i */
+  videoMatrix: {
+    firstCrosspoint: 2851,
+  },
+
+  /** Admin audio matrix: crosspoint for output o (0-3) and input i (0-6) is 2151 + o * 10 + i */
+  audioMatrix: {
+    firstCrosspoint: 2151,
+    outputMutes: digitalJoinRange({ first: 2191, count: 4 }),
   },
 
   /** Teams Room page of the demo room, on top of the conferencing joins */
@@ -166,4 +179,22 @@ export const showcaseJoinMap = defineJoinMap({
 export const matrixCrosspoint = (outputIndex: number, inputIndex: number) =>
   digitalJoin(
     showcaseJoinMap.matrix.firstCrosspoint + outputIndex * 10 + inputIndex,
+  );
+
+/** Crosspoint join of the admin video matrix */
+export const videoMatrixCrosspoint = (
+  outputIndex: number,
+  inputIndex: number,
+) =>
+  digitalJoin(
+    showcaseJoinMap.videoMatrix.firstCrosspoint + outputIndex * 10 + inputIndex,
+  );
+
+/** Crosspoint join of the admin audio matrix */
+export const audioMatrixCrosspoint = (
+  outputIndex: number,
+  inputIndex: number,
+) =>
+  digitalJoin(
+    showcaseJoinMap.audioMatrix.firstCrosspoint + outputIndex * 10 + inputIndex,
   );

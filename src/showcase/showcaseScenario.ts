@@ -30,7 +30,20 @@ import {
 import { analogJoin, digitalJoin, type DigitalJoin } from "../core/joins";
 import { joinMap } from "../joins";
 import { demoPageNumbers, galleryRoutes } from "./showcaseRoutes";
-import { matrixCrosspoint, showcaseJoinMap } from "./showcaseJoins";
+import {
+  audioMatrixCrosspoint,
+  matrixCrosspoint,
+  showcaseJoinMap,
+  videoMatrixCrosspoint,
+} from "./showcaseJoins";
+import {
+  audioInputs,
+  audioOutputs,
+  audioStartRouting,
+  videoInputs,
+  videoOutputs,
+  videoStartRouting,
+} from "./demoRoom/matrixDevices";
 
 const {
   navigation,
@@ -119,6 +132,8 @@ export const showcaseCues: IEmulatorCue[] = [
       [demoNavigation.roomSetup, demoPageNumbers.roomSetup],
       [demoNavigation.mediaTechnology, demoPageNumbers.mediaTechnology],
       [demoNavigation.simulation, demoPageNumbers.simulation],
+      [demoNavigation.videoMatrix, demoPageNumbers.videoMatrix],
+      [demoNavigation.audioMatrix, demoPageNumbers.audioMatrix],
     ] as const
   ).map(([requestJoin, pageNumber]) =>
     onPress(requestJoin, [setAnalog(joinMap.system.currentPage, pageNumber)]),
@@ -136,6 +151,26 @@ export const showcaseCues: IEmulatorCue[] = [
     ...meeting.shareSources.map((sourceJoin) => setDigital(sourceJoin, false)),
   ]),
   ...interlocked(camera.select),
+
+  // ---- Demo room: admin matrices ----
+  // Video: one input per output, the processor interlocks the row
+  ...videoOutputs.flatMap((_, outputIndex) => {
+    const row = videoInputs.map((_, inputIndex) =>
+      videoMatrixCrosspoint(outputIndex, inputIndex),
+    );
+    return row.map((crosspoint) =>
+      onPress(crosspoint, [selectOneDigital(crosspoint, row)]),
+    );
+  }),
+  // Audio: every crosspoint toggles on its own (a mixer)
+  ...toggles(
+    audioOutputs.flatMap((_, outputIndex) =>
+      audioInputs.map((_, inputIndex) =>
+        audioMatrixCrosspoint(outputIndex, inputIndex),
+      ),
+    ),
+  ),
+  ...toggles(showcaseJoinMap.audioMatrix.outputMutes),
 
   // ---- Buttons ----
   onPressAndRelease(buttons.momentary, [followDigital(buttons.momentary)]),
@@ -378,6 +413,14 @@ export const showcaseOnStart: TScenarioOnStart[] = [
   startSerial(room.currentTemperature, "22,4 °C"),
   startDigital(camera.presetRecall[0], true),
   startDigital(camera.select[0], true),
+  ...videoStartRouting.map((inputIndex, outputIndex) =>
+    startDigital(videoMatrixCrosspoint(outputIndex, inputIndex), true),
+  ),
+  ...audioStartRouting.flatMap((inputIndexes, outputIndex) =>
+    inputIndexes.map((inputIndex) =>
+      startDigital(audioMatrixCrosspoint(outputIndex, inputIndex), true),
+    ),
+  ),
   startSerial(meeting.nextTitle, "Projekt-Jour-fixe"),
   startSerial(meeting.nextTime, "Heute, 10:00 – 10:45"),
   startSerial(camera.position, "Preset 1"),

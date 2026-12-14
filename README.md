@@ -148,7 +148,7 @@ Run `npm run dev:emu` and press **System einschalten**: the template behaves lik
 | Raum           | 500  | Light scenes and dimmers, sun protection with live position, climate setpoint knob                                                  |
 | Galerie        | 2000 | The component gallery below                                                                                                         |
 
-Admin (PIN from `src/config.ts`): **Raumkonfiguration** (1100, combine and split two rooms with hold-to-confirm), **Medientechnik** (1200, projector and display power with warm-up and input, projector lift) and **Ereignisse** (1300, trigger a fire alarm, processor restart, "controlled from next door" lock and a processor message, to see how the panel reacts).
+Admin (PIN from `src/config.ts`): **Raumkonfiguration** (1100, combine and split two rooms with hold-to-confirm), **Medientechnik** (1200, projector and display power with warm-up and input, projector lift), **Videomatrix** (1300, one source per output, interlocked rows, "Aus"), **Audiomatrix** (1400, mixer crosspoints with input level meters and output mutes) and **Ereignisse** (1500, trigger a fire alarm, processor restart, "controlled from next door" lock and a processor message, to see how the panel reacts).
 
 **Gallery.** One page per component type, each example with a **Joins** chip showing the joins it uses and code to copy:
 
