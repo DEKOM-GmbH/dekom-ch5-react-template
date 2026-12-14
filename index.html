@@ -1,21 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- An app icon should be provided for PWA support -->
-    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
     <title>DEKOM CH5 React Touchpanel Template</title>
   </head>
-  <body>
-    <!-- Import the XPanel first -->
-    <script src="./index.js"></script>
 
-    <!-- Import CrComLib second -->
+  <body>
+    <!-- Crestron libraries are classic scripts copied next to index.html (see vite.config.ts) -->
+    <!-- 1. WebXPanel first -->
+    <script src="./index.js"></script>
+    <!-- 2. CrComLib second -->
     <script src="./cr-com-lib.js"></script>
 
-    <!-- Rest of the project -->
+    <!-- 3. The app -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

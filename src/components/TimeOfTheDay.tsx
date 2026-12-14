@@ -1,42 +1,46 @@
 import { Component } from "react";
 
 interface Props {
-    locale: string
+  locale: string;
 }
 
 interface State {
-    date: Date;
+  date: Date;
 }
 
 class TimeOfTheDay extends Component<Props, State> {
-    private timerID?: number;
+  private timerID?: number;
 
-    constructor(props: Props) {
-        super(props);
-        this.state = { date: new Date() };
-    }
+  constructor(props: Props) {
+    super(props);
+    this.state = { date: new Date() };
+  }
 
-    componentDidMount() {
-        this.timerID = window.setInterval(() => this.tick(), 1000);
-    }
+  componentDidMount() {
+    this.timerID = window.setInterval(() => this.tick(), 1000);
+  }
 
-    componentWillUnmount() {
-        if (this.timerID) {
-            clearInterval(this.timerID);
-        }
+  componentWillUnmount() {
+    if (this.timerID) {
+      clearInterval(this.timerID);
     }
+  }
 
-    tick() {
-        this.setState({ date: new Date() });
-    }
+  tick() {
+    this.setState({ date: new Date() });
+  }
 
-    render() {
-        return (
-            <>
-                {this.state.date.toLocaleDateString(this.props.locale, { weekday: 'long' })}, {this.state.date.toLocaleDateString(this.props.locale)} {this.state.date.toLocaleTimeString()}
-            </>
-        );
-    }
+  render() {
+    return (
+      <>
+        {this.state.date.toLocaleDateString(this.props.locale, {
+          weekday: "long",
+        })}
+        , {this.state.date.toLocaleDateString(this.props.locale)}{" "}
+        {this.state.date.toLocaleTimeString()}
+      </>
+    );
+  }
 }
 
 export default TimeOfTheDay;

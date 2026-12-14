@@ -1,9 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
-@import "tailwindcss";
-@plugin './hero.ts';
-@source '../../../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
-@custom-variant dark (&:is(.dark *));
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/*
+  Global scale knob: every rem-based Tailwind size follows this value.
+  Typical values in past projects: 16px (XPanel on desktop) to 20px (10" panels).
+*/
 html {
-  font-size: 28px;
+  font-size: 20px;
 }

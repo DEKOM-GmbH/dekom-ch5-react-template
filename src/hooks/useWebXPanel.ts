@@ -9,13 +9,17 @@ type WebXPanelConfig = {
 };
 
 const useWebXPanel = (params: WebXPanelConfig) => {
-  const [isActive, setIsActive] = useState(false);
+  // WebXPanel is only active in a browser, not on a panel or in the Crestron One app
+  const [isActive] = useState(
+    () =>
+      window.WebXPanel.getWebXPanel(!window.WebXPanel.runsInContainerApp())
+        .isActive,
+  );
 
   useEffect(() => {
-    const { WebXPanel, isActive, WebXPanelEvents } =
-      window.WebXPanel.getWebXPanel(!window.WebXPanel.runsInContainerApp());
-
-    setIsActive(isActive);
+    const { WebXPanel, WebXPanelEvents } = window.WebXPanel.getWebXPanel(
+      !window.WebXPanel.runsInContainerApp(),
+    );
 
     const config: Partial<
       ReturnType<typeof window.WebXPanel.getWebXPanel>["WebXPanelConfigParams"]
@@ -31,7 +35,7 @@ const useWebXPanel = (params: WebXPanelConfig) => {
 
       const errorWsListener = ({ detail }: any) => {
         console.log(
-          `WebXPanel websocket connection error: ${JSON.stringify(detail)}`
+          `WebXPanel websocket connection error: ${JSON.stringify(detail)}`,
         );
       };
 
@@ -44,7 +48,7 @@ const useWebXPanel = (params: WebXPanelConfig) => {
 
       const authenticationFailedListener = ({ detail }: any) => {
         console.log(
-          `WebXPanel authentication failed: ${JSON.stringify(detail)}`
+          `WebXPanel authentication failed: ${JSON.stringify(detail)}`,
         );
       };
 
@@ -55,7 +59,7 @@ const useWebXPanel = (params: WebXPanelConfig) => {
 
       const disconnectWsListener = ({ detail }: any) => {
         console.log(
-          `WebXPanel websocket connection lost: ${JSON.stringify(detail)}`
+          `WebXPanel websocket connection lost: ${JSON.stringify(detail)}`,
         );
       };
 
@@ -72,51 +76,51 @@ const useWebXPanel = (params: WebXPanelConfig) => {
       window.addEventListener(WebXPanelEvents.CONNECT_CIP, connectCipListener);
       window.addEventListener(
         WebXPanelEvents.AUTHENTICATION_FAILED,
-        authenticationFailedListener
+        authenticationFailedListener,
       );
       window.addEventListener(
         WebXPanelEvents.NOT_AUTHORIZED,
-        notAuthorizedListener
+        notAuthorizedListener,
       );
       window.addEventListener(
         WebXPanelEvents.DISCONNECT_WS,
-        disconnectWsListener
+        disconnectWsListener,
       );
       window.addEventListener(
         WebXPanelEvents.DISCONNECT_CIP,
-        disconnectCipListener
+        disconnectCipListener,
       );
 
       // Cleanup function
       return () => {
         window.removeEventListener(
           WebXPanelEvents.CONNECT_WS,
-          connectWsListener
+          connectWsListener,
         );
         window.removeEventListener(WebXPanelEvents.ERROR_WS, errorWsListener);
         window.removeEventListener(
           WebXPanelEvents.CONNECT_CIP,
-          connectCipListener
+          connectCipListener,
         );
         window.removeEventListener(
           WebXPanelEvents.AUTHENTICATION_FAILED,
-          authenticationFailedListener
+          authenticationFailedListener,
         );
         window.removeEventListener(
           WebXPanelEvents.NOT_AUTHORIZED,
-          notAuthorizedListener
+          notAuthorizedListener,
         );
         window.removeEventListener(
           WebXPanelEvents.DISCONNECT_WS,
-          disconnectWsListener
+          disconnectWsListener,
         );
         window.removeEventListener(
           WebXPanelEvents.DISCONNECT_CIP,
-          disconnectCipListener
+          disconnectCipListener,
         );
       };
     }
-  }, [params]);
+  }, [params, isActive]);
 
   return { isActive };
 };

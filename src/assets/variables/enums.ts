@@ -1,5 +1,5 @@
 export enum MuteButtonType {
-    None = 0,
-    MicMute = 1,
-    SpkMute = 2,
+  None = 0,
+  MicMute = 1,
+  SpkMute = 2,
 }
