@@ -3,16 +3,16 @@ import {
   CrButton,
   CrMuteButton,
   CrSerialText,
-  CrSlider,
   CrToggle,
 } from "../core/components";
 import { joinMap } from "../joins";
 
-export default function ContentMain() {
+/** Page 100 */
+export default function PagePresentation() {
   const { townhall, audio, presentation } = joinMap;
 
   return (
-    <div className="grid h-[calc(100vh-200px)] grid-cols-3 gap-6 p-6">
+    <div className="grid grid-cols-2 gap-6 p-6">
       <Card>
         <CardHeader className="text-lg font-semibold">
           Townhall-Modus
@@ -36,28 +36,16 @@ export default function ContentMain() {
       </Card>
 
       <Card>
-        <CardHeader className="text-lg font-semibold">Lautstärke</CardHeader>
-        <CardBody className="flex-row items-center justify-center gap-8">
-          <CrSlider
-            join={audio.volume}
-            aria-label="Lautstärke"
-            orientation="vertical"
-            className="h-64"
-          />
-          <div className="flex flex-col gap-4">
-            <CrMuteButton join={audio.speakerMute} device="speaker" size="lg" />
+        <CardHeader className="text-lg font-semibold">Einstellungen</CardHeader>
+        <CardBody className="gap-6">
+          <div className="flex items-center gap-4">
             <CrMuteButton
               join={audio.microphoneMute}
               device="microphone"
               size="lg"
             />
+            <span className="text-lg">Mikrofone</span>
           </div>
-        </CardBody>
-      </Card>
-
-      <Card>
-        <CardHeader className="text-lg font-semibold">Einstellungen</CardHeader>
-        <CardBody className="gap-4">
           <CrToggle
             onJoin={audio.echoCancellationOn}
             offJoin={audio.echoCancellationOff}
