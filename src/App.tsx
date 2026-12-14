@@ -1,56 +1,35 @@
-import "./assets/css/App.css"; // Your CSS
-import { useMemo } from "react";
-import useWebXPanel from "./hooks/useWebXPanel";
 import { HeroUIProvider, ToastProvider } from "@heroui/react";
-import { useNavigate, useHref, Routes, Route } from "react-router";
-import { CrProgressBar } from "./components/CrProgressBar";
-import PageStart from "./pages/PageStart";
-import PageMain from "./pages/PageMain";
-import ContentMain from "./pages/ContentMain";
+import { Route, Routes, useHref, useNavigate } from "react-router";
+import "./assets/css/App.css";
 import CrPageRouter from "./components/CrPageRouter";
-import CrToastSpawner from "./components/CrToastSpawner";
+import { DevelopmentBadge } from "./core/dev/DevelopmentBadge";
+import { SystemStatusOverlay } from "./core/overlays";
+import { ConnectionToasts } from "./core/xpanel";
+import { joinMap } from "./joins";
+import ContentAudio from "./pages/ContentAudio";
+import ContentMain from "./pages/ContentMain";
+import PageMain from "./pages/PageMain";
+import PageStart from "./pages/PageStart";
 
-// Initialize eruda for panel/app debugging capabilities (in dev mode only)
-if (import.meta.env.MODE === "development") {
-  import("eruda").then(({ default: eruda }) => {
-    eruda.init();
-  });
-}
-
-function App() {
+export default function App() {
   const navigate = useNavigate();
-
-  const webXPanelConfig = useMemo(
-    () => ({
-      ipId: "0x10",
-      host: "0.0.0.0",
-      roomId: "",
-      authToken: "",
-    }),
-    [],
-  ); // Dependencies array is empty, so this object is created only once
-
-  useWebXPanel(webXPanelConfig);
 
   return (
     <HeroUIProvider navigate={navigate} useHref={useHref} disableAnimation>
-      <ToastProvider />
-
+      <ToastProvider placement="top-center" />
+      <ConnectionToasts />
       <CrPageRouter />
-      <CrToastSpawner />
 
       <Routes>
         <Route path="/" element={<PageStart />} />
         <Route path="/main" element={<PageMain />}>
           <Route index element={<ContentMain />} />
-          <Route
-            path="/main/audio"
-            element={<CrProgressBar joinNumber="1" />}
-          />
+          <Route path="/main/audio" element={<ContentAudio />} />
         </Route>
       </Routes>
+
+      <SystemStatusOverlay joins={joinMap.system} />
+      {import.meta.env.DEV && <DevelopmentBadge />}
     </HeroUIProvider>
   );
 }
-
-export default App;

@@ -29,7 +29,9 @@ The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel p
 | ----------------------- | ------------------------------------------------------------------- |
 | `npm run dev`           | Dev server on localhost                                             |
 | `npm run dev:host`      | Dev server reachable from other devices (e.g. a panel browser)      |
-| `npm run check`         | Prettier check, ESLint, TypeScript                                  |
+| `npm run dev:emu`       | Dev server against the built-in emulator, no processor needed       |
+| `npm run check`         | Prettier check, ESLint, TypeScript, unit tests                      |
+| `npm run test`          | Unit tests (Vitest) only                                            |
 | `npm run build`         | Production build into `dist/`, then the build check                 |
 | `npm run build:dev`     | Same, with sourcemaps and eruda                                     |
 | `npm run archive`       | Packs `dist/` into `archive/<name>.ch5z`                            |
@@ -45,8 +47,57 @@ Set the IP addresses in the `deploy:*` scripts for your project.
 - **Archives are committed.** `archive/*.ch5z` is tracked in git on purpose, so every delivered build is in the history.
 - **Pre-commit hook.** `simple-git-hooks` + `lint-staged` run Prettier and ESLint on staged files. It installs itself on `npm install`.
 - **Deploy targets.** Only `touchscreen` (panels) and `controlsystem` (XPanel on the processor).
-- **Scale.** The root `font-size` in `src/assets/css/App.css` scales the whole UI.
+- **Scale.** `ui.rootFontSize` in `src/config.ts` sets the root `font-size`, which scales every rem-based size.
 - **Brand colors.** Set in the HeroUI theme in `tailwind.config.js`.
+
+## Project files
+
+Everything that changes from job to job lives in four files. `src/core/` is the same in every project.
+
+| File                      | What goes in it                                                           |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `src/config.ts`           | Project name and logo, XPanel environments (site + dev), admin PIN, scale |
+| `src/joins.ts`            | Every join with a readable name, starting from the DEKOM defaults         |
+| `src/strings.ts`          | All UI text (German)                                                      |
+| `src/emulatorScenario.ts` | What the fake processor does in `npm run dev:emu`                         |
+
+### Joins
+
+Joins are declared once in `src/joins.ts` and passed around as typed values, never as bare numbers:
+
+```ts
+export const joinMap = defineJoinMap({
+  ...defaultJoinMap, // page 1, processor ready 4, start 11, shutdown 99, admin 6/7, room name serial 1
+  audio: { volume: analogJoin(21), microphoneMute: digitalJoin(121) },
+});
+
+<CrSlider join={joinMap.audio.volume} />
+<CrMuteButton join={joinMap.audio.microphoneMute} device="microphone" />
+```
+
+Pages and components never call `window.CrComLib` themselves (ESLint blocks it outside `src/core/`). They use:
+
+- **Components** in `src/core/components`: `CrButton`, `CrMuteButton`, `CrSlider`, `CrToggle`, `CrProgressBar`, `CrProgressCircular`, `CrSerialText`. All take `visibleJoin` / `enabledJoin` (and `CrButton` takes `loadingJoin`) and pass every other HeroUI prop through.
+- **Hooks** in `src/core/joins`: `useDigitalJoin`, `useAnalogJoin`, `useSerialJoin` (value + `set` / `pulse`), `useRampingJoin` for RCB ramps.
+- **`sendJoin`** for code outside components: `sendJoin.pulse(joinMap.power.shutdown)`.
+
+All feedback goes through one shared store: one CrComLib subscription per join however many components show it, and nothing is ever sent to the processor on unmount.
+
+### XPanel environments
+
+`config.xpanel.site` is the real processor. **Every production build uses it**, so a delivered `.ch5z` can never point at the office. `config.xpanel.development` lists processors for the dev server only (they are removed from production builds). The dev server picks one by:
+
+1. `VITE_XPANEL_ENVIRONMENT=office` in your own `.env.local`, or
+2. `whenOpenedOnHost`: the host name you opened the dev server on, or
+3. the first development entry.
+
+With more than one IPID in an environment, XPanel shows an IPID picker in the top bar; the choice is remembered per browser. On the dev server a badge in the bottom-left corner shows the environment, host, IPID and connection state.
+
+### Overlays
+
+- **Offline**: the panel reports `Csig.Control_Systems_Offline_fb`, or XPanel lost its CIP connection.
+- **Processor starting**: connected, but the program has not set `system.processorReady` (digital 4) yet.
+- **Shutdown dialog** and **admin PIN dialog**: pulse `power.shutdown` (99) and `admin.enter` (6).
 
 ## How the Crestron libraries get into the build
 
@@ -64,20 +115,18 @@ The two Vite warnings `<script src="./index.js"> ... can't be bundled without ty
 
 ## Emulator
 
-`npm run dev:emu` runs the UI against the CrComLib emulator instead of a processor (no XPanel connection is made). The scenario lives in `src/emulator/scenario/` and is written with readable builders from `src/emulator/emulatorActions.ts`:
+`npm run dev:emu` runs the UI against the CrComLib emulator instead of a processor (no XPanel connection is made). The scenario is `src/emulatorScenario.ts`, written against the same `joinMap` as the UI with readable builders from `src/core/emulator`:
 
 ```ts
-onPress(startPage.systemOnButton, [
-  setDigital(startPage.systemStarting, true),
-  rampAnalog(startPage.startupProgress, {
-    from: 0,
-    to: 65535,
-    durationMs: 3000,
-  }),
-]);
+onPress(power.start, [
+  setDigital(power.starting, true),
+  rampAnalog(power.startupProgress, { from: 0, to: 65535, durationMs: 3000 }),
+]),
+onAnalogChange(audio.volume, [followAnalog(audio.volume)]),
+onPress(audio.microphoneMute, [toggleDigital(audio.microphoneMute)]),
 ```
 
-Things that take time on a real system (start-up, warm-up) use a delayed event from `src/emulator/delayedEvents.ts`. The emulator is only included in `dev:emu`; panel builds don't contain it.
+Things that take time on a real system (start-up, warm-up) use a delayed event (`emulatorDelayedEvents`). The emulator is only included in `dev:emu`; panel builds don't contain it.
 
 ## Debugging on a panel
 

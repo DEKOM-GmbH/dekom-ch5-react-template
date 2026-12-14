@@ -6,10 +6,13 @@ import type {
   IEmulatorCue,
   TScenarioOnStart,
 } from "@crestron/ch5-crcomlib";
+import type { Join } from "../joins";
 
-export type JoinName = string | number;
+/** A join from the join map, or a bare number / name for emulator-only signals */
+export type JoinName = Join | string | number;
 
-const asJoinName = (join: JoinName) => String(join);
+const asJoinName = (join: JoinName) =>
+  typeof join === "object" ? join.name : String(join);
 
 // ---- Actions: what the "processor" does with its feedback states ----
 

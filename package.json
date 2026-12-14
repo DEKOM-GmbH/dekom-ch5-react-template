@@ -16,13 +16,14 @@
     "build:dev": "tsc -b && vite build --mode development && node scripts/check-build.mjs",
     "archive": "ch5-cli archive -p dekom-ch5-react-template -d dist -o archive",
     "compile": "npm run check && npm run build && npm run archive",
-    "check": "prettier . --check && eslint . && tsc -b",
+    "check": "prettier . --check && eslint . && tsc -b && vitest run",
     "lint": "eslint .",
     "format": "prettier . --write",
     "preview": "vite preview",
     "deploy:xpanel": "ch5-cli deploy -p -H 0.0.0.0 -t controlsystem archive/dekom-ch5-react-template.ch5z",
     "deploy:panel": "ch5-cli deploy -p -H 0.0.0.0 -t touchscreen archive/dekom-ch5-react-template.ch5z --slow-mode",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "test": "vitest run"
   },
   "dependencies": {
     "@crestron/ch5-crcomlib": "2.21.0",
@@ -58,7 +59,8 @@
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.3",
     "vite-plugin-singlefile": "^2.3.4",
-    "vite-plugin-static-copy": "^4.1.1"
+    "vite-plugin-static-copy": "^4.1.1",
+    "vitest": "^5.1.2"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"

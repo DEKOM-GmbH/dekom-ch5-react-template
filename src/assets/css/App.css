@@ -3,9 +3,6 @@
 @tailwind utilities;
 
 /*
-  Global scale knob: every rem-based Tailwind size follows this value.
-  Typical values in past projects: 16px (XPanel on desktop) to 20px (10" panels).
+  The root font size (the global scale knob for every rem-based size)
+  is set from config.ts → ui.rootFontSize in main.tsx.
 */
-html {
-  font-size: 20px;
-}

@@ -23,6 +23,24 @@ export default defineConfig([
     },
   },
   {
+    // Pages and components talk to the processor only through core hooks
+    // (useDigitalJoin, CrButton, sendJoin, ...). Raw CrComLib calls were the
+    // source of most subscription leaks in past projects.
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/core/**"],
+    rules: {
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "window",
+          property: "CrComLib",
+          message:
+            "Use the hooks and components from src/core (useDigitalJoin, CrButton, sendJoin, ...).",
+        },
+      ],
+    },
+  },
+  {
     files: ["*.{js,mjs}", "scripts/**/*.{js,mjs}"],
     extends: [js.configs.recommended],
     languageOptions: {
