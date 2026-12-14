@@ -1,9 +1,17 @@
-// Gallery pages, numbered 2000-2100 on the analog page join.
+// The showcase has two parts:
+// - a demo room: extra main and admin pages that behave like a real DEKOM panel
+//   (Videokonferenz 300, Kamera 400, Raum 500, admin 1100-1300)
+// - the component gallery, numbered 2000-2100, reached through the "Galerie" tab
 // `npm run new-project` deletes the whole src/showcase folder and the lines
 // marked "showcase" in src/routes.ts, src/App.tsx and src/emulatorScenario.ts.
 import {
   CallIcon,
   Camera01Icon,
+  CircleArrowReload01Icon,
+  Home09Icon,
+  Settings02Icon,
+  Tv02Icon,
+  Video01Icon,
   ComputerScreenShareIcon,
   DashboardSquare01Icon,
   GridTableIcon,
@@ -18,6 +26,12 @@ import {
 import type { IconSvgElement } from "@hugeicons/react";
 import type { ComponentType } from "react";
 import type { PageRoute } from "../core/router";
+import DemoAdminMedia from "./demoRoom/DemoAdminMedia";
+import DemoAdminRoomSetup from "./demoRoom/DemoAdminRoomSetup";
+import DemoAdminSimulation from "./demoRoom/DemoAdminSimulation";
+import DemoCamera from "./demoRoom/DemoCamera";
+import DemoConference from "./demoRoom/DemoConference";
+import DemoRoom from "./demoRoom/DemoRoom";
 import ShowcaseAudio from "./pages/ShowcaseAudio";
 import ShowcaseButtons from "./pages/ShowcaseButtons";
 import ShowcaseCamera from "./pages/ShowcaseCamera";
@@ -97,12 +111,12 @@ const galleryPages: GalleryPage[] = [
   },
 ];
 
-export const firstShowcasePageNumber = 2000;
+export const firstGalleryPageNumber = 2000;
 
-/** Routes for src/routes.ts; the sidebar reads `showcaseSidebar` */
-export const showcaseRoutes: PageRoute<"showcase">[] = galleryPages.map(
+/** Gallery pages; the sidebar reads `showcaseSidebar` */
+export const galleryRoutes: PageRoute<"showcase">[] = galleryPages.map(
   (galleryPage, index) => ({
-    pageNumber: firstShowcasePageNumber + index * 10,
+    pageNumber: firstGalleryPageNumber + index * 10,
     path: `/showcase/${galleryPage.slug}`,
     layout: "showcase",
     page: galleryPage.page,
@@ -121,7 +135,98 @@ export const showcaseRoutes: PageRoute<"showcase">[] = galleryPages.map(
 export const showcaseSidebar = galleryPages.map((galleryPage, index) => ({
   label: galleryPage.label,
   icon: galleryPage.icon,
-  path: showcaseRoutes[index].path,
-  pageNumber: showcaseRoutes[index].pageNumber,
+  path: galleryRoutes[index].path,
+  pageNumber: galleryRoutes[index].pageNumber,
   requestJoin: showcaseJoinMap.navigation[index],
 }));
+
+export const demoPageNumbers = {
+  conference: 300,
+  camera: 400,
+  room: 500,
+  roomSetup: 1100,
+  mediaTechnology: 1200,
+  simulation: 1300,
+} as const;
+
+const { demoNavigation } = showcaseJoinMap;
+
+/** Spread into src/routes.ts at three places, so the tabs keep a natural order */
+export const showcaseRoutes = {
+  afterPresentation: [
+    {
+      pageNumber: demoPageNumbers.conference,
+      path: "/main/conference",
+      layout: "main",
+      page: DemoConference,
+      navigation: {
+        label: "Videokonferenz",
+        requestJoin: demoNavigation.conference,
+        icon: Video01Icon,
+      },
+    },
+    {
+      pageNumber: demoPageNumbers.camera,
+      path: "/main/camera",
+      layout: "main",
+      page: DemoCamera,
+      navigation: {
+        label: "Kamera",
+        requestJoin: demoNavigation.camera,
+        icon: Camera01Icon,
+      },
+    },
+  ],
+  afterMicrophones: [
+    {
+      pageNumber: demoPageNumbers.room,
+      path: "/main/room",
+      layout: "main",
+      page: DemoRoom,
+      navigation: {
+        label: "Raum",
+        requestJoin: demoNavigation.room,
+        icon: Home09Icon,
+      },
+    },
+    ...galleryRoutes,
+  ],
+  admin: [
+    {
+      pageNumber: demoPageNumbers.roomSetup,
+      path: "/admin/room-setup",
+      layout: "main",
+      section: "admin",
+      page: DemoAdminRoomSetup,
+      navigation: {
+        label: "Raumkonfiguration",
+        requestJoin: demoNavigation.roomSetup,
+        icon: Settings02Icon,
+      },
+    },
+    {
+      pageNumber: demoPageNumbers.mediaTechnology,
+      path: "/admin/media",
+      layout: "main",
+      section: "admin",
+      page: DemoAdminMedia,
+      navigation: {
+        label: "Medientechnik",
+        requestJoin: demoNavigation.mediaTechnology,
+        icon: Tv02Icon,
+      },
+    },
+    {
+      pageNumber: demoPageNumbers.simulation,
+      path: "/admin/simulation",
+      layout: "main",
+      section: "admin",
+      page: DemoAdminSimulation,
+      navigation: {
+        label: "Ereignisse",
+        requestJoin: demoNavigation.simulation,
+        icon: CircleArrowReload01Icon,
+      },
+    },
+  ],
+} satisfies Record<string, PageRoute<"main" | "showcase">[]>;

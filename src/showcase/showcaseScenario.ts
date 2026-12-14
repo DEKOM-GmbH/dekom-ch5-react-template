@@ -29,11 +29,13 @@ import {
 } from "../core/emulator";
 import { analogJoin, digitalJoin, type DigitalJoin } from "../core/joins";
 import { joinMap } from "../joins";
-import { showcaseRoutes } from "./showcaseRoutes";
+import { demoPageNumbers, galleryRoutes } from "./showcaseRoutes";
 import { matrixCrosspoint, showcaseJoinMap } from "./showcaseJoins";
 
 const {
   navigation,
+  demoNavigation,
+  meeting,
   buttons,
   audio,
   sources,
@@ -104,9 +106,36 @@ export const showcaseCues: IEmulatorCue[] = [
   // Sidebar: each request join shows its gallery page
   ...navigation.map((requestJoin, index) =>
     onPress(requestJoin, [
-      setAnalog(joinMap.system.currentPage, showcaseRoutes[index].pageNumber),
+      setAnalog(joinMap.system.currentPage, galleryRoutes[index].pageNumber),
     ]),
   ),
+
+  // ---- Demo room: tabs ----
+  ...(
+    [
+      [demoNavigation.conference, demoPageNumbers.conference],
+      [demoNavigation.camera, demoPageNumbers.camera],
+      [demoNavigation.room, demoPageNumbers.room],
+      [demoNavigation.roomSetup, demoPageNumbers.roomSetup],
+      [demoNavigation.mediaTechnology, demoPageNumbers.mediaTechnology],
+      [demoNavigation.simulation, demoPageNumbers.simulation],
+    ] as const
+  ).map(([requestJoin, pageNumber]) =>
+    onPress(requestJoin, [setAnalog(joinMap.system.currentPage, pageNumber)]),
+  ),
+
+  // ---- Demo room: Teams meeting ----
+  onPress(meeting.join, [
+    setDigital(conferencing.inCall, true),
+    setSerial(conferencing.callStatus, "Projekt-Jour-fixe"),
+    setAnalog(conferencing.callDuration, 0),
+  ]),
+  ...toggles([meeting.cameraOff]),
+  ...interlocked(meeting.shareSources),
+  onPress(meeting.stopSharing, [
+    ...meeting.shareSources.map((sourceJoin) => setDigital(sourceJoin, false)),
+  ]),
+  ...interlocked(camera.select),
 
   // ---- Buttons ----
   onPressAndRelease(buttons.momentary, [followDigital(buttons.momentary)]),
@@ -257,14 +286,19 @@ export const showcaseCues: IEmulatorCue[] = [
   ...interlocked(displays.multiviewLayouts),
 
   // ---- Conferencing ----
+  // The dialled address becomes the call status, like a codec shows the far end
+  onSerialChange(conferencing.dialString, [
+    followSerial(conferencing.callStatus),
+  ]),
   onPress(conferencing.dial, [
     setDigital(conferencing.inCall, true),
-    setSerial(conferencing.callStatus, "Verbunden"),
     setAnalog(conferencing.callDuration, 0),
   ]),
   onPress(conferencing.hangUp, [
     setDigital(conferencing.inCall, false),
     setSerial(conferencing.callStatus, "Aufgelegt"),
+    ...meeting.shareSources.map((sourceJoin) => setDigital(sourceJoin, false)),
+    setDigital(meeting.cameraOff, false),
   ]),
   onAnalogChange("emulator.showcase.callSeconds", [
     followAnalogInto(conferencing.callDuration),
@@ -343,6 +377,9 @@ export const showcaseOnStart: TScenarioOnStart[] = [
   startAnalog(room.setpoint, 215),
   startSerial(room.currentTemperature, "22,4 °C"),
   startDigital(camera.presetRecall[0], true),
+  startDigital(camera.select[0], true),
+  startSerial(meeting.nextTitle, "Projekt-Jour-fixe"),
+  startSerial(meeting.nextTime, "Heute, 10:00 – 10:45"),
   startSerial(camera.position, "Preset 1"),
   ...displays.input.map((input) => startAnalog(input, 1)),
   startAnalog(displays.liftPosition, 0),

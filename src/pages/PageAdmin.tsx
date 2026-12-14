@@ -1,27 +1,17 @@
-import { Button, Card, CardBody, CardHeader } from "@heroui/react";
-import { Logout01Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { sendJoin } from "../core/joins";
+import { Card, CardBody, CardHeader } from "@heroui/react";
 import { useConnectionState } from "../core/xpanel";
-import { joinMap } from "../joins";
 import { strings } from "../strings";
 
-/** Page 1000: reached after the admin PIN; the processor decides what is shown */
+/**
+ * Page 1000: reached after the admin PIN; the processor decides what is shown.
+ * "Admin verlassen" sits in the top bar on every admin page.
+ */
 export default function PageAdmin() {
   const connection = useConnectionState();
 
   return (
     <div className="flex flex-col gap-6 p-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">{strings.adminPage.title}</h1>
-        <Button
-          size="lg"
-          startContent={<HugeiconsIcon icon={Logout01Icon} size={24} />}
-          onPress={() => sendJoin.pulse(joinMap.admin.leave)}
-        >
-          {strings.adminPage.leave}
-        </Button>
-      </div>
+      <h1 className="text-2xl font-semibold">{strings.adminPage.title}</h1>
       <Card className="max-w-xl">
         <CardHeader className="font-semibold">Info</CardHeader>
         <CardBody>

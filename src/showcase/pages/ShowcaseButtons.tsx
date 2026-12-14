@@ -87,7 +87,12 @@ export default function ShowcaseButtons() {
       >
         <div className="grid grid-cols-4 gap-3">
           {buttons.scenes.map((join, index) => (
-            <CrButton key={join.name} join={join} size="lg" className="h-20">
+            <CrButton
+              key={join.name}
+              join={join}
+              size="lg"
+              className="h-20 min-w-0 px-2"
+            >
               {sceneNames[index]}
             </CrButton>
           ))}

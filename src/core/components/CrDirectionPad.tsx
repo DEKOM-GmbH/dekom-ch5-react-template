@@ -18,6 +18,8 @@ export interface CrDirectionPadProps {
   /** Optional centre button, e.g. "home" or "OK" */
   centerJoin?: DigitalJoin;
   centerLabel?: ReactNode;
+  /** Greys out the whole pad, e.g. while auto tracking moves the camera */
+  isDisabled?: boolean;
   className?: string;
 }
 
@@ -29,6 +31,7 @@ export function CrDirectionPad({
   rightJoin,
   centerJoin,
   centerLabel,
+  isDisabled = false,
   className = "",
 }: CrDirectionPadProps) {
   const directionButton = (
@@ -41,6 +44,7 @@ export function CrDirectionPad({
       join={join}
       aria-label={label}
       isIconOnly
+      isDisabled={isDisabled}
       variant="light"
       radius="full"
       className={`size-16 ${placement}`}
@@ -68,6 +72,7 @@ export function CrDirectionPad({
       {centerJoin && (
         <CrButton
           join={centerJoin}
+          isDisabled={isDisabled}
           radius="full"
           className="col-start-2 row-start-2 size-16 min-w-0 bg-white shadow"
         >

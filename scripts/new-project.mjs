@@ -3,7 +3,8 @@
 //
 // - deletes the showcase gallery (src/showcase)
 // - removes every line marked `// showcase` and every block between
-//   `// showcase:start` and `// showcase:end` (also `<!-- showcase:start -->` in Markdown)
+//   `// showcase:start` and `// showcase:end` (also `{/* showcase:start */}` in JSX
+//   and `<!-- showcase:start -->` in Markdown)
 // - optionally sets the project name in package.json (archive and deploy file names)
 //
 // Run it once, right after copying the template, on a clean git working tree.
@@ -60,8 +61,8 @@ if (existsSync(showcaseFolder)) {
 
 // 2. Remove marked lines and blocks
 const markedFileTypes = /\.(ts|tsx|js|mjs|md)$/;
-const blockStart = /(\/\/|<!--)\s*showcase:start/;
-const blockEnd = /(\/\/|<!--)\s*showcase:end/;
+const blockStart = /(\/\/|<!--|\/\*)\s*showcase:start/;
+const blockEnd = /(\/\/|<!--|\/\*)\s*showcase:end/;
 const markedLine = /(\/\/\s*showcase|<!--\s*showcase\s*-->)\s*$/;
 
 function* walk(folder) {

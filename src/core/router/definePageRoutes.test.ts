@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { digitalJoin } from "../joins";
 import {
   findRouteForPage,
+  findRouteForPath,
   findRouteProblems,
+  routeSection,
   type PageRoute,
 } from "./definePageRoutes";
 
@@ -53,5 +55,26 @@ describe("page routes", () => {
         { pageNumber: 1, path: "start", layout: "start", page: EmptyPage },
       ]),
     ).toEqual(['path "start" must start with "/"']);
+  });
+});
+
+describe("route sections", () => {
+  const adminRoute: PageRoute = {
+    pageNumber: 1000,
+    path: "/admin",
+    layout: "main",
+    section: "admin",
+    page: EmptyPage,
+  };
+
+  it("defaults to the main section", () => {
+    expect(routeSection(findRouteForPath(routes, "/loading"))).toBe("main");
+    expect(routeSection(undefined)).toBe("main");
+  });
+
+  it("finds the section of the current path", () => {
+    expect(
+      routeSection(findRouteForPath([...routes, adminRoute], "/admin")),
+    ).toBe("admin");
   });
 });

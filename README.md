@@ -2,7 +2,7 @@
 
 The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel project. Built with React, Vite, TypeScript, HeroUI and Tailwind CSS. No Construct involved.
 
-> This template is being rebuilt in phases. Done: toolchain, core (joins, components, overlays, XPanel environments), analog page router, showcase gallery. Next: emulator, dev and deploy tooling, then sharing the core across projects. <!-- showcase -->
+> This template is being rebuilt in phases. Done: toolchain, core (joins, components, overlays, XPanel environments), analog page router, showcase (demo room and gallery). Next: emulator, dev and deploy tooling, then sharing the core across projects. <!-- showcase -->
 
 ## Requirements
 
@@ -69,11 +69,11 @@ Joins are declared once in `src/joins.ts` and passed around as typed values, nev
 ```ts
 export const joinMap = defineJoinMap({
   ...defaultJoinMap, // page 1, processor ready 4, start 11, shutdown 99, admin 6/7, room name serial 1
-  audio: { volume: analogJoin(21), microphoneMute: digitalJoin(121) },
+  audio: { volume: analogJoin(31), microphonesMute: digitalJoin(32) },
 });
 
 <CrSlider join={joinMap.audio.volume} />
-<CrMuteButton join={joinMap.audio.microphoneMute} device="microphone" />
+<CrMuteButton join={joinMap.audio.microphonesMute} device="microphone" />
 ```
 
 Pages and components never call `window.CrComLib` themselves (ESLint blocks it outside `src/core/`). They use:
@@ -110,6 +110,10 @@ DEKOM page numbers: 10 start, 15 loading, 99 shutdown, 100 to 400 main pages, 10
 
 - `layout: "start"` pages are full screen (`src/layouts/StartLayout.tsx`).
 - `layout: "main"` pages get the top bar, the volume strip and the bottom navigation (`src/layouts/MainLayout.tsx`). Only the content area changes when the page changes.
+- `section: "admin"` puts a page into the admin navigation: on admin pages the bottom bar shows only the admin tabs and the top bar shows **Admin verlassen** (pulses `admin.leave`, digital 7). Pages without a section belong to `"main"`.
+
+The template's own pages are a small but real meeting room: **Präsentation** (100: source tiles with names and signal state from the processor, display power with warm-up) and **Mikrofone** (200: fader, mute and live level meter per microphone, mute all, echo cancellation), plus the admin **System** page (1000). They stay after `npm run new-project` as the starting point.
+
 - Routes with `navigation` become tabs in the bottom bar, in table order.
 - A page number the panel doesn't know (or 0 before the processor answers) keeps the current page and logs a warning once. Duplicate numbers or paths are logged at startup.
 
@@ -131,9 +135,22 @@ With more than one IPID in an environment, XPanel shows an IPID picker in the to
 
 <!-- showcase:start -->
 
-## Showcase gallery
+## Showcase
 
-The template is also a gallery of every component type, for inspiration. Run `npm run dev:emu`, start the system and open the **Galerie** tab. Every example runs against the emulator and has a **Joins** chip with the joins it uses and code to copy.
+Run `npm run dev:emu` and press **System einschalten**: the template behaves like a finished DEKOM meeting room panel, modelled on the reference projects (PwC, CITTI, Sparkasse, Hessische Justiz, Varian). Every page runs against the emulator, so every button does what the processor would do.
+
+**Demo room.** Extra pages in the normal layout, next to the template's own pages:
+
+| Tab            | Page | Shows                                                                                                                               |
+| -------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Videokonferenz | 300  | Teams Room: next meeting and join, call by video address (on-screen keyboard), mute, camera off, leave, share content into the call |
+| Kamera         | 400  | Camera select, PTZ pad and zoom, presets (tap recall, hold save), speaker tracking that locks manual control                        |
+| Raum           | 500  | Light scenes and dimmers, sun protection with live position, climate setpoint knob                                                  |
+| Galerie        | 2000 | The component gallery below                                                                                                         |
+
+Admin (PIN from `src/config.ts`): **Raumkonfiguration** (1100, combine and split two rooms with hold-to-confirm), **Medientechnik** (1200, projector and display power with warm-up and input, projector lift) and **Ereignisse** (1300, trigger a fire alarm, processor restart, "controlled from next door" lock and a processor message, to see how the panel reacts).
+
+**Gallery.** One page per component type, each example with a **Joins** chip showing the joins it uses and code to copy:
 
 | Page        | Shows                                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -149,7 +166,7 @@ The template is also a gallery of every component type, for inspiration. Run `np
 | Overlays    | Processor restart, fire alarm, room combined, toast from a serial join, shutdown dialog                                              |
 | Look & Feel | Brand color presets and root font size, live                                                                                         |
 
-Gallery joins are in the 2000–2999 range and its pages use page numbers 2000–2100, so they never collide with project joins.
+Showcase joins are in the 2000–2999 range, except the demo room's main tabs, which follow the convention (digital 23–25). All of it lives in `src/showcase/`.
 
 ### Starting a customer project
 

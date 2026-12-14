@@ -14,6 +14,12 @@ export interface PageRoute<TLayout extends string = string> {
   /** Which layout wraps the page, e.g. "start" (full screen) or "main" (top bar + navigation) */
   layout: TLayout;
   page: ComponentType;
+  /**
+   * Which bottom navigation the page belongs to. The navigation shows only the
+   * tabs of the current page's section, e.g. the admin tabs on admin pages.
+   * Default: "main".
+   */
+  section?: string;
   /** Shown in the bottom navigation when set */
   navigation?: {
     label: string;
@@ -66,4 +72,16 @@ export function findRouteForPage<TRoute extends PageRoute>(
   pageNumber: number,
 ): TRoute | undefined {
   return routes.find((route) => route.pageNumber === pageNumber);
+}
+
+/** Section of a route, "main" when not set */
+export const routeSection = (route: PageRoute | undefined) =>
+  route?.section ?? "main";
+
+/** The route shown at a router path, e.g. the current location */
+export function findRouteForPath<TRoute extends PageRoute>(
+  routes: TRoute[],
+  path: string,
+): TRoute | undefined {
+  return routes.find((route) => route.path === path);
 }

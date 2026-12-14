@@ -14,6 +14,30 @@ export const showcaseJoinMap = defineJoinMap({
   /** Sidebar: one request join per gallery page */
   navigation: digitalJoinRange({ first: 2980, count: 11 }),
 
+  /**
+   * Tabs of the demo room pages. The main tabs follow the DEKOM convention
+   * (21, 22 are the template's own pages), the admin tabs live in the showcase range.
+   */
+  demoNavigation: {
+    conference: digitalJoin(23),
+    camera: digitalJoin(24),
+    room: digitalJoin(25),
+    roomSetup: digitalJoin(2971),
+    mediaTechnology: digitalJoin(2972),
+    simulation: digitalJoin(2973),
+  },
+
+  /** Teams Room page of the demo room, on top of the conferencing joins */
+  meeting: {
+    nextTitle: serialJoin(2751),
+    nextTime: serialJoin(2752),
+    join: digitalJoin(2751),
+    cameraOff: digitalJoin(2752),
+    /** Content shared into the call, interlocked */
+    shareSources: digitalJoinRange({ first: 2761, count: 3 }),
+    stopSharing: digitalJoin(2769),
+  },
+
   buttons: {
     momentary: digitalJoin(2001),
     toggle: digitalJoin(2002),
@@ -89,6 +113,8 @@ export const showcaseJoinMap = defineJoinMap({
     presetRecall: digitalJoinRange({ first: 2511, count: 6 }),
     presetSave: digitalJoinRange({ first: 2521, count: 6 }),
     tracking: digitalJoin(2531),
+    /** Which camera the controls move, interlocked */
+    select: digitalJoinRange({ first: 2541, count: 2 }),
     position: serialJoin(2501),
   },
 

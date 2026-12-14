@@ -10,6 +10,7 @@ import MainLayout from "./layouts/MainLayout";
 import StartLayout from "./layouts/StartLayout";
 import { pageRoutes } from "./routes";
 import ShowcaseLayout from "./showcase/ShowcaseLayout"; // showcase
+import ShowcaseOverlays from "./showcase/ShowcaseOverlays"; // showcase
 
 const layouts = {
   start: StartLayout,
@@ -41,6 +42,9 @@ export default function App() {
         ))}
       </Routes>
 
+      {/* showcase:start */}
+      <ShowcaseOverlays />
+      {/* showcase:end */}
       <SystemStatusOverlay joins={joinMap.system} />
       {import.meta.env.DEV && <DevelopmentBadge />}
     </HeroUIProvider>
