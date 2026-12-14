@@ -1,45 +1,44 @@
 import { Tab, Tabs } from "@heroui/react";
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useLocation } from "react-router";
-import { CrButton } from "../core/components";
 import { sendJoin } from "../core/joins";
-import { joinMap } from "../joins";
-import { strings } from "../strings";
+import { pageRoutes } from "../routes";
 
+const navigationRoutes = pageRoutes.filter((route) => route.navigation);
+
+/**
+ * One tab per route with `navigation` in src/routes.ts.
+ * A tab only asks for its page; the processor answers with the page join,
+ * so the highlighted tab always shows the page the processor really shows.
+ */
 export default function NavbarBottom() {
   const { pathname } = useLocation();
 
   return (
-    <div className="relative flex h-[100px] w-screen items-center justify-center bg-stone-100">
-      <CrButton
-        join={joinMap.navigation.back}
-        className="absolute left-4"
-        startContent={<HugeiconsIcon icon={ArrowLeft01Icon} size={28} />}
-      >
-        {strings.navigation.back}
-      </CrButton>
-      {/* The processor decides the page: a tab only asks for it */}
+    <nav className="flex h-[100px] shrink-0 items-center justify-center border-t border-stone-200 bg-white">
       <Tabs
         selectedKey={pathname}
-        color="secondary"
+        color="primary"
         aria-label="Navigation"
-        variant="bordered"
+        variant="light"
         size="lg"
+        classNames={{ tab: "h-16 px-6", tabList: "gap-4" }}
       >
-        <Tab
-          key="/main"
-          title="Modus"
-          onClick={() => sendJoin.pulse(joinMap.pages.mode)}
-        />
-        <Tab
-          key="/main/audio"
-          title="Audio"
-          onClick={() => sendJoin.pulse(joinMap.pages.audio)}
-        />
-        <Tab key="light" title="Licht" isDisabled />
-        <Tab key="blinds" title="Jalousie" isDisabled />
+        {navigationRoutes.map(({ path, navigation }) => (
+          <Tab
+            key={path}
+            onClick={() => sendJoin.pulse(navigation!.requestJoin)}
+            title={
+              <div className="flex items-center gap-2 text-lg">
+                {navigation!.icon && (
+                  <HugeiconsIcon icon={navigation!.icon} size={26} />
+                )}
+                {navigation!.label}
+              </div>
+            }
+          />
+        ))}
       </Tabs>
-    </div>
+    </nav>
   );
 }

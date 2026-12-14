@@ -17,28 +17,36 @@ import {
 } from "./core/emulator";
 import { digitalJoin } from "./core/joins";
 import { joinMap } from "./joins";
+import { pageNumbers } from "./routes";
 
 const {
   system,
   power,
-  pages,
   navigation,
   townhall,
   audio,
   room,
   presentation,
+  admin,
 } = joinMap;
 
-/** Pulsed by a delayed event when the fake start-up is done */
+/** Emulator-only signals that finish slow work after a delay */
 const startupFinished = digitalJoin("emulator.startupFinished");
+const shuttingDown = digitalJoin("emulator.shuttingDown");
+const shutdownFinished = digitalJoin("emulator.shutdownFinished");
 const startupDurationMs = 3000;
+const shutdownDurationMs = 2000;
 
-const allPages = [pages.start, pages.mode, pages.audio];
+/** The processor shows a page by setting the analog page join */
+const showPage = (pageNumber: number) =>
+  setAnalog(system.currentPage, pageNumber);
+
 const townhallModes = [townhall.mtr, townhall.directPresentation];
 
 const powerCues: IEmulatorCue[] = [
-  // "System einschalten": spinner on, progress runs for 3 seconds
+  // "System einschalten": loading page, progress runs for 3 seconds
   onPress(power.start, [
+    showPage(pageNumbers.loading),
     setDigital(power.starting, true),
     rampAnalog(power.startupProgress, {
       from: 0,
@@ -46,28 +54,34 @@ const powerCues: IEmulatorCue[] = [
       durationMs: startupDurationMs,
     }),
   ]),
-  // Start-up done: spinner off, progress reset, main page
+  // Start-up done: first main page
   onPress(startupFinished, [
     setDigital(power.starting, false),
     setAnalog(power.startupProgress, 0),
-    selectOneDigital(pages.mode, allPages),
+    showPage(pageNumbers.presentation),
   ]),
-  // Shutdown confirmed: everything off, back to the start page
+  // Shutdown confirmed: shutdown page, everything off, then the start page
   onPress(power.shutdown, [
-    selectOneDigital(pages.start, allPages),
+    showPage(pageNumbers.shutdown),
+    setDigital(shuttingDown, true),
     setDigital(townhall.mtr, false),
     setDigital(townhall.directPresentation, false),
+  ]),
+  onPress(shutdownFinished, [
+    setDigital(shuttingDown, false),
+    showPage(pageNumbers.start),
   ]),
 ];
 
 const navigationCues: IEmulatorCue[] = [
-  onPress(pages.mode, [selectOneDigital(pages.mode, allPages)]),
-  onPress(pages.audio, [
-    selectOneDigital(pages.audio, allPages),
+  onPress(navigation.presentation, [showPage(pageNumbers.presentation)]),
+  onPress(navigation.audio, [
+    showPage(pageNumbers.audio),
     // Fake a level meter filling up when the audio page opens
     rampAnalog(audio.level, { from: 0, to: 45000, durationMs: 1500 }),
   ]),
-  onPress(navigation.back, [selectOneDigital(pages.start, allPages)]),
+  onPress(admin.enter, [showPage(pageNumbers.admin)]),
+  onPress(admin.leave, [showPage(pageNumbers.presentation)]),
 ];
 
 const townhallCues: IEmulatorCue[] = townhallModes.map((mode) =>
@@ -87,12 +101,10 @@ const audioCues: IEmulatorCue[] = [
 ];
 
 export const emulatorScenario: IEmulatorScenario = {
-  // Processor state right after boot: program running, start page visible
+  // Processor state right after boot: program running, start page
   onStart: [
     startDigital(system.processorReady, true),
-    startDigital(pages.start, true),
-    startDigital(pages.mode, false),
-    startDigital(pages.audio, false),
+    startAnalog(system.currentPage, pageNumbers.start),
     startDigital(power.starting, false),
     startAnalog(power.startupProgress, 0),
     startAnalog(audio.volume, 32768),
@@ -109,5 +121,10 @@ export const emulatorDelayedEvents: DelayedEvent[] = [
     whenDigitalStateTurnsOn: power.starting,
     delayMs: startupDurationMs + 300,
     thenPulseEvent: startupFinished.name,
+  },
+  {
+    whenDigitalStateTurnsOn: shuttingDown,
+    delayMs: shutdownDurationMs,
+    thenPulseEvent: shutdownFinished.name,
   },
 ];

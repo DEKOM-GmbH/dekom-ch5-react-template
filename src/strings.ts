@@ -29,8 +29,20 @@ export const strings = {
   startPage: {
     switchOn: "System einschalten",
   },
-  navigation: {
-    back: "Zurück",
+  loadingPage: {
+    title: "System wird gestartet...",
+  },
+  shutdownPage: {
+    title: "System wird ausgeschaltet...",
+  },
+  adminPage: {
+    title: "Administration",
+    leave: "Admin verlassen",
+    version: "Version",
+    connection: "Verbindung",
+  },
+  volumeStrip: {
+    label: "Lautstärke",
   },
   xpanel: {
     ipIdPickerLabel: "IPID",

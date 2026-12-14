@@ -14,15 +14,11 @@ export const joinMap = defineJoinMap({
   // Example override: this project's processor uses digital 91 for shutdown
   // power: { ...defaultJoinMap.power, shutdown: digitalJoin(91) },
 
-  // Digital page joins of the demo pages. Phase 3 replaces them with
-  // the analog page join (system.currentPage).
-  pages: {
-    start: digitalJoin(50),
-    mode: digitalJoin(51),
-    audio: digitalJoin(52),
-  },
+  // Bottom navigation: the panel asks, the processor answers with the page join.
+  // DEKOM convention: 21-24 for the main tabs.
   navigation: {
-    back: digitalJoin(204),
+    presentation: digitalJoin(21),
+    audio: digitalJoin(22),
   },
   townhall: {
     mtr: digitalJoin(301),

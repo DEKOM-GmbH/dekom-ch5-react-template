@@ -52,12 +52,13 @@ Set the IP addresses in the `deploy:*` scripts for your project.
 
 ## Project files
 
-Everything that changes from job to job lives in four files. `src/core/` is the same in every project.
+Everything that changes from job to job lives in these files and in `src/pages/`. `src/core/` is the same in every project.
 
 | File                      | What goes in it                                                           |
 | ------------------------- | ------------------------------------------------------------------------- |
 | `src/config.ts`           | Project name and logo, XPanel environments (site + dev), admin PIN, scale |
 | `src/joins.ts`            | Every join with a readable name, starting from the DEKOM defaults         |
+| `src/routes.ts`           | Which page belongs to which value of the analog page join, and the tabs   |
 | `src/strings.ts`          | All UI text (German)                                                      |
 | `src/emulatorScenario.ts` | What the fake processor does in `npm run dev:emu`                         |
 
@@ -82,6 +83,35 @@ Pages and components never call `window.CrComLib` themselves (ESLint blocks it o
 - **`sendJoin`** for code outside components: `sendJoin.pulse(joinMap.power.shutdown)`.
 
 All feedback goes through one shared store: one CrComLib subscription per join however many components show it, and nothing is ever sent to the processor on unmount.
+
+### Pages and the page join
+
+The processor decides which page is shown, through the analog page join (`system.currentPage`, analog 1). The panel only follows it; a navigation tab just pulses its request join and waits for the answer. `src/routes.ts` maps the numbers to pages:
+
+```ts
+export const pageRoutes = definePageRoutes([
+  { pageNumber: 10, path: "/", layout: "start", page: PageStart },
+  { pageNumber: 15, path: "/loading", layout: "start", page: PageLoading },
+  {
+    pageNumber: 100,
+    path: "/main/presentation",
+    layout: "main",
+    page: PagePresentation,
+    navigation: {
+      label: "Präsentation",
+      requestJoin: joinMap.navigation.presentation,
+      icon: ComputerScreenShareIcon,
+    },
+  },
+]);
+```
+
+DEKOM page numbers: 10 start, 15 loading, 99 shutdown, 100 to 400 main pages, 1000 and up admin. Navigation request joins: digital 21 to 24.
+
+- `layout: "start"` pages are full screen (`src/layouts/StartLayout.tsx`).
+- `layout: "main"` pages get the top bar, the volume strip and the bottom navigation (`src/layouts/MainLayout.tsx`). Only the content area changes when the page changes.
+- Routes with `navigation` become tabs in the bottom bar, in table order.
+- A page number the panel doesn't know (or 0 before the processor answers) keeps the current page and logs a warning once. Duplicate numbers or paths are logged at startup.
 
 ### XPanel environments
 

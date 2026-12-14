@@ -1,11 +1,12 @@
 import { CrProgressBar, CrProgressCircular } from "../core/components";
 import { joinMap } from "../joins";
 
-export default function ContentAudio() {
+/** Page 200 */
+export default function PageAudio() {
   const { audio } = joinMap;
 
   return (
-    <div className="flex h-[calc(100vh-200px)] flex-col items-center justify-center gap-10 p-10">
+    <div className="flex h-full flex-col items-center justify-center gap-10 p-10">
       <CrProgressBar join={audio.level} label="Pegel" className="max-w-2xl" />
       <CrProgressCircular
         join={audio.volume}

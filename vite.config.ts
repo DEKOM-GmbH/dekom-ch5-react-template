@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { viteSingleFile } from "vite-plugin-singlefile";
@@ -15,6 +16,10 @@ const crestronLibraries = [
   "node_modules/@crestron/ch5-crcomlib/build_bundles/umd/cr-com-lib.js",
 ];
 
+const packageVersion: string = JSON.parse(
+  readFileSync(new URL("./package.json", import.meta.url), "utf8"),
+).version;
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [
@@ -28,6 +33,8 @@ export default defineConfig(({ mode }) => ({
       })),
     }),
   ],
+  // Shown on the admin page, so a panel tells you which build it runs
+  define: { __APP_VERSION__: JSON.stringify(packageVersion) },
   // Relative paths: the .ch5z is served from a sub folder on panels and processors
   base: "./",
   build: {
