@@ -1,0 +1,52 @@
+﻿Typ;Join;Name
+Digital;4;system.processorReady
+Digital;6;admin.enter
+Digital;7;admin.leave
+Digital;11;power.start
+Digital;15;power.starting
+Digital;21;navigation.presentation
+Digital;22;navigation.microphones
+Digital;31;audio.speakerMute
+Digital;32;audio.microphonesMute
+Digital;33;audio.echoCancellationOn
+Digital;34;audio.echoCancellationOff
+Digital;99;power.shutdown
+Digital;101;presentation.sources 1
+Digital;102;presentation.sources 2
+Digital;103;presentation.sources 3
+Digital;104;presentation.sources 4
+Digital;109;presentation.sourceOff
+Digital;111;presentation.sourceHasSignal 1
+Digital;112;presentation.sourceHasSignal 2
+Digital;113;presentation.sourceHasSignal 3
+Digital;114;presentation.sourceHasSignal 4
+Digital;121;presentation.displayOn
+Digital;122;presentation.displayOff
+Digital;301;microphones.mutes 1
+Digital;302;microphones.mutes 2
+Digital;303;microphones.mutes 3
+Digital;304;microphones.mutes 4
+Digital;Csig.Control_Systems_Offline_fb;system.controlSystemOffline
+Analog;1;system.currentPage
+Analog;15;power.startupProgress
+Analog;31;audio.volume
+Analog;121;presentation.displayWarmup
+Analog;301;microphones.faders 1
+Analog;302;microphones.faders 2
+Analog;303;microphones.faders 3
+Analog;304;microphones.faders 4
+Analog;311;microphones.levels 1
+Analog;312;microphones.levels 2
+Analog;313;microphones.levels 3
+Analog;314;microphones.levels 4
+Serial;1;room.title
+Serial;6;admin.processorPin
+Serial;21;presentation.activeSourceName
+Serial;101;presentation.sourceNames 1
+Serial;102;presentation.sourceNames 2
+Serial;103;presentation.sourceNames 3
+Serial;104;presentation.sourceNames 4
+Serial;301;microphones.names 1
+Serial;302;microphones.names 2
+Serial;303;microphones.names 3
+Serial;304;microphones.names 4

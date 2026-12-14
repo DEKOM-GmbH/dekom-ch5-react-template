@@ -106,6 +106,9 @@ if (newName) {
   const oldName = JSON.parse(packageText).name;
   writeFileSync(packagePath, packageText.split(oldName).join(newName));
   console.log(`✔ Renamed ${oldName} → ${newName} in package.json`);
+  // The template's own build is not this project's first archive
+  rmSync(join(projectRoot, "archive", `${oldName}.ch5z`), { force: true });
+  rmSync(join(projectRoot, "archive", "join-list.csv"), { force: true });
 }
 
 // 4. The script is only needed once
@@ -127,5 +130,6 @@ Done. Next steps:
   1. src/config.ts   project name, logo, XPanel site + dev processors, admin PIN
   2. src/joins.ts    the joins agreed with the processor programmer
   3. src/routes.ts   page numbers and navigation tabs
-  4. npm run check && npm run dev:emu
+  4. deploy.config.js panel and XPanel addresses and logins
+  5. npm run dev:emu, then npm run compile and npm run deploy -- <device>
 `);

@@ -1,0 +1,72 @@
+// npm run joins: writes archive/join-list.csv from src/joins.ts, for the
+// SIMPL / C# programmer. Opens in Excel (semicolons, UTF-8 with BOM).
+// Also runs as part of npm run compile, so the list always matches the archive.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { createServer } from "vite";
+
+const outputPath = "archive/join-list.csv";
+const kindOrder = { digital: 0, analog: 1, serial: 2 };
+const kindLabel = { digital: "Digital", analog: "Analog", serial: "Serial" };
+
+// Vite loads the TypeScript file the same way the app does
+const server = await createServer({
+  server: { middlewareMode: true },
+  appType: "custom",
+  logLevel: "error",
+});
+let joinMap;
+try {
+  ({ joinMap } = await server.ssrLoadModule("/src/joins.ts"));
+} finally {
+  await server.close();
+}
+
+const isJoin = (value) =>
+  value && typeof value === "object" && "kind" in value && "name" in value;
+
+/** Flattens the nested map: presentation.sources[0] becomes "presentation.sources 1" */
+function collectJoins(node, path, rows) {
+  if (isJoin(node)) {
+    rows.push({ kind: node.kind, number: node.name, name: path });
+  } else if (Array.isArray(node)) {
+    node.forEach((item, index) =>
+      collectJoins(item, `${path} ${index + 1}`, rows),
+    );
+  } else if (node && typeof node === "object") {
+    for (const [key, value] of Object.entries(node)) {
+      collectJoins(value, path ? `${path}.${key}` : key, rows);
+    }
+  }
+  return rows;
+}
+
+const rows = collectJoins(joinMap, "", []).sort(
+  (first, second) =>
+    kindOrder[first.kind] - kindOrder[second.kind] ||
+    (Number(first.number) || Infinity) - (Number(second.number) || Infinity) ||
+    first.number.localeCompare(second.number),
+);
+
+const quote = (text) =>
+  /[;"\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+const lines = [
+  "Typ;Join;Name",
+  ...rows.map((row) =>
+    [kindLabel[row.kind], row.number, row.name].map(quote).join(";"),
+  ),
+];
+mkdirSync("archive", { recursive: true });
+writeFileSync(outputPath, "﻿" + lines.join("\r\n") + "\r\n");
+
+// Same join under two names is often wanted (press + feedback), but worth a look
+const namesByJoin = new Map();
+for (const row of rows) {
+  const key = `${kindLabel[row.kind]} ${row.number}`;
+  namesByJoin.set(key, [...(namesByJoin.get(key) ?? []), row.name]);
+}
+const sharedJoins = [...namesByJoin].filter(([, names]) => names.length > 1);
+
+console.log(`✔ ${outputPath}: ${rows.length} joins`);
+for (const [join, names] of sharedJoins) {
+  console.log(`  note: ${join} is used as ${names.join(" and ")}`);
+}

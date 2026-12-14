@@ -4,6 +4,7 @@ import type {
   IEmulatorAction,
   IEmulatorCue,
   IEmulatorScenario,
+  TScenarioOnStart,
 } from "@crestron/ch5-crcomlib";
 import {
   followAnalog,
@@ -184,6 +185,24 @@ export const emulatorScenario: IEmulatorScenario = {
     ...audioCues,
     ...showcaseCues, // showcase
   ],
+};
+
+/**
+ * Start states for development, laid over onStart. Pick one in your own
+ * .env.local, e.g. VITE_EMULATOR_PRESET=running, so you land where you work.
+ * Multi-room jobs can add one preset per room or site here.
+ */
+export const emulatorStartPresets: Record<string, TScenarioOnStart[]> = {
+  // System already on: skip the start page and the loading time
+  running: [
+    startAnalog(system.currentPage, pageNumbers.presentation),
+    startDigital(presentation.displayOn, true),
+    startAnalog(presentation.displayWarmup, 65535),
+    startDigital(presentation.sources[0], true),
+    startSerial(presentation.activeSourceName, sourceNames[0]),
+  ],
+  // Straight to the admin pages
+  admin: [startAnalog(system.currentPage, pageNumbers.admin)],
 };
 
 export const emulatorDelayedEvents: DelayedEvent[] = [

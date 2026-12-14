@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import type { AnalogJoin } from "../joins";
 import { useAnalogJoin } from "../joins/useJoins";
 import { findRouteForPage, type PageRoute } from "./definePageRoutes";
+import { rememberShownPath } from "./shownPath";
 
 export interface AnalogPageRouterProps {
   /** The analog page join, normally joinMap.system.currentPage (analog 1) */
@@ -20,6 +21,10 @@ export function AnalogPageRouter({ pageJoin, routes }: AnalogPageRouterProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const warnedPageNumbers = useRef(new Set<number>());
+
+  useEffect(() => {
+    rememberShownPath(pathname);
+  }, [pathname]);
 
   useEffect(() => {
     const route = findRouteForPage(routes, pageNumber);

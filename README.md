@@ -2,7 +2,7 @@
 
 The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel project. Built with React, Vite, TypeScript, HeroUI and Tailwind CSS. No Construct involved.
 
-> This template is being rebuilt in phases. Done: toolchain, core (joins, components, overlays, XPanel environments), analog page router, showcase (demo room and gallery). Next: emulator, dev and deploy tooling, then sharing the core across projects. <!-- showcase -->
+> This template is being rebuilt in phases. Done: toolchain, core (joins, components, overlays, XPanel environments), analog page router, showcase (demo room and gallery), emulator, dev and deploy tooling. Next: sharing the core across projects. <!-- showcase -->
 
 ## Requirements
 
@@ -25,22 +25,34 @@ The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel p
 
 ## Scripts
 
-| Script                  | What it does                                                        |
-| ----------------------- | ------------------------------------------------------------------- |
-| `npm run dev`           | Dev server on localhost                                             |
-| `npm run dev:host`      | Dev server reachable from other devices (e.g. a panel browser)      |
-| `npm run dev:emu`       | Dev server against the built-in emulator, no processor needed       |
-| `npm run check`         | Prettier check, ESLint, TypeScript, unit tests                      |
-| `npm run test`          | Unit tests (Vitest) only                                            |
-| `npm run build`         | Production build into `dist/`, then the build check                 |
-| `npm run build:dev`     | Same, with sourcemaps and eruda                                     |
-| `npm run archive`       | Packs `dist/` into `archive/<name>.ch5z`                            |
-| `npm run compile`       | `check` + `build` + `archive`: run this before every delivery       |
-| `npm run deploy:panel`  | Uploads the archive to a touch panel (`-t touchscreen`)             |
-| `npm run deploy:xpanel` | Uploads the archive to the processor as XPanel (`-t controlsystem`) |
-| `npm run format`        | Formats everything with Prettier                                    |
+| Script              | What it does                                                                             |
+| ------------------- | ---------------------------------------------------------------------------------------- |
+| `npm run dev`       | Dev server on localhost                                                                  |
+| `npm run dev:host`  | Dev server reachable from other devices (e.g. a panel browser)                           |
+| `npm run dev:emu`   | Dev server against the built-in emulator, no processor needed                            |
+| `npm run check`     | Prettier check, ESLint, TypeScript, unit tests                                           |
+| `npm run test`      | Unit tests (Vitest) only                                                                 |
+| `npm run build`     | Production build into `dist/`, then the build check                                      |
+| `npm run build:dev` | Same, with sourcemaps and eruda                                                          |
+| `npm run archive`   | Packs `dist/` into `archive/<name>.ch5z`                                                 |
+| `npm run compile`   | Everything before a delivery: check, smoke test, version bump, build, archive, join list |
+| `npm run deploy`    | Uploads the archive to the devices in `deploy.config.js`                                 |
+| `npm run smoke`     | Opens every page once in the emulator (headless Chromium) and reports errors             |
+| `npm run joins`     | Writes `archive/join-list.csv` from `src/joins.ts` for the processor programmer          |
+| `npm run format`    | Formats everything with Prettier                                                         |
 
-Set the IP addresses in the `deploy:*` scripts for your project.
+## From clone to panel
+
+1. **Set up once per machine.** `npm install`, then `npx playwright install chromium` (the browser for the smoke test).
+2. **Start a project.** `npm run new-project -- --name af12345_kunde-raum` removes the showcase and renames the project. Then edit `src/config.ts` (name, logo, XPanel site, admin PIN), `src/joins.ts`, `src/routes.ts`, `src/strings.ts` and `src/pages/`.
+3. **Build the UI against the emulator.** `npm run dev:emu`. Describe what the processor does in `src/emulatorScenario.ts`, so every page can be clicked through without a processor. Put `VITE_EMULATOR_PRESET=running` in your own `.env.local` to start with the system already on.
+4. **Try it against the real processor.** `npm run dev` connects through WebXPanel to an entry of `config.xpanel.development` (pick one with `VITE_XPANEL_ENVIRONMENT=office` in `.env.local`). `npm run dev:host` makes the dev server reachable from a panel's browser.
+5. **Hand the joins over.** `npm run joins` writes `archive/join-list.csv`; send it to whoever writes the SIMPL or C# program.
+6. **Compile.** `npm run compile` checks, opens every page in the emulator, raises the patch version (`-- --minor`, `-- --major` or `-- --no-bump`), builds and writes `archive/<name>.ch5z` plus the join list. The admin page and the console show the version, so a panel tells you which build it runs.
+7. **Deploy.** Put the panel and processor addresses and logins in `deploy.config.js`, then `npm run deploy -- panel` (or `-- xpanel`, or `-- --all`). Without a saved login, ch5-cli asks for it.
+8. **Commit** `archive/`, `package.json` and `package-lock.json` together, so every delivered build is in the history with its version.
+
+`deploy.config.js` is separate from `src/config.ts` on purpose: nothing in it is bundled, so the device logins stay in git and never end up inside a `.ch5z`.
 
 ## Conventions
 
@@ -55,13 +67,14 @@ Set the IP addresses in the `deploy:*` scripts for your project.
 
 Everything that changes from job to job lives in these files and in `src/pages/`. `src/core/` is the same in every project.
 
-| File                      | What goes in it                                                           |
-| ------------------------- | ------------------------------------------------------------------------- |
-| `src/config.ts`           | Project name and logo, XPanel environments (site + dev), admin PIN, scale |
-| `src/joins.ts`            | Every join with a readable name, starting from the DEKOM defaults         |
-| `src/routes.ts`           | Which page belongs to which value of the analog page join, and the tabs   |
-| `src/strings.ts`          | All UI text (German)                                                      |
-| `src/emulatorScenario.ts` | What the fake processor does in `npm run dev:emu`                         |
+| File                      | What goes in it                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| `src/config.ts`           | Project name and logo, XPanel environments (site + dev), admin PIN, scale, light/dark |
+| `src/joins.ts`            | Every join with a readable name, starting from the DEKOM defaults                     |
+| `src/routes.ts`           | Which page belongs to which value of the analog page join, and the tabs               |
+| `src/strings.ts`          | All UI text (German)                                                                  |
+| `src/emulatorScenario.ts` | What the fake processor does in `npm run dev:emu`                                     |
+| `deploy.config.js`        | Panels and XPanel to deploy to, with their logins (never bundled)                     |
 
 ### Joins
 
@@ -210,9 +223,26 @@ onPress(audio.microphoneMute, [toggleDigital(audio.microphoneMute)]),
 
 Things that take time on a real system (start-up, warm-up) use a delayed event (`emulatorDelayedEvents`). The emulator is only included in `dev:emu`; panel builds don't contain it.
 
-## Debugging on a panel
+**Start presets.** `emulatorStartPresets` holds named start states laid over `onStart`: `running` (system on, Präsentation page) and `admin`. Choose one with `VITE_EMULATOR_PRESET=running` in your own `.env.local`. Multi-room or multi-site jobs add one preset per room.
 
-`npm run build:dev` includes [eruda](https://github.com/liriliri/eruda), an on-screen dev console. Use it on a panel to check the console, network and `navigator.userAgent`.
+**Smoke test.** `npm run smoke` starts the emulator, opens every page of `src/routes.ts` once through the page join and fails when a page throws, stays blank or isn't reached. `npm run compile` runs it before every build.
+
+## Debugging
+
+In the browser console (and in eruda on a panel) every build except production has `window.dev`:
+
+| Command                              | What it does                                              |
+| ------------------------------------ | --------------------------------------------------------- |
+| `dev.help()`                         | Lists the commands                                        |
+| `dev.joins()`                        | Every join the UI uses right now, with its value          |
+| `dev.pages()`                        | Page numbers from `src/routes.ts`                         |
+| `dev.page(100)`                      | Shows page 100, as if the processor had set the page join |
+| `dev.press(21)`                      | Pulses digital 21 to the processor (or the emulator)      |
+| `dev.send("analog", 31, 30000)`      | Sends a value to the processor                            |
+| `dev.feedback("digital", 121, true)` | Fakes feedback on this panel only, no processor involved  |
+| `await dev.smokeTest()`              | Opens every page once and prints a table of errors        |
+
+`npm run build:dev` includes [eruda](https://github.com/liriliri/eruda), an on-screen dev console, and `window.dev`. Use it on a panel to check the console, network and `navigator.userAgent`. The startup log shows the project name and version.
 
 ## CH5 web components
 

@@ -3,3 +3,4 @@ export {
   AnalogPageRouter,
   type AnalogPageRouterProps,
 } from "./AnalogPageRouter";
+export { readShownPath } from "./shownPath";
