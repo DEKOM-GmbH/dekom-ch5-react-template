@@ -23,11 +23,16 @@ export const projectConfig = defineProjectConfig({
   },
 
   admin: {
+    // Fallback: the processor can send its own PIN on serial 6 (joinMap.admin.processorPin)
     pin: "1111",
+    pinDialogTimeoutSeconds: 30,
   },
 
   ui: {
     // Typical: 16 (XPanel on a desktop) to 20 (10" panels)
     rootFontSize: 20,
+    // "light" or "dark" on the first start; the top bar switch is remembered per panel
+    theme: "light",
+    showThemeToggle: true,
   },
 });

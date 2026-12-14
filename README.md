@@ -48,7 +48,8 @@ Set the IP addresses in the `deploy:*` scripts for your project.
 - **Pre-commit hook.** `simple-git-hooks` + `lint-staged` run Prettier and ESLint on staged files. It installs itself on `npm install`.
 - **Deploy targets.** Only `touchscreen` (panels) and `controlsystem` (XPanel on the processor).
 - **Scale.** `ui.rootFontSize` in `src/config.ts` sets the root `font-size`, which scales every rem-based size.
-- **Brand colors.** Set in the HeroUI theme in `tailwind.config.js`.
+- **Brand colors.** Set once in `brandColors` in `tailwind.config.js`; the light and the dark theme both use them.
+- **Light and dark.** `ui.theme` in `src/config.ts` is the design on first start; with `ui.showThemeToggle` the top bar gets a switch, and each panel remembers its choice. Pages need no `dark:` classes: the `stone` scale flips under `.dark` (so `bg-stone-100` is a light page in light mode and a dark one in dark mode), and HeroUI colors (`content1`, `default`, ...) flip by themselves. Use `black` or `zinc` for anything that must stay dark in both, like overlays.
 
 ## Project files
 
@@ -78,7 +79,7 @@ export const joinMap = defineJoinMap({
 
 Pages and components never call `window.CrComLib` themselves (ESLint blocks it outside `src/core/`). They use:
 
-- **Components** in `src/core/components`: `CrButton`, `CrMuteButton`, `CrSlider`, `CrToggle`, `CrProgressBar`, `CrProgressCircular`, `CrSerialText`. All take `visibleJoin` / `enabledJoin` (and `CrButton` takes `loadingJoin`) and pass every other HeroUI prop through.
+- **Components** in `src/core/components`: `CrButton`, `CrAnalogButton` (one analog join, a value per button), `CrConfirmButton` (asks before it pulses), `CrMuteButton`, `CrSlider`, `CrToggle`, `CrProgressBar`, `CrProgressCircular`, `CrSerialText`. All take `visibleJoin` / `enabledJoin` (and `CrButton` takes `loadingJoin`) and pass every other HeroUI prop through.
 - **Hooks** in `src/core/joins`: `useDigitalJoin`, `useAnalogJoin`, `useSerialJoin` (value + `set` / `pulse`), `useRampingJoin` for RCB ramps.
 - **`sendJoin`** for code outside components: `sendJoin.pulse(joinMap.power.shutdown)`.
 
@@ -112,7 +113,7 @@ DEKOM page numbers: 10 start, 15 loading, 99 shutdown, 100 to 400 main pages, 10
 - `layout: "main"` pages get the top bar, the volume strip and the bottom navigation (`src/layouts/MainLayout.tsx`). Only the content area changes when the page changes.
 - `section: "admin"` puts a page into the admin navigation: on admin pages the bottom bar shows only the admin tabs and the top bar shows **Admin verlassen** (pulses `admin.leave`, digital 7). Pages without a section belong to `"main"`.
 
-The template's own pages are a small but real meeting room: **Präsentation** (100: source tiles with names and signal state from the processor, display power with warm-up) and **Mikrofone** (200: fader, mute and live level meter per microphone, mute all, echo cancellation), plus the admin **System** page (1000). They stay after `npm run new-project` as the starting point.
+The template's own pages are a small but real meeting room: **Präsentation** (100: source tiles with names and signal state from the processor, display power with warm-up and a small drawing of the display that shows what the room sees) and **Mikrofone** (200: fader, mute and live level meter per microphone, mute all, echo cancellation), plus the admin **System** page (1000). They stay after `npm run new-project` as the starting point.
 
 - Routes with `navigation` become tabs in the bottom bar, in table order.
 - A page number the panel doesn't know (or 0 before the processor answers) keeps the current page and logs a warning once. Duplicate numbers or paths are logged at startup.
@@ -132,6 +133,7 @@ With more than one IPID in an environment, XPanel shows an IPID picker in the to
 - **Offline**: the panel reports `Csig.Control_Systems_Offline_fb`, or XPanel lost its CIP connection.
 - **Processor starting**: connected, but the program has not set `system.processorReady` (digital 4) yet.
 - **Shutdown dialog** and **admin PIN dialog**: pulse `power.shutdown` (99) and `admin.enter` (6).
+- **Admin PIN.** The processor can send the PIN on `admin.processorPin` (serial 6), so it can be changed on site without a new panel file; `admin.pin` in `src/config.ts` is the fallback while that join is empty. The dialog closes after `admin.pinDialogTimeoutSeconds` without a key press (0 = never).
 
 <!-- showcase:start -->
 
@@ -141,30 +143,31 @@ Run `npm run dev:emu` and press **System einschalten**: the template behaves lik
 
 **Demo room.** Extra pages in the normal layout, next to the template's own pages:
 
-| Tab            | Page | Shows                                                                                                                               |
-| -------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Videokonferenz | 300  | Teams Room: next meeting and join, call by video address (on-screen keyboard), mute, camera off, leave, share content into the call |
-| Kamera         | 400  | Camera select, PTZ pad and zoom, presets (tap recall, hold save), speaker tracking that locks manual control                        |
-| Raum           | 500  | Light scenes and dimmers, sun protection with live position, climate setpoint knob                                                  |
-| Galerie        | 2000 | The component gallery below                                                                                                         |
+| Tab            | Page | Shows                                                                                                                                               |
+| -------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Videokonferenz | 300  | Teams Room: next meeting and join, call by video address (on-screen keyboard), mute, camera off, leave, share content into the call after a confirm |
+| Kamera         | 400  | Camera select, PTZ pad and zoom, presets (tap recall, hold save), speaker tracking that locks manual control                                        |
+| Raum           | 500  | Light scenes and dimmers, sun protection with live position, climate setpoint knob                                                                  |
+| Galerie        | 2000 | The component gallery below                                                                                                                         |
 
 Admin (PIN from `src/config.ts`): **Raumkonfiguration** (1100, combine and split two rooms with hold-to-confirm), **Medientechnik** (1200, projector and display power with warm-up and input, projector lift), **Videomatrix** (1300, one source per output, interlocked rows, "Aus"), **Audiomatrix** (1400, mixer crosspoints with input level meters and output mutes) and **Ereignisse** (1500, trigger a fire alarm, processor restart, "controlled from next door" lock and a processor message, to see how the panel reacts).
 
 **Gallery.** One page per component type, each example with a **Joins** chip showing the joins it uses and code to copy:
 
-| Page        | Shows                                                                                                                                |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Buttons     | Momentary, processor toggle, interlocked group, mute, HeroUI variants, visible/enabled/loading by join, hold to confirm, status ring |
-| Audio       | 6-channel mixer with live level meters, master, rotary knobs, hold-to-ramp volume                                                    |
-| Quellen     | Source tiles with names and signal state, three-step share flow                                                                      |
-| Matrix      | 4 × 6 crosspoint grid, routing summary, presets (tap recall, hold save)                                                              |
-| Raum        | Clickable SVG floor plan, room combine with moving wall, light scenes and dimmers, blinds, climate knob                              |
-| Kamera      | PTZ direction pad, zoom, presets, tracking                                                                                           |
-| Displays    | Power with warm-up ring, input select, lift, multiview layout pictures                                                               |
-| Konferenz   | Dial pad, call status and timer, privacy mute, back to Teams                                                                         |
-| Eingaben    | PIN dialog, German on-screen keyboard, select, text field                                                                            |
-| Overlays    | Processor restart, fire alarm, room combined, toast from a serial join, shutdown dialog                                              |
-| Look & Feel | Brand color presets and root font size, live                                                                                         |
+| Page         | Shows                                                                                                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Buttons      | Momentary, processor toggle, interlocked group, mute, HeroUI variants, visible/enabled/loading by join, hold to confirm, status ring, one analog join with a value per button (`CrAnalogButton`) |
+| Audio        | 6-channel mixer with live level meters, master, rotary knobs, hold-to-ramp volume                                                                                                                |
+| Quellen      | Source tiles with names and signal state, three-step share flow                                                                                                                                  |
+| Matrix       | 4 × 6 crosspoint grid, routing summary, presets (tap recall, hold save)                                                                                                                          |
+| Raum         | Clickable SVG floor plan, room combine with moving wall, light scenes and dimmers, blinds, climate knob                                                                                          |
+| Kamera       | PTZ direction pad, zoom, presets, tracking                                                                                                                                                       |
+| Displays     | Power with warm-up ring, input select, lift, multiview layout pictures                                                                                                                           |
+| Konferenz    | Dial pad, call status and timer, privacy mute, back to Teams                                                                                                                                     |
+| Eingaben     | PIN dialog (PIN from the processor, timeout), German on-screen keyboard, select, text field                                                                                                      |
+| Overlays     | Processor restart, fire alarm, room combined, toast from a serial join, shutdown dialog                                                                                                          |
+| Look & Feel  | Brand color presets, root font size, light / dark, animated status icons (equalizer, connecting, live, loading)                                                                                  |
+| Sitzungssaal | Court and council room patterns: start wizard with a seating plan for attendance, attendance list, show on the public display only after a confirm (`CrConfirmButton`)                           |
 
 Showcase joins are in the 2000–2999 range, except the demo room's main tabs, which follow the convention (digital 23–25). All of it lives in `src/showcase/`.
 

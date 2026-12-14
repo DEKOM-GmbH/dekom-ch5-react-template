@@ -59,6 +59,7 @@ const {
   conferencing,
   inputs,
   overlays,
+  courtroom,
 } = showcaseJoinMap;
 
 /** Emulator-only signals */
@@ -185,6 +186,7 @@ export const showcaseCues: IEmulatorCue[] = [
     ...buttons.variants,
   ]),
   ...interlocked(buttons.scenes),
+  onAnalogChange(buttons.displayInput, [followAnalog(buttons.displayInput)]),
   onPress(buttons.floorOff, [toggleDigital(buttons.floorIsOff)]),
   onPress(buttons.projectorPower, [
     toggleDigital(buttons.projectorPower),
@@ -194,6 +196,15 @@ export const showcaseCues: IEmulatorCue[] = [
       durationMs: 4000,
     }),
   ]),
+
+  // ---- Courtroom ----
+  ...toggles([
+    ...courtroom.seats,
+    courtroom.showOnPublicDisplay,
+    courtroom.showOnBenchDisplay,
+  ]),
+  onPress(courtroom.startSystem, [setDigital(courtroom.systemRunning, true)]),
+  onPress(courtroom.stopSystem, [setDigital(courtroom.systemRunning, false)]),
 
   // ---- Audio ----
   ...audio.channelFaders.map((fader) =>
@@ -430,6 +441,11 @@ export const showcaseOnStart: TScenarioOnStart[] = [
   startSerial(inputs.roomName, "Besprechungsraum 4.12"),
   startAnalog(inputs.language, 1),
   startSerial(inputs.signage, "Willkommen, DEKOM"),
+  startSerial(inputs.processorPin, "2468"),
+  startAnalog(buttons.displayInput, 1),
+  // Judge and clerk are already seated
+  startDigital(courtroom.seats[0], true),
+  startDigital(courtroom.seats[3], true),
 ];
 
 export const showcaseDelayedEvents: DelayedEvent[] = [

@@ -33,6 +33,8 @@ export const defaultJoinMap = defineJoinMap({
     enter: digitalJoin(6),
     /** Pulsed when leaving the admin pages */
     leave: digitalJoin(7),
+    /** Optional: the processor sends the admin PIN; empty = config.ts admin.pin */
+    processorPin: serialJoin(6),
   },
   room: {
     /** Room name shown in the top bar */

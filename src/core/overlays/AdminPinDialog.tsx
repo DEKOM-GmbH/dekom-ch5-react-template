@@ -5,16 +5,21 @@ import {
   ModalContent,
   ModalHeader,
 } from "@heroui/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { strings } from "../../strings";
-import type { DigitalJoin } from "../joins";
+import type { DigitalJoin, SerialJoin } from "../joins";
 import { sendJoin } from "../joins/joinStore";
+import { useSerialJoin } from "../joins/useJoins";
 
 export interface AdminPinDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  /** The PIN from config.ts */
-  pin: string;
+  /** The PIN from config.ts; used whenever the processor sends none */
+  fallbackPin: string;
+  /** Optional serial join on which the processor sends the PIN (digits only) */
+  processorPinJoin?: SerialJoin;
+  /** Close after this many seconds without a key press; 0 or left out = stay open */
+  timeoutSeconds?: number;
   /** Pulsed when the PIN is right; the processor then shows the admin page */
   enterAdminJoin: DigitalJoin;
 }
@@ -23,16 +28,23 @@ const keypadDigits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 /**
  * Number pad for the admin PIN. Checks as soon as enough digits are typed.
- * The PIN lives in the panel code, so it keeps guests out, not attackers.
+ * A PIN from the processor can be changed on site without a new panel file;
+ * the config PIN is the fallback. Either way it keeps guests out, not attackers.
  */
 export function AdminPinDialog({
   isOpen,
   onOpenChange,
-  pin,
+  fallbackPin,
+  processorPinJoin,
+  timeoutSeconds = 0,
   enterAdminJoin,
 }: AdminPinDialogProps) {
   const [typedPin, setTypedPin] = useState("");
   const [isWrong, setIsWrong] = useState(false);
+  // Counts key presses, so every press restarts the timeout
+  const [keyPressCount, setKeyPressCount] = useState(0);
+  const processorPin = useSerialJoin(processorPinJoin).value;
+  const pin = /^\d+$/.test(processorPin) ? processorPin : fallbackPin;
 
   const close = () => {
     setTypedPin("");
@@ -40,7 +52,18 @@ export function AdminPinDialog({
     onOpenChange(false);
   };
 
+  useEffect(() => {
+    if (!isOpen || timeoutSeconds <= 0) return;
+    const timer = window.setTimeout(() => {
+      setTypedPin("");
+      setIsWrong(false);
+      onOpenChange(false);
+    }, timeoutSeconds * 1000);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, timeoutSeconds, keyPressCount, onOpenChange]);
+
   const typeDigit = (digit: string) => {
+    setKeyPressCount((count) => count + 1);
     const nextPin = (typedPin + digit).slice(0, pin.length);
     setIsWrong(false);
     if (nextPin.length < pin.length) {
@@ -57,6 +80,7 @@ export function AdminPinDialog({
   };
 
   const clear = () => {
+    setKeyPressCount((count) => count + 1);
     setTypedPin("");
     setIsWrong(false);
   };

@@ -29,7 +29,7 @@ export default function NavbarBottom() {
     "";
 
   return (
-    <nav className="flex h-[100px] shrink-0 items-center justify-center border-t border-stone-200 bg-white">
+    <nav className="flex h-[100px] shrink-0 items-center justify-center border-t border-stone-200 bg-content1">
       <Tabs
         selectedKey={selectedPath}
         color={currentSection === "admin" ? "warning" : "primary"}

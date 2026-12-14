@@ -1,7 +1,7 @@
 // The showcase has two parts:
 // - a demo room: extra main and admin pages that behave like a real DEKOM panel
 //   (Videokonferenz 300, Kamera 400, Raum 500, admin 1100-1500)
-// - the component gallery, numbered 2000-2100, reached through the "Galerie" tab
+// - the component gallery, numbered 2000-2110, reached through the "Galerie" tab
 // `npm run new-project` deletes the whole src/showcase folder and the lines
 // marked "showcase" in src/routes.ts, src/App.tsx and src/emulatorScenario.ts.
 import {
@@ -10,6 +10,7 @@ import {
   Camera01Icon,
   CircleArrowReload01Icon,
   Home09Icon,
+  JusticeScale01Icon,
   Settings02Icon,
   Tv02Icon,
   Video01Icon,
@@ -39,6 +40,7 @@ import ShowcaseAudio from "./pages/ShowcaseAudio";
 import ShowcaseButtons from "./pages/ShowcaseButtons";
 import ShowcaseCamera from "./pages/ShowcaseCamera";
 import ShowcaseConferencing from "./pages/ShowcaseConferencing";
+import ShowcaseCourtroom from "./pages/ShowcaseCourtroom";
 import ShowcaseDisplays from "./pages/ShowcaseDisplays";
 import ShowcaseInputs from "./pages/ShowcaseInputs";
 import ShowcaseLookAndFeel from "./pages/ShowcaseLookAndFeel";
@@ -111,6 +113,12 @@ const galleryPages: GalleryPage[] = [
     slug: "look-and-feel",
     icon: PaintBoardIcon,
     page: ShowcaseLookAndFeel,
+  },
+  {
+    label: "Sitzungssaal",
+    slug: "courtroom",
+    icon: JusticeScale01Icon,
+    page: ShowcaseCourtroom,
   },
 ];
 

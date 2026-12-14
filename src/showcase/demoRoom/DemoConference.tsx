@@ -25,6 +25,7 @@ import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import { useState } from "react";
 import {
   CrButton,
+  CrConfirmButton,
   CrSerialText,
   OnScreenKeyboard,
 } from "../../core/components";
@@ -259,16 +260,21 @@ function ShareContent() {
       </CardHeader>
       <CardBody className="gap-3 px-6 pb-6">
         {shareSources.map((source, index) => (
-          <CrButton
+          <CrConfirmButton
             key={source.label}
             join={meeting.shareSources[index]}
+            // Ask before something new goes out to everyone; switching back needs no question
+            isConfirmNeeded={!sharing[index]}
+            confirmTitle={`${source.label} teilen?`}
+            confirmMessage="Das Bild ist dann für alle Teilnehmer im Meeting sichtbar, auch für externe Gäste."
+            confirmLabel="Teilen"
             isDisabled={!isInCall}
             size="lg"
             className="h-16 justify-start text-lg"
             startContent={<HugeiconsIcon icon={source.icon} size={28} />}
           >
             {source.label}
-          </CrButton>
+          </CrConfirmButton>
         ))}
         <CrButton
           join={meeting.stopSharing}

@@ -1,7 +1,13 @@
-import { Button, Slider } from "@heroui/react";
-import { useState } from "react";
+import { Button, Slider, Spinner } from "@heroui/react";
+import { useState, type ReactNode } from "react";
 import { projectConfig } from "../../config";
+import { useTheme } from "../../core/theme";
 import { ShowcasePage, ShowcaseSection } from "../components/ShowcaseSection";
+import {
+  EqualizerIcon,
+  LiveDot,
+  TypingDots,
+} from "../components/StatusAnimations";
 
 // Approximate brand colors of past jobs; the real values go in tailwind.config.js
 const brandPresets = [
@@ -77,6 +83,48 @@ function applyBrand(preset: (typeof brandPresets)[number]) {
   applyColor("secondary", preset.secondary);
 }
 
+function AnimationTile({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-28 flex-col items-center justify-center gap-3 rounded-xl bg-default-100">
+      {children}
+      <span className="text-sm font-medium text-stone-500">{label}</span>
+    </div>
+  );
+}
+
+/** Light / dark: the same switch as in the top bar, plus where the default lives */
+function ThemeSection() {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <ShowcaseSection
+      title="Hell und dunkel"
+      description="Jedes Panel merkt sich sein Design. Die Seiten brauchen keine dark:-Klassen: die Stone-Farben und HeroUI drehen von selbst mit."
+      code={`// src/config.ts
+ui: { theme: "light", showThemeToggle: true }`}
+      bodyClassName="flex-row gap-4"
+    >
+      {(["light", "dark"] as const).map((option) => (
+        <Button
+          key={option}
+          size="lg"
+          className="h-16 flex-1"
+          color={theme === option ? "primary" : "default"}
+          onPress={() => setTheme(option)}
+        >
+          {option === "light" ? "Hell" : "Dunkel"}
+        </Button>
+      ))}
+    </ShowcaseSection>
+  );
+}
+
 export default function ShowcaseLookAndFeel() {
   const [brandName, setBrandName] = useState("DEKOM");
   const [rootFontSize, setRootFontSize] = useState(
@@ -111,7 +159,7 @@ heroui({ themes: { light: { colors: {
             >
               <span className="h-12" style={{ background: preset.primary }} />
               <span className="h-5" style={{ background: preset.secondary }} />
-              <span className="truncate bg-white px-2 py-1 text-sm font-medium">
+              <span className="truncate bg-content1 px-2 py-1 text-sm font-medium">
                 {preset.name}
               </span>
             </button>
@@ -151,6 +199,31 @@ ui: { rootFontSize: 20 }`}
         <p className="text-stone-500">
           Bildschirm: {window.innerWidth} × {window.innerHeight} px
         </p>
+      </ShowcaseSection>
+
+      <ThemeSection />
+
+      <ShowcaseSection
+        title="Animierte Zustände"
+        description="Zeigen, dass gerade etwas passiert: Audio läuft, Verbindung wird aufgebaut, Aufnahme ist live. Reines CSS, läuft auch auf älteren Panels."
+        code={`<EqualizerIcon className="text-success" />
+<TypingDots className="text-stone-500" />
+<LiveDot className="text-danger" />`}
+        className="col-span-2"
+        bodyClassName="grid grid-cols-4 gap-4"
+      >
+        <AnimationTile label="Audio läuft">
+          <EqualizerIcon className="text-success" />
+        </AnimationTile>
+        <AnimationTile label="Verbindet">
+          <TypingDots className="text-stone-500" />
+        </AnimationTile>
+        <AnimationTile label="Aufnahme">
+          <LiveDot className="text-danger" />
+        </AnimationTile>
+        <AnimationTile label="Lädt">
+          <Spinner color="primary" />
+        </AnimationTile>
       </ShowcaseSection>
     </ShowcasePage>
   );
