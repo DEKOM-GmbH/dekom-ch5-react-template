@@ -10,8 +10,10 @@ type WebXPanelConfig = {
 
 const useWebXPanel = (params: WebXPanelConfig) => {
   // WebXPanel is only active in a browser, not on a panel or in the Crestron One app
+  // In emulator mode (npm run dev:emu) no processor connection is made
   const [isActive] = useState(
     () =>
+      import.meta.env.MODE !== "emulator" &&
       window.WebXPanel.getWebXPanel(!window.WebXPanel.runsInContainerApp())
         .isActive,
   );

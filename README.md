@@ -62,6 +62,23 @@ Do not put Crestron libraries in `public/`: those copies would not follow versio
 
 The two Vite warnings `<script src="./index.js"> ... can't be bundled without type="module"` are expected: those scripts are copied, not bundled.
 
+## Emulator
+
+`npm run dev:emu` runs the UI against the CrComLib emulator instead of a processor (no XPanel connection is made). The scenario lives in `src/emulator/scenario/` and is written with readable builders from `src/emulator/emulatorActions.ts`:
+
+```ts
+onPress(startPage.systemOnButton, [
+  setDigital(startPage.systemStarting, true),
+  rampAnalog(startPage.startupProgress, {
+    from: 0,
+    to: 65535,
+    durationMs: 3000,
+  }),
+]);
+```
+
+Things that take time on a real system (start-up, warm-up) use a delayed event from `src/emulator/delayedEvents.ts`. The emulator is only included in `dev:emu`; panel builds don't contain it.
+
 ## Debugging on a panel
 
 `npm run build:dev` includes [eruda](https://github.com/liriliri/eruda), an on-screen dev console. Use it on a panel to check the console, network and `navigator.userAgent`.

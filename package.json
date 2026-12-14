@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:emu": "vite --mode emulator",
     "dev:host": "vite --host",
     "dev:debug": "vite --debug",
     "rebundle": "vite --force",
