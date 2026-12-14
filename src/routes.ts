@@ -3,27 +3,29 @@
 // DEKOM convention: 10 start, 15 loading, 99 shutdown, 100-400 main pages, 1000+ admin.
 import {
   ComputerScreenShareIcon,
-  VolumeHighIcon,
+  InformationCircleIcon,
+  Mic01Icon,
 } from "@hugeicons/core-free-icons";
 import { definePageRoutes } from "./core/router";
 import { joinMap } from "./joins";
 import PageAdmin from "./pages/PageAdmin";
-import PageAudio from "./pages/PageAudio";
 import PageLoading from "./pages/PageLoading";
+import PageMicrophones from "./pages/PageMicrophones";
 import PagePresentation from "./pages/PagePresentation";
 import PageShutdown from "./pages/PageShutdown";
 import PageStart from "./pages/PageStart";
+import { showcaseRoutes } from "./showcase/showcaseRoutes"; // showcase
 
 export const pageNumbers = {
   start: 10,
   loading: 15,
   shutdown: 99,
   presentation: 100,
-  audio: 200,
+  microphones: 200,
   admin: 1000,
 } as const;
 
-export const pageRoutes = definePageRoutes<"start" | "main">([
+export const pageRoutes = definePageRoutes([
   // Full-screen pages without navigation
   {
     pageNumber: pageNumbers.start,
@@ -56,21 +58,33 @@ export const pageRoutes = definePageRoutes<"start" | "main">([
       icon: ComputerScreenShareIcon,
     },
   },
+  ...showcaseRoutes.afterPresentation, // showcase
   {
-    pageNumber: pageNumbers.audio,
-    path: "/main/audio",
+    pageNumber: pageNumbers.microphones,
+    path: "/main/microphones",
     layout: "main",
-    page: PageAudio,
+    page: PageMicrophones,
     navigation: {
-      label: "Audio",
-      requestJoin: joinMap.navigation.audio,
-      icon: VolumeHighIcon,
+      label: "Mikrofone",
+      requestJoin: joinMap.navigation.microphones,
+      icon: Mic01Icon,
     },
   },
+  ...showcaseRoutes.afterMicrophones, // showcase
+
+  // Admin pages: own bottom navigation, "Admin verlassen" in the top bar
   {
     pageNumber: pageNumbers.admin,
     path: "/admin",
     layout: "main",
+    section: "admin",
     page: PageAdmin,
+    navigation: {
+      label: "System",
+      // Asking for the admin start page again is the same as entering admin
+      requestJoin: joinMap.admin.enter,
+      icon: InformationCircleIcon,
+    },
   },
+  ...showcaseRoutes.admin, // showcase
 ]);

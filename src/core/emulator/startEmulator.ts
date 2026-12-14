@@ -1,5 +1,9 @@
 import type { IEmulatorScenario } from "@crestron/ch5-crcomlib";
 import { startDelayedEvents, type DelayedEvent } from "./delayedEvents";
+import {
+  startPeriodicEvents,
+  type PeriodicAnalogEvent,
+} from "./periodicEvents";
 
 let isEmulatorRunning = false;
 
@@ -10,6 +14,7 @@ let isEmulatorRunning = false;
 export function startEmulator(
   scenario: IEmulatorScenario,
   delayedEvents: DelayedEvent[] = [],
+  periodicEvents: PeriodicAnalogEvent[] = [],
 ) {
   if (isEmulatorRunning) return;
   isEmulatorRunning = true;
@@ -18,6 +23,7 @@ export function startEmulator(
   emulator.loadScenario(scenario);
   emulator.run();
   startDelayedEvents(delayedEvents);
+  startPeriodicEvents(periodicEvents);
 
   console.info(
     `[Emulator] Running with ${scenario.cues.length} cues. No processor connection is made.`,

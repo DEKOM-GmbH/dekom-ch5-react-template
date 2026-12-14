@@ -1,7 +1,6 @@
 import { Slider, type SliderProps } from "@heroui/react";
-import { useEffect, useRef, useState } from "react";
 import type { AnalogJoin } from "../joins";
-import { useAnalogJoin } from "../joins/useJoins";
+import { useAnalogDrag } from "../joins/useAnalogDrag";
 import { useJoinState, type JoinStateProps } from "../joins/useJoinState";
 
 export interface CrSliderProps
@@ -46,31 +45,12 @@ export function CrSlider({
   className = "",
   ...sliderProps
 }: CrSliderProps) {
-  const output = useAnalogJoin(join);
-  const feedback = useAnalogJoin(feedbackJoin ?? join);
+  const { shownValue, drag, release } = useAnalogDrag({
+    join,
+    feedbackJoin,
+    sendIntervalMs,
+  });
   const { isVisible, isEnabled } = useJoinState({ visibleJoin, enabledJoin });
-
-  const [dragValue, setDragValue] = useState<number | undefined>(undefined);
-  const lastSendTime = useRef(0);
-  const pendingSend = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(pendingSend.current), []);
-
-  const sendThrottled = (value: number) => {
-    window.clearTimeout(pendingSend.current);
-    const waitMs = lastSendTime.current + sendIntervalMs - Date.now();
-    if (waitMs <= 0) {
-      lastSendTime.current = Date.now();
-      output.set(value);
-    } else {
-      pendingSend.current = window.setTimeout(() => {
-        lastSendTime.current = Date.now();
-        output.set(value);
-      }, waitMs);
-    }
-  };
-
-  const shownValue = dragValue ?? feedback.value;
 
   return (
     <Slider
@@ -86,17 +66,8 @@ export function CrSlider({
       getTooltipValue={(value) =>
         formatPercent(Number(value), minimum, maximum)
       }
-      onChange={(value) => {
-        const number = Array.isArray(value) ? value[0] : value;
-        setDragValue(number);
-        sendThrottled(number);
-      }}
-      onChangeEnd={(value) => {
-        const number = Array.isArray(value) ? value[0] : value;
-        window.clearTimeout(pendingSend.current);
-        output.set(number);
-        setDragValue(undefined);
-      }}
+      onChange={(value) => drag(Array.isArray(value) ? value[0] : value)}
+      onChangeEnd={(value) => release(Array.isArray(value) ? value[0] : value)}
     />
   );
 }

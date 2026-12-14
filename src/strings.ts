@@ -35,8 +35,24 @@ export const strings = {
   shutdownPage: {
     title: "System wird ausgeschaltet...",
   },
+  presentationPage: {
+    onDisplay: "Auf dem Display",
+    display: "Display",
+    displayOff: "Display ist aus",
+    warmingUp: "Display startet",
+    chooseSource: "Quelle wählen",
+    pictureOff: "Bild aus",
+    signal: "Signal",
+    noSignal: "Kein Signal",
+  },
+  microphonesPage: {
+    title: "Mikrofone",
+    room: "Raum",
+    muteAll: "Alle Mikrofone stumm",
+    echoCancellation: "Echounterdrückung",
+  },
   adminPage: {
-    title: "Administration",
+    title: "System",
     leave: "Admin verlassen",
     version: "Version",
     connection: "Verbindung",

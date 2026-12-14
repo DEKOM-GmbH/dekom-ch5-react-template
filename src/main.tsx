@@ -11,8 +11,15 @@ document.documentElement.style.fontSize = `${projectConfig.ui.rootFontSize}px`;
 // The import is behind a build-time constant, so panel builds don't contain the emulator.
 if (import.meta.env.MODE === "emulator") {
   Promise.all([import("./core/emulator"), import("./emulatorScenario")]).then(
-    ([{ startEmulator }, { emulatorScenario, emulatorDelayedEvents }]) =>
-      startEmulator(emulatorScenario, emulatorDelayedEvents),
+    ([
+      { startEmulator },
+      { emulatorScenario, emulatorDelayedEvents, emulatorPeriodicEvents },
+    ]) =>
+      startEmulator(
+        emulatorScenario,
+        emulatorDelayedEvents,
+        emulatorPeriodicEvents,
+      ),
   );
 }
 

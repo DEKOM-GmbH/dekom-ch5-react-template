@@ -5,10 +5,7 @@ import { useJoinState, type JoinStateProps } from "../joins/useJoinState";
 
 export interface CrButtonProps
   extends
-    Omit<
-      ButtonProps,
-      "onPressStart" | "onPressEnd" | "isDisabled" | "isLoading"
-    >,
+    Omit<ButtonProps, "onPressStart" | "onPressEnd" | "isLoading">,
     JoinStateProps {
   /** Sent high while the button is held, low on release (like a hard key) */
   join: DigitalJoin;
@@ -31,6 +28,7 @@ export function CrButton({
   enabledJoin,
   loadingJoin,
   className = "",
+  isDisabled = false,
   children,
   ...buttonProps
 }: CrButtonProps) {
@@ -47,7 +45,7 @@ export function CrButton({
       {...buttonProps}
       color={feedback.value ? activeColor : color}
       className={`${className} ${isVisible ? "" : "invisible"}`}
-      isDisabled={!isEnabled}
+      isDisabled={isDisabled || !isEnabled}
       isLoading={isLoading}
       onPressStart={press.setHigh}
       onPressEnd={press.setLow}
