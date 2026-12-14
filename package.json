@@ -23,7 +23,8 @@
     "deploy:xpanel": "ch5-cli deploy -p -H 0.0.0.0 -t controlsystem archive/dekom-ch5-react-template.ch5z",
     "deploy:panel": "ch5-cli deploy -p -H 0.0.0.0 -t touchscreen archive/dekom-ch5-react-template.ch5z --slow-mode",
     "prepare": "simple-git-hooks",
-    "test": "vitest run"
+    "test": "vitest run",
+    "new-project": "node scripts/new-project.mjs"
   },
   "dependencies": {
     "@crestron/ch5-crcomlib": "2.21.0",

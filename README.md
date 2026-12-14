@@ -2,7 +2,7 @@
 
 The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel project. Built with React, Vite, TypeScript, HeroUI and Tailwind CSS. No Construct involved.
 
-> This template is being rebuilt in phases. Phase 1 (this state) sets up the toolchain. Join hooks, components, routing, the showcase gallery and the emulator follow in the next phases.
+> This template is being rebuilt in phases. Done: toolchain, core (joins, components, overlays, XPanel environments), analog page router, showcase gallery. Next: emulator, dev and deploy tooling, then sharing the core across projects. <!-- showcase -->
 
 ## Requirements
 
@@ -128,6 +128,38 @@ With more than one IPID in an environment, XPanel shows an IPID picker in the to
 - **Offline**: the panel reports `Csig.Control_Systems_Offline_fb`, or XPanel lost its CIP connection.
 - **Processor starting**: connected, but the program has not set `system.processorReady` (digital 4) yet.
 - **Shutdown dialog** and **admin PIN dialog**: pulse `power.shutdown` (99) and `admin.enter` (6).
+
+<!-- showcase:start -->
+
+## Showcase gallery
+
+The template is also a gallery of every component type, for inspiration. Run `npm run dev:emu`, start the system and open the **Galerie** tab. Every example runs against the emulator and has a **Joins** chip with the joins it uses and code to copy.
+
+| Page        | Shows                                                                                                                                |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Buttons     | Momentary, processor toggle, interlocked group, mute, HeroUI variants, visible/enabled/loading by join, hold to confirm, status ring |
+| Audio       | 6-channel mixer with live level meters, master, rotary knobs, hold-to-ramp volume                                                    |
+| Quellen     | Source tiles with names and signal state, three-step share flow                                                                      |
+| Matrix      | 4 × 6 crosspoint grid, routing summary, presets (tap recall, hold save)                                                              |
+| Raum        | Clickable SVG floor plan, room combine with moving wall, light scenes and dimmers, blinds, climate knob                              |
+| Kamera      | PTZ direction pad, zoom, presets, tracking                                                                                           |
+| Displays    | Power with warm-up ring, input select, lift, multiview layout pictures                                                               |
+| Konferenz   | Dial pad, call status and timer, privacy mute, back to Teams                                                                         |
+| Eingaben    | PIN dialog, German on-screen keyboard, select, text field                                                                            |
+| Overlays    | Processor restart, fire alarm, room combined, toast from a serial join, shutdown dialog                                              |
+| Look & Feel | Brand color presets and root font size, live                                                                                         |
+
+Gallery joins are in the 2000–2999 range and its pages use page numbers 2000–2100, so they never collide with project joins.
+
+### Starting a customer project
+
+```sh
+npm run new-project -- --name af12345_kunde-raum
+```
+
+This deletes `src/showcase/`, removes every line marked `// showcase` (and `showcase:start` / `showcase:end` blocks, like this README section), sets the package name used for the archive and deploy files, and formats the result. Run it once, on a clean working tree.
+
+<!-- showcase:end -->
 
 ## How the Crestron libraries get into the build
 

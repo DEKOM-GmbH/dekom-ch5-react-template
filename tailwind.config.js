@@ -12,6 +12,38 @@ const fractions = Object.fromEntries(
   ),
 );
 
+// HeroUI's flat, light and bordered variants use shades like primary-600.
+// Without a full scale they fall back to HeroUI's default blue, so every brand
+// color gets 50-900 mixed from its DEFAULT (500) towards white and black.
+function brandColor(hex, foreground = "#ffffff") {
+  const channels = [1, 3, 5].map((start) =>
+    parseInt(hex.slice(start, start + 2), 16),
+  );
+  const mix = (target, amount) =>
+    "#" +
+    channels
+      .map((channel) =>
+        Math.round(channel + (target - channel) * amount)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("");
+  return {
+    50: mix(255, 0.9),
+    100: mix(255, 0.8),
+    200: mix(255, 0.6),
+    300: mix(255, 0.4),
+    400: mix(255, 0.2),
+    500: hex,
+    600: mix(0, 0.15),
+    700: mix(0, 0.3),
+    800: mix(0, 0.45),
+    900: mix(0, 0.6),
+    DEFAULT: hex,
+    foreground,
+  };
+}
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -35,9 +67,9 @@ export default {
           colors: {
             background: { DEFAULT: colors.stone[300] },
             default: { DEFAULT: colors.stone[200] },
-            primary: { DEFAULT: "#c44700", foreground: "#ffffff" },
-            secondary: { DEFAULT: "#009999", foreground: "#ffffff" },
-            danger: { DEFAULT: "#d4021d", foreground: "#ffffff" },
+            primary: brandColor("#c44700"),
+            secondary: brandColor("#009999"),
+            danger: brandColor("#d4021d"),
           },
         },
       },

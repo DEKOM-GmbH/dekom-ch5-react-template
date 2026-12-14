@@ -118,3 +118,34 @@ export function useSerialJoin(
   );
   return { value: join ? value : defaultJoinValue.serial, set };
 }
+
+/**
+ * Feedback of a whole list of digital joins at once, e.g. "is any source selected?".
+ * One hook call however long the list is, so it is safe with join ranges.
+ */
+export function useDigitalJoinValues(joins: DigitalJoin[]): boolean[] {
+  const names = joins.map((join) => join.name).join("|");
+
+  const listen = useCallback(
+    (notify: () => void) => {
+      const stopListening = names
+        .split("|")
+        .map((name) => listenToJoin({ kind: "digital", name }, notify));
+      return () => stopListening.forEach((stop) => stop());
+    },
+    [names],
+  );
+
+  // A string snapshot ("1010") stays equal between renders when nothing changed
+  const read = useCallback(
+    () =>
+      names
+        .split("|")
+        .map((name) => (readJoin({ kind: "digital", name }) ? "1" : "0"))
+        .join(""),
+    [names],
+  );
+
+  const snapshot = useSyncExternalStore(listen, read, read);
+  return useMemo(() => [...snapshot].map((bit) => bit === "1"), [snapshot]);
+}

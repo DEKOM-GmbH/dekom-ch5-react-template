@@ -13,6 +13,7 @@ import PageLoading from "./pages/PageLoading";
 import PagePresentation from "./pages/PagePresentation";
 import PageShutdown from "./pages/PageShutdown";
 import PageStart from "./pages/PageStart";
+import { showcaseRoutes } from "./showcase/showcaseRoutes"; // showcase
 
 export const pageNumbers = {
   start: 10,
@@ -23,7 +24,7 @@ export const pageNumbers = {
   admin: 1000,
 } as const;
 
-export const pageRoutes = definePageRoutes<"start" | "main">([
+export const pageRoutes = definePageRoutes([
   // Full-screen pages without navigation
   {
     pageNumber: pageNumbers.start,
@@ -73,4 +74,6 @@ export const pageRoutes = definePageRoutes<"start" | "main">([
     layout: "main",
     page: PageAdmin,
   },
+
+  ...showcaseRoutes, // showcase
 ]);

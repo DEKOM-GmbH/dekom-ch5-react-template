@@ -9,8 +9,13 @@ import { joinMap } from "./joins";
 import MainLayout from "./layouts/MainLayout";
 import StartLayout from "./layouts/StartLayout";
 import { pageRoutes } from "./routes";
+import ShowcaseLayout from "./showcase/ShowcaseLayout"; // showcase
 
-const layouts = { start: StartLayout, main: MainLayout };
+const layouts = {
+  start: StartLayout,
+  main: MainLayout,
+  showcase: ShowcaseLayout, // showcase
+};
 
 export default function App() {
   const navigate = useNavigate();

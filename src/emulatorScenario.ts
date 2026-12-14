@@ -14,10 +14,19 @@ import {
   startSerial,
   toggleDigital,
   type DelayedEvent,
+  type PeriodicAnalogEvent,
 } from "./core/emulator";
 import { digitalJoin } from "./core/joins";
 import { joinMap } from "./joins";
 import { pageNumbers } from "./routes";
+// showcase:start
+import {
+  showcaseCues,
+  showcaseDelayedEvents,
+  showcaseOnStart,
+  showcasePeriodicEvents,
+} from "./showcase/showcaseScenario";
+// showcase:end
 
 const {
   system,
@@ -112,8 +121,15 @@ export const emulatorScenario: IEmulatorScenario = {
     startDigital(audio.echoCancellationOn, true),
     startSerial(room.title, "Besprechungsraum 4.12"),
     startSerial(presentation.sourceName, "Laptop HDMI"),
+    ...showcaseOnStart, // showcase
   ],
-  cues: [...powerCues, ...navigationCues, ...townhallCues, ...audioCues],
+  cues: [
+    ...powerCues,
+    ...navigationCues,
+    ...townhallCues,
+    ...audioCues,
+    ...showcaseCues, // showcase
+  ],
 };
 
 export const emulatorDelayedEvents: DelayedEvent[] = [
@@ -127,4 +143,9 @@ export const emulatorDelayedEvents: DelayedEvent[] = [
     delayMs: shutdownDurationMs,
     thenPulseEvent: shutdownFinished.name,
   },
+  ...showcaseDelayedEvents, // showcase
+];
+
+export const emulatorPeriodicEvents: PeriodicAnalogEvent[] = [
+  ...showcasePeriodicEvents, // showcase
 ];

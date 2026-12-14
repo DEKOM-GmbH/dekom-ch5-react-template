@@ -59,6 +59,13 @@ export const followAnalog = (join: JoinName): IEmulatorAction => ({
   logic: "link",
 });
 
+/** Copies the triggering event's value into another feedback (use in onAnalogChange). */
+export const followAnalogInto = (targetJoin: JoinName): IEmulatorAction => ({
+  type: "number",
+  state: asJoinName(targetJoin),
+  logic: "link",
+});
+
 export const increaseAnalog = (
   join: JoinName,
   step: number,
@@ -102,6 +109,13 @@ export const setSerial = (join: JoinName, value: string): IEmulatorAction => ({
   state: asJoinName(join),
   logic: "set",
   value,
+});
+
+/** Feedback follows the sent text (e.g. a text input). */
+export const followSerial = (join: JoinName): IEmulatorAction => ({
+  type: "string",
+  state: asJoinName(join),
+  logic: "link",
 });
 
 /** Exactly one of the joins is high, the others low (e.g. source select, page tabs). */
