@@ -1,121 +1,137 @@
-# CH5 Vite+React+TypeScript SPA project demo
+# DEKOM CH5 React Touchpanel Template
 
-This project is a minimal demonstration of turning a Vite project with React + TypeScript acting as a single page application into a CH5 project.
+The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel project. Built with React, Vite, TypeScript, HeroUI and Tailwind CSS. No Construct involved.
 
-## Usage
-
-Run `npm i` to install all dependencies.
-
-Run the `build` script to build the project.
-
-Run the `archive` script to package the contents of the /dist/ directory into a .ch5z that can be loaded onto a control system or panel.
-
-Run the `deploy:xpanel` script to upload the .ch5z to the control system as a WebXPanel. Adjust the IP address to match your control system.
-
-Run the `deploy:panel` script to upload the .ch5z to a touch panel as local project. Adjust the IP address to match your panel.
+> This template is being rebuilt in phases. Phase 1 (this state) sets up the toolchain. Join hooks, components, routing, the showcase gallery and the emulator follow in the next phases.
 
 ## Requirements
 
-- You must have Node.js 20.04.0 or higher and NPM 9.7.2 or higher. For more information see [System Requirements](https://sdkcon78221.crestron.com/sdk/Crestron_HTML5UI/Content/Topics/QS-System-Requirements.htm)
-- The control system must have SSL and authentication enabled. For more information see [Control System Configuration](https://sdkcon78221.crestron.com/sdk/Crestron_HTML5UI/Content/Topics/Platforms/X-CS-Settings.htm)
-- At the time of writing CH5 projects are only supported on 3 and 4-series processors (including VC-4), TST-1080, X60, and X70 panels, and the Crestron One app. For more information see [System Requirements](https://sdkcon78221.crestron.com/sdk/Crestron_HTML5UI/Content/Topics/QS-System-Requirements.htm)
+- Node.js 22 or newer
+- A 3- or 4-series processor or VC-4 with SSL and authentication enabled ([Crestron docs](https://sdkcon78221.crestron.com/sdk/Crestron_HTML5UI/Content/Topics/Platforms/X-CS-Settings.htm))
+- A TSW/TS x60 or x70 panel, or the Crestron One app
 
-## Authentication
+## Stack
 
-Historically authenticating a CH5 session is handled by a redirect initiated by the WebXPanel library to the processor/server authentication service. However since CH5 2.8.0 an authentication token can be created on the processor/server instead of requiring manual user input for authentication. For processors (4-series only) this is handled via the ```websockettoken generate``` command. On VirtualControl servers the token is generated in the [web interface](https://docs.crestron.com/en-us/8912/content/topics/configuration/Web-Configuration.htm?#Tokens)
+| Package      | Version | Notes                                          |
+| ------------ | ------- | ---------------------------------------------- |
+| React        | 19.3    |                                                |
+| Vite         | 8.4     | Single-file build via `vite-plugin-singlefile` |
+| TypeScript   | 6.0     |                                                |
+| HeroUI       | 2.8.10  | Same major as all live projects                |
+| Tailwind CSS | 3.4 LTS | `tailwind.config.js` + PostCSS                 |
+| React Router | 7       | `MemoryRouter` only                            |
+| CrComLib     | 2.21.0  | Pinned                                         |
+| WebXPanel    | 2.8.0   | Pinned                                         |
 
-## The entry point
+## Scripts
 
-The entry point is where the Crestron libraries (UMD) will be loaded into the application. In this demo index.html is treated as the entry point for the Crestron libraries.
+| Script                  | What it does                                                        |
+| ----------------------- | ------------------------------------------------------------------- |
+| `npm run dev`           | Dev server on localhost                                             |
+| `npm run dev:host`      | Dev server reachable from other devices (e.g. a panel browser)      |
+| `npm run dev:emu`       | Dev server against the built-in emulator, no processor needed       |
+| `npm run check`         | Prettier check, ESLint, TypeScript, unit tests                      |
+| `npm run test`          | Unit tests (Vitest) only                                            |
+| `npm run build`         | Production build into `dist/`, then the build check                 |
+| `npm run build:dev`     | Same, with sourcemaps and eruda                                     |
+| `npm run archive`       | Packs `dist/` into `archive/<name>.ch5z`                            |
+| `npm run compile`       | `check` + `build` + `archive`: run this before every delivery       |
+| `npm run deploy:panel`  | Uploads the archive to a touch panel (`-t touchscreen`)             |
+| `npm run deploy:xpanel` | Uploads the archive to the processor as XPanel (`-t controlsystem`) |
+| `npm run format`        | Formats everything with Prettier                                    |
 
-## Contracts
+Set the IP addresses in the `deploy:*` scripts for your project.
 
-A [contract](https://sdkcon78221.crestron.com/sdk/Crestron_HTML5UI/Content/Topics/CE-Overview.htm) is a document that defines how the elements in a UI will interact with a control system program. The Contract Editor outputs programming files for SIMPL Windows and C#, as well as an interface (.cse2j) file for a UI project to reference to interact with said programming files. This allows a UI and program to use descriptive names in a program; so rather than "digital join 1" a UI can reference "HomePage.Lighting.AllOff", which is much easier to read and understand at a glance.
+## Conventions
 
-A contract interface (.cse2j) file can be used at both build and run time. At build time the contract file is referenced by the CH5 `archive` script (see [package.json](package.json)), while at run time it must be placed in `/config/contract.cse2j` (named exactly) at the root level of the served files.
+- **Archives are committed.** `archive/*.ch5z` is tracked in git on purpose, so every delivered build is in the history.
+- **Pre-commit hook.** `simple-git-hooks` + `lint-staged` run Prettier and ESLint on staged files. It installs itself on `npm install`.
+- **Deploy targets.** Only `touchscreen` (panels) and `controlsystem` (XPanel on the processor).
+- **Scale.** `ui.rootFontSize` in `src/config.ts` sets the root `font-size`, which scales every rem-based size.
+- **Brand colors.** Set in the HeroUI theme in `tailwind.config.js`.
 
-## CH5 Web Components
+## Project files
 
-The Crestron HTML5 library (CH5, CrComLib) includes [purpose built HTML5 tags](https://sdkcon78221.crestron.com/sdk/Crestron_HTML5UI/Content/Topics/UI-QS-Common-Attribute-Property.htm) (web components) that can be included in HTML markup. These web components include things like `ch5-button` and `ch5-dpad`. In an HTML5 project that uses a standard framework such as React these components are not generally necessary and aren't as flexible as JSX. However, there are some components that cannot be reproduced in React such as the `ch5-video` for displaying RTSP streams on Crestron touchpanels and the Crestron One app. For that reason this project does support the use of CH5 components. The [globals.d.ts](/src/globals.d.ts) file contains bindings to map the CH5 web components to the JSX interface so they can be used without error and maintain type safety.
+Everything that changes from job to job lives in four files. `src/core/` is the same in every project.
 
-## Progressive Web App (PWA)
+| File                      | What goes in it                                                           |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `src/config.ts`           | Project name and logo, XPanel environments (site + dev), admin PIN, scale |
+| `src/joins.ts`            | Every join with a readable name, starting from the DEKOM defaults         |
+| `src/strings.ts`          | All UI text (German)                                                      |
+| `src/emulatorScenario.ts` | What the fake processor does in `npm run dev:emu`                         |
 
-Progressive web apps are HTML5 apps that can be "installed" on devices from browsers onto PC/Mac/iOS/Android devices. Browsers require strict security to perform this - so the server must serve the project via HTTPS and the server certificate must be signed by a CA that is trusted by the client device. See the wiki for this demo which details [how to create a certificate chain](https://github.com/jphillipsCrestron/ch5-react-ts-template/wiki/Creating-a-certificate-chain-(for-PWA)). PWA's are defined via a manifest JSON file which describes the PWA, and a service worker js file that is responsible for caching files for later retrieval in the event that the device loses network connectivity to the server so the user will still see the project.
+### Joins
 
-This demo uses the [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) package to generate a manifest and service worker with the parameters defined in the [vite.config.ts](vite.config.ts) file, which goes into more detail about each parameter and requirements. For more information on PWA's in general, refer to [MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps).
-
-### Initialize the WebXPanel library if running in a browser:
-
-```ts
-const webXPanelConfig = useMemo(() => ({
-   ipId: '0x03',
-   host: '0.0.0.0',
-   roomId: '',
-   authToken: ''
-}), []);
-
-useWebXPanel(webXPanelConfig);
-```
-
-### Receive data via joins from the control system:
-
-```ts
-useEffect(() => {
-   const d1Id = window.CrComLib.subscribeState('b', '1', (value: boolean) => setDigitalState(value));
-   const a1Id = window.CrComLib.subscribeState('n', '1', (value: number) => setAnalogState(value));
-   const s1Id = window.CrComLib.subscribeState('s', '1', (value: string) => setSerialState(value));
-
-   // Contracts
-   const dc1Id = window.CrComLib.subscribeState('b', 'HomePage.DigitalState', (value: boolean) => setDigitalContractState(value));
-   const ac1Id = window.CrComLib.subscribeState('n', 'HomePage.AnalogState', (value: number) => setAnalogContractState(value));
-   const sc1Id = window.CrComLib.subscribeState('s', 'HomePage.StringState', (value: string) => setSerial
-
-   return () => {
-      // Unsubscribe from digital, analog, and serial joins 1 when component unmounts
-      window.CrComLib.unsubscribeState('b', '1', d1Id);
-      window.CrComLib.unsubscribeState('n', '1', a1Id);
-      window.CrComLib.unsubscribeState('s', '1', s1Id);
-
-      // Contracts
-      window.CrComLib.unsubscribeState('b', 'HomePage.DigitalState', dc1Id);
-      window.CrComLib.unsubscribeState('n', 'HomePage.AnalogState', ac1Id);
-      window.CrComLib.unsubscribeState('s', 'HomePage.StringState', sc1Id);
-   }
-}, []);
-```
-
-### Send data via joins to the control system:
+Joins are declared once in `src/joins.ts` and passed around as typed values, never as bare numbers:
 
 ```ts
-const sendDigital = (value: boolean) => window.CrComLib.publishEvent('b', '1', value);
-const sendAnalog = (value: number) => window.CrComLib.publishEvent('n', '1', value);
-const sendSerial = (value: string) => window.CrComLib.publishEvent('s', '1', value);
+export const joinMap = defineJoinMap({
+  ...defaultJoinMap, // page 1, processor ready 4, start 11, shutdown 99, admin 6/7, room name serial 1
+  audio: { volume: analogJoin(21), microphoneMute: digitalJoin(121) },
+});
 
-// Contracts
-const sendDigitalContract = (value: boolean) => window.CrComLib.publishEvent('b', 'HomePage.DigitalEvent', value);
-const sendAnalogContract = (value: number) => window.CrComLib.publishEvent('n', 'HomePage.AnalogEvent', value);
-const sendSerialContract = (value: string) => window.CrComLib.publishEvent('s', 'HomePage.StringEvent', value);
+<CrSlider join={joinMap.audio.volume} />
+<CrMuteButton join={joinMap.audio.microphoneMute} device="microphone" />
 ```
 
-### Using CH5 components
+Pages and components never call `window.CrComLib` themselves (ESLint blocks it outside `src/core/`). They use:
 
-```tsx
-// Import a CH5 theme (coming from the @crestron/ch5-theme package) for CH5 CSS (required when a CH5 component is in use)
-// If not using a CH5 component in the project then do not import the CSS as that adds ~2mb to the bundle size.
-import '@crestron/ch5-theme/output/themes/light-theme.css'
+- **Components** in `src/core/components`: `CrButton`, `CrMuteButton`, `CrSlider`, `CrToggle`, `CrProgressBar`, `CrProgressCircular`, `CrSerialText`. All take `visibleJoin` / `enabledJoin` (and `CrButton` takes `loadingJoin`) and pass every other HeroUI prop through.
+- **Hooks** in `src/core/joins`: `useDigitalJoin`, `useAnalogJoin`, `useSerialJoin` (value + `set` / `pulse`), `useRampingJoin` for RCB ramps.
+- **`sendJoin`** for code outside components: `sendJoin.pulse(joinMap.power.shutdown)`.
 
-function App() {
-   return (
-      <div>
-         <p>I'm regular JSX!</p>
-         <ch5-button type="info" label="I'm a CH5 button!"></ch5-button>
-         <ch5-video 
-            url="rtsp://0.0.0.0:554" 
-            userId='username' 
-            password='password' 
-            size="regular">
-         </ch5-video>
-      <div/>
-   )
-}
+All feedback goes through one shared store: one CrComLib subscription per join however many components show it, and nothing is ever sent to the processor on unmount.
+
+### XPanel environments
+
+`config.xpanel.site` is the real processor. **Every production build uses it**, so a delivered `.ch5z` can never point at the office. `config.xpanel.development` lists processors for the dev server only (they are removed from production builds). The dev server picks one by:
+
+1. `VITE_XPANEL_ENVIRONMENT=office` in your own `.env.local`, or
+2. `whenOpenedOnHost`: the host name you opened the dev server on, or
+3. the first development entry.
+
+With more than one IPID in an environment, XPanel shows an IPID picker in the top bar; the choice is remembered per browser. On the dev server a badge in the bottom-left corner shows the environment, host, IPID and connection state.
+
+### Overlays
+
+- **Offline**: the panel reports `Csig.Control_Systems_Offline_fb`, or XPanel lost its CIP connection.
+- **Processor starting**: connected, but the program has not set `system.processorReady` (digital 4) yet.
+- **Shutdown dialog** and **admin PIN dialog**: pulse `power.shutdown` (99) and `admin.enter` (6).
+
+## How the Crestron libraries get into the build
+
+`index.html` loads three classic scripts that must sit next to it in `dist/`, in this order:
+
+1. `index.js` (WebXPanel)
+2. `cr-com-lib.js` (CrComLib)
+3. the app
+
+`vite.config.ts` copies them from `node_modules` with `vite-plugin-static-copy`, so they always match `package.json`. The WebXPanel worker has a hashed file name, so it is matched by glob (`*.worker.js`). After every build, `scripts/check-build.mjs` fails the build if any of these files is missing.
+
+Do not put Crestron libraries in `public/`: those copies would not follow version updates. Logos, favicon and other images go in `public/assets/` and are referenced as `./assets/<file>`.
+
+The two Vite warnings `<script src="./index.js"> ... can't be bundled without type="module"` are expected: those scripts are copied, not bundled.
+
+## Emulator
+
+`npm run dev:emu` runs the UI against the CrComLib emulator instead of a processor (no XPanel connection is made). The scenario is `src/emulatorScenario.ts`, written against the same `joinMap` as the UI with readable builders from `src/core/emulator`:
+
+```ts
+onPress(power.start, [
+  setDigital(power.starting, true),
+  rampAnalog(power.startupProgress, { from: 0, to: 65535, durationMs: 3000 }),
+]),
+onAnalogChange(audio.volume, [followAnalog(audio.volume)]),
+onPress(audio.microphoneMute, [toggleDigital(audio.microphoneMute)]),
 ```
+
+Things that take time on a real system (start-up, warm-up) use a delayed event (`emulatorDelayedEvents`). The emulator is only included in `dev:emu`; panel builds don't contain it.
+
+## Debugging on a panel
+
+`npm run build:dev` includes [eruda](https://github.com/liriliri/eruda), an on-screen dev console. Use it on a panel to check the console, network and `navigator.userAgent`.
+
+## CH5 web components
+
+`src/globals.d.ts` types the CH5 web components (`ch5-button`, `ch5-video`, ...) for JSX, so they can be used where React has no equivalent.

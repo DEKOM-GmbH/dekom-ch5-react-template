@@ -1,48 +1,29 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useLocation } from "react-router";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router";
+import { useDigitalJoin } from "../core/joins";
+import { joinMap } from "../joins";
 
-
+/**
+ * Follows the processor's digital page joins (high = show this page).
+ * Phase 3 replaces this with the analog page router on system.currentPage.
+ */
 export default function CrPageRouter() {
-    const navigate = useNavigate();
-    const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const showStart = useDigitalJoin(joinMap.pages.start).value;
+  const showMode = useDigitalJoin(joinMap.pages.mode).value;
+  const showAudio = useDigitalJoin(joinMap.pages.audio).value;
 
-    // Page Visibility Join, best keep on always high and no pulse!
-    const [join51, setJoin51] = useState(false);
-    const [join52, setJoin52] = useState(false);
+  useEffect(() => {
+    const wantedPath = showStart
+      ? "/"
+      : showMode
+        ? "/main"
+        : showAudio
+          ? "/main/audio"
+          : undefined;
+    if (wantedPath && wantedPath !== pathname) navigate(wantedPath);
+  }, [showStart, showMode, showAudio, pathname, navigate]);
 
-    useEffect(() => {
-
-        const navigate1Subscribe = window.CrComLib.subscribeState(
-            "boolean",
-            "51",
-            (value: boolean) => setJoin51(value)
-        )
-        const navigate2Subscribe = window.CrComLib.subscribeState(
-            "boolean",
-            "52",
-            (value: boolean) => setJoin52(value)
-        );
-
-        if (join51 && pathname != "/main") navigate("/main");
-        if (join52 && pathname != "/main/audio") navigate("/main/audio");
-
-        return (() => {
-            window.CrComLib.unsubscribeState(
-                "boolean",
-                "51",
-                navigate1Subscribe
-            )
-            window.CrComLib.unsubscribeState(
-                "boolean",
-                "52",
-                navigate2Subscribe
-            )
-        }
-        );
-    })
-
-    return (
-        <>
-        </>
-    );
+  return null;
 }

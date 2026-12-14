@@ -85,41 +85,160 @@ declare module "@react-types/shared" {
 declare module "react/jsx-runtime" {
   namespace JSX {
     interface IntrinsicElements {
-      "ch5-animation": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Animation> & Partial<ICh5AnimationAttributes>, Ch5Animation>;
-      "ch5-background": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Background> & Partial<ICh5BackgroundAttributes>, Ch5Background>;
-      "ch5-button": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Button> & Partial<ICh5ButtonAttributes>, Ch5Button>;
-      "ch5-button-list": React.DetailedHTMLProps<React.HTMLAttributes<Ch5ButtonList> & Partial<ICh5ButtonListAttributes>, Ch5ButtonList>;
-      "ch5-color-chip": React.DetailedHTMLProps<React.HTMLAttributes<Ch5ColorChip> & Partial<ICh5ColorChipAttributes>, Ch5ColorChip>;
-      "ch5-color-picker": React.DetailedHTMLProps<React.HTMLAttributes<Ch5ColorPicker> & Partial<ICh5ColorPickerAttributes>, Ch5ColorPicker>;
-      "ch5-dpad": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Dpad> & Partial<ICh5DpadAttributes>, Ch5Dpad>;
-      "ch5-datetime": React.DetailedHTMLProps<React.HTMLAttributes<Ch5DateTime> & Partial<ICh5DateTimeAttributes>, Ch5DateTime>;
-      "ch5-form": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Form> & Partial<ICh5FormAttributes>, Ch5Form>;
-      "ch5-image": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Image> & Partial<ICh5ImageAttributes>, Ch5Image>;
-      "ch5-import-htmlsnippet": React.DetailedHTMLProps<React.HTMLAttributes<Ch5ImportHtmlSnippet> & Partial<ICh5ImportHtmlSnippetAttributes>, Ch5ImportHtmlSnippet>;
-      "ch5-keypad": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Keypad> & Partial<ICh5KeypadAttributes>, Ch5Keypad>;
-      "ch5-jointottext-boolean": React.DetailedHTMLProps<React.HTMLAttributes<Ch5JoinToTextBoolean> & Partial<ICh5JoinToTextBooleanAttributes>, Ch5JoinToTextBoolean>;
-      "ch5-jointottext-numeric": React.DetailedHTMLProps<React.HTMLAttributes<Ch5JoinToTextNumeric> & Partial<ICh5JoinToTextNumericAttributes>, Ch5JoinToTextNumeric>;
-      "ch5-jointottext-string": React.DetailedHTMLProps<React.HTMLAttributes<Ch5JoinToTextString> & Partial<ICh5JoinToTextStringAttributes>, Ch5JoinToTextString>;
-      "ch5-list": React.DetailedHTMLProps<React.HTMLAttributes<Ch5List> & Partial<ICh5ListAttributes>, Ch5List>;
-      "ch5-modal-dialog": React.DetailedHTMLProps<React.HTMLAttributes<Ch5ModalDialog> & Partial<ICh5ModalDialogAttributes>, Ch5ModalDialog>;
-      "ch5-overlay-panel": React.DetailedHTMLProps<React.HTMLAttributes<Ch5OverlayPanel> & Partial<ICh5OverlayPanelAttributes>, Ch5OverlayPanel>;
-      "ch5-qrcode": React.DetailedHTMLProps<React.HTMLAttributes<Ch5QrCode> & Partial<ICh5QrCodeAttributes>, Ch5QrCode>;
-      "ch5-segmented-gauge": React.DetailedHTMLProps<React.HTMLAttributes<Ch5SegmentedGauge> & Partial<ICh5SegmentedGaugeAttributes>, Ch5SegmentedGauge>;
-      "ch5-select": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Select> & Partial<ICh5SelectAttributes>, Ch5Select>;
-      "ch5-select-option": React.DetailedHTMLProps<React.HTMLAttributes<Ch5SelectOption> & Partial<ICh5SelectOptionAttributes>, Ch5SelectOption>;
-      "ch5-signal-level-gauge": React.DetailedHTMLProps<React.HTMLAttributes<Ch5SignalLevelGauge> & Partial<ICh5SignalLevelGaugeAttributes>, Ch5SignalLevelGauge>;
-      "ch5-slider": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Slider> & Partial<ICh5SliderAttributes>, Ch5Slider>;
-      "ch5-spinner": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Spinner> & Partial<ICh5SpinnerAttributes>, Ch5Spinner>;
-      "ch5-subpage-reference-list": React.DetailedHTMLProps<React.HTMLAttributes<Ch5SubpageReferenceList> & Partial<ICh5SubpageReferenceListAttributes>, Ch5SubpageReferenceList>;
-      "ch5-tab-button": React.DetailedHTMLProps<React.HTMLAttributes<Ch5TabButton> & Partial<ICh5TabButtonAttributes>, Ch5TabButton>;
-      "ch5-template": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Template> & Partial<ICh5TemplateAttributes>, Ch5Template>;
-      "ch5-text": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Text> & Partial<ICh5TextAttributes>, Ch5Text>;
-      "ch5-textinput": React.DetailedHTMLProps<React.HTMLAttributes<Ch5TextInput> & Partial<ICh5TextInputAttributes>, Ch5TextInput>;
-      "ch5-toggle": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Toggle> & Partial<ICh5ToggleAttributes>, Ch5Toggle>;
-      "ch5-triggerview": React.DetailedHTMLProps<React.HTMLAttributes<Ch5TriggerView> & Partial<ICh5TriggerViewAttributes>, Ch5TriggerView>;
-      "ch5-video": React.DetailedHTMLProps<React.HTMLAttributes<Ch5Video> & Partial<ICh5VideoAttributes>, Ch5Video>;
-      "ch5-video-switcher": React.DetailedHTMLProps<React.HTMLAttributes<Ch5VideoSwitcher> & Partial<ICh5VideoSwitcherAttributes>, Ch5VideoSwitcher>;
-      "ch5-wifi-signal-level-gauge": React.DetailedHTMLProps<React.HTMLAttributes<Ch5WifiSignalLevelGauge> & Partial<ICh5WifiSignalLevelGaugeAttributes>, Ch5WifiSignalLevelGauge>;
+      "ch5-animation": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Animation> & Partial<ICh5AnimationAttributes>,
+        Ch5Animation
+      >;
+      "ch5-background": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Background> & Partial<ICh5BackgroundAttributes>,
+        Ch5Background
+      >;
+      "ch5-button": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Button> & Partial<ICh5ButtonAttributes>,
+        Ch5Button
+      >;
+      "ch5-button-list": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5ButtonList> & Partial<ICh5ButtonListAttributes>,
+        Ch5ButtonList
+      >;
+      "ch5-color-chip": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5ColorChip> & Partial<ICh5ColorChipAttributes>,
+        Ch5ColorChip
+      >;
+      "ch5-color-picker": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5ColorPicker> &
+          Partial<ICh5ColorPickerAttributes>,
+        Ch5ColorPicker
+      >;
+      "ch5-dpad": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Dpad> & Partial<ICh5DpadAttributes>,
+        Ch5Dpad
+      >;
+      "ch5-datetime": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5DateTime> & Partial<ICh5DateTimeAttributes>,
+        Ch5DateTime
+      >;
+      "ch5-form": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Form> & Partial<ICh5FormAttributes>,
+        Ch5Form
+      >;
+      "ch5-image": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Image> & Partial<ICh5ImageAttributes>,
+        Ch5Image
+      >;
+      "ch5-import-htmlsnippet": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5ImportHtmlSnippet> &
+          Partial<ICh5ImportHtmlSnippetAttributes>,
+        Ch5ImportHtmlSnippet
+      >;
+      "ch5-keypad": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Keypad> & Partial<ICh5KeypadAttributes>,
+        Ch5Keypad
+      >;
+      "ch5-jointottext-boolean": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5JoinToTextBoolean> &
+          Partial<ICh5JoinToTextBooleanAttributes>,
+        Ch5JoinToTextBoolean
+      >;
+      "ch5-jointottext-numeric": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5JoinToTextNumeric> &
+          Partial<ICh5JoinToTextNumericAttributes>,
+        Ch5JoinToTextNumeric
+      >;
+      "ch5-jointottext-string": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5JoinToTextString> &
+          Partial<ICh5JoinToTextStringAttributes>,
+        Ch5JoinToTextString
+      >;
+      "ch5-list": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5List> & Partial<ICh5ListAttributes>,
+        Ch5List
+      >;
+      "ch5-modal-dialog": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5ModalDialog> &
+          Partial<ICh5ModalDialogAttributes>,
+        Ch5ModalDialog
+      >;
+      "ch5-overlay-panel": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5OverlayPanel> &
+          Partial<ICh5OverlayPanelAttributes>,
+        Ch5OverlayPanel
+      >;
+      "ch5-qrcode": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5QrCode> & Partial<ICh5QrCodeAttributes>,
+        Ch5QrCode
+      >;
+      "ch5-segmented-gauge": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5SegmentedGauge> &
+          Partial<ICh5SegmentedGaugeAttributes>,
+        Ch5SegmentedGauge
+      >;
+      "ch5-select": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Select> & Partial<ICh5SelectAttributes>,
+        Ch5Select
+      >;
+      "ch5-select-option": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5SelectOption> &
+          Partial<ICh5SelectOptionAttributes>,
+        Ch5SelectOption
+      >;
+      "ch5-signal-level-gauge": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5SignalLevelGauge> &
+          Partial<ICh5SignalLevelGaugeAttributes>,
+        Ch5SignalLevelGauge
+      >;
+      "ch5-slider": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Slider> & Partial<ICh5SliderAttributes>,
+        Ch5Slider
+      >;
+      "ch5-spinner": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Spinner> & Partial<ICh5SpinnerAttributes>,
+        Ch5Spinner
+      >;
+      "ch5-subpage-reference-list": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5SubpageReferenceList> &
+          Partial<ICh5SubpageReferenceListAttributes>,
+        Ch5SubpageReferenceList
+      >;
+      "ch5-tab-button": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5TabButton> & Partial<ICh5TabButtonAttributes>,
+        Ch5TabButton
+      >;
+      "ch5-template": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Template> & Partial<ICh5TemplateAttributes>,
+        Ch5Template
+      >;
+      "ch5-text": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Text> & Partial<ICh5TextAttributes>,
+        Ch5Text
+      >;
+      "ch5-textinput": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5TextInput> & Partial<ICh5TextInputAttributes>,
+        Ch5TextInput
+      >;
+      "ch5-toggle": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Toggle> & Partial<ICh5ToggleAttributes>,
+        Ch5Toggle
+      >;
+      "ch5-triggerview": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5TriggerView> &
+          Partial<ICh5TriggerViewAttributes>,
+        Ch5TriggerView
+      >;
+      "ch5-video": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5Video> & Partial<ICh5VideoAttributes>,
+        Ch5Video
+      >;
+      "ch5-video-switcher": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5VideoSwitcher> &
+          Partial<ICh5VideoSwitcherAttributes>,
+        Ch5VideoSwitcher
+      >;
+      "ch5-wifi-signal-level-gauge": React.DetailedHTMLProps<
+        React.HTMLAttributes<Ch5WifiSignalLevelGauge> &
+          Partial<ICh5WifiSignalLevelGaugeAttributes>,
+        Ch5WifiSignalLevelGauge
+      >;
     }
   }
 }

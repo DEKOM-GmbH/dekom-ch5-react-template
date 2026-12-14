@@ -1,32 +1,71 @@
 import { Card, CardBody, CardHeader } from "@heroui/react";
-import { MuteButtonType } from "../assets/variables/enums";
-import { CrButton } from "../components/CrButtons";
-import { CrProgressBar } from "../components/CrProgressBar";
-import { CrProgressCircular } from "../components/CrProgressCircular";
-import { CrSlider } from "../components/CrSliders";
+import {
+  CrButton,
+  CrMuteButton,
+  CrSerialText,
+  CrSlider,
+  CrToggle,
+} from "../core/components";
+import { joinMap } from "../joins";
 
 export default function ContentMain() {
-    return (
-        <div className="h-[1000px] flex flex-col justify-center">
-            <div className="flex flex-row justify-between m-4">
-                <div className="flex flex-col flex-auto justify-center">
-                    <center>Townhall Mode</center>
-                    <CrButton joinNumber="301" className="h-20">MTR</CrButton>
-                    <CrButton joinNumber="302" className="h-20">Direct Präsentation</CrButton>
-                </div>
-                <div className="flex flex-col w-3xl px-8">
-                    
-                    <Card>
-                        <CardHeader>
-                            aaaa
-                        </CardHeader>
-                        <CardBody>
-                            bbbb
-                        </CardBody>
-                    </Card>
-                </div>
-                <div className="flex-auto">Test</div>
-            </div>
-        </div>
-    );
+  const { townhall, audio, presentation } = joinMap;
+
+  return (
+    <div className="grid h-[calc(100vh-200px)] grid-cols-3 gap-6 p-6">
+      <Card>
+        <CardHeader className="text-lg font-semibold">
+          Townhall-Modus
+        </CardHeader>
+        <CardBody className="gap-4">
+          <CrButton join={townhall.mtr} size="lg" className="h-20">
+            MTR
+          </CrButton>
+          <CrButton
+            join={townhall.directPresentation}
+            size="lg"
+            className="h-20"
+          >
+            Direkte Präsentation
+          </CrButton>
+          <p className="text-sm text-stone-500">
+            Aktive Quelle:{" "}
+            <CrSerialText join={presentation.sourceName} fallback="–" />
+          </p>
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader className="text-lg font-semibold">Lautstärke</CardHeader>
+        <CardBody className="flex-row items-center justify-center gap-8">
+          <CrSlider
+            join={audio.volume}
+            aria-label="Lautstärke"
+            orientation="vertical"
+            className="h-64"
+          />
+          <div className="flex flex-col gap-4">
+            <CrMuteButton join={audio.speakerMute} device="speaker" size="lg" />
+            <CrMuteButton
+              join={audio.microphoneMute}
+              device="microphone"
+              size="lg"
+            />
+          </div>
+        </CardBody>
+      </Card>
+
+      <Card>
+        <CardHeader className="text-lg font-semibold">Einstellungen</CardHeader>
+        <CardBody className="gap-4">
+          <CrToggle
+            onJoin={audio.echoCancellationOn}
+            offJoin={audio.echoCancellationOff}
+          >
+            Echounterdrückung
+          </CrToggle>
+        </CardBody>
+      </Card>
+    </div>
+  );
 }
