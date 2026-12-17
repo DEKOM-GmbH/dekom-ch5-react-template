@@ -23,6 +23,7 @@
     "deploy": "node scripts/deploy.mjs",
     "smoke": "node scripts/smoke-test.mjs",
     "joins": "node scripts/export-joins.mjs",
+    "sync-core": "node scripts/sync-core.mjs",
     "prepare": "simple-git-hooks",
     "test": "vitest run",
     "new-project": "node scripts/new-project.mjs"
