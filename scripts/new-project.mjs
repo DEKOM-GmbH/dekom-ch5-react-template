@@ -18,8 +18,31 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { templateRepositoryUrl, writeLock } from "./coreFiles.mjs";
 
-const projectRoot = new URL("..", import.meta.url).pathname;
+const projectRoot = fileURLToPath(new URL("..", import.meta.url));
+
+/** Which template state this project starts from: its tag if there is one, else the branch */
+function describeTemplateState() {
+  const run = (command) =>
+    execSync(command, { cwd: projectRoot, stdio: ["ignore", "pipe", "ignore"] })
+      .toString()
+      .trim();
+  try {
+    const commit = run("git rev-parse HEAD");
+    let ref;
+    try {
+      ref = run("git describe --tags --exact-match --match core-v*");
+    } catch {
+      ref = run("git rev-parse --abbrev-ref HEAD");
+    }
+    return { ref, commit };
+  } catch {
+    return { ref: "unknown", commit: "unknown" };
+  }
+}
+const templateState = describeTemplateState();
 const commandLine = process.argv.slice(2);
 const nameIndex = commandLine.indexOf("--name");
 const newName = nameIndex >= 0 ? commandLine[nameIndex + 1] : undefined;
@@ -125,6 +148,12 @@ execSync("npx prettier --write src README.md package.json --log-level warn", {
   stdio: "inherit",
 });
 
+// 6. Remember which core this project starts from (npm run sync-core reads it)
+writeLock(projectRoot, { source: templateRepositoryUrl, ...templateState });
+console.log(
+  `✔ core.lock.json: core from ${templateState.ref} (${templateState.commit.slice(0, 7)})`,
+);
+
 console.log(`
 Done. Next steps:
   1. src/config.ts   project name, logo, XPanel site + dev processors, admin PIN
@@ -132,4 +161,5 @@ Done. Next steps:
   3. src/routes.ts   page numbers and navigation tabs
   4. deploy.config.js panel and XPanel addresses and logins
   5. npm run dev:emu, then npm run compile and npm run deploy -- <device>
+  Later: npm run sync-core pulls core fixes from the template.
 `);
