@@ -1,6 +1,6 @@
 import { Spinner } from "@heroui/react";
 
-/** Blocks the whole UI with a spinner and a message */
+/** Blocks the full UI with a spinner and a message */
 export function FullScreenMessage({
   title,
   hint,

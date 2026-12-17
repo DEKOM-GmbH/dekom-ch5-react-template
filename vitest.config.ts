@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
 
-// Unit tests for core logic. Kept apart from vite.config.ts so the build
-// plugins (single file, static copy) never run during tests.
+// Unit tests for the core logic. This file is separate from vite.config.ts, so that
+// the build plugins (single file, static copy) do not run during the tests.
 export default defineConfig({
   test: {
     include: ["src/**/*.test.ts"],

@@ -6,16 +6,16 @@ import type {
 export interface SelectedXPanelEnvironment {
   name: string;
   environment: XPanelEnvironment;
-  /** Why this environment was chosen, for the startup log and the dev badge */
+  /** The reason for the selection of this environment, for the startup log and the dev badge */
   reason: string;
 }
 
 /**
- * Which processor does this build talk to?
+ * Selects the processor that this build communicates with:
  * 1. Production build: always `site`.
- * 2. Dev server with VITE_XPANEL_ENVIRONMENT set (e.g. in .env.local): that entry.
- * 3. Dev server opened on a host listed in `whenOpenedOnHost`: that entry.
- * 4. Dev server otherwise: the first development entry, or `site` if there is none.
+ * 2. Dev server with VITE_XPANEL_ENVIRONMENT (for example in .env.local): that entry.
+ * 3. Dev server on a host that `whenOpenedOnHost` lists: that entry.
+ * 4. All other dev server cases: the first development entry, or `site` if there is no entry.
  */
 export function selectXPanelEnvironment(
   xpanelConfig: ProjectConfig["xpanel"],

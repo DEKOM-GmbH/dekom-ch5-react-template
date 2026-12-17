@@ -10,17 +10,17 @@ export interface CrToggleProps
       "isSelected" | "defaultSelected" | "onValueChange" | "isDisabled"
     >,
     Omit<JoinStateProps, "loadingJoin"> {
-  /** Pulsed on every touch: the processor toggles. Use this or onJoin + offJoin. */
+  /** The switch pulses this join on each touch. The processor toggles the state. Use this join or onJoin + offJoin. */
   join?: DigitalJoin;
-  /** Pulsed to switch on (discrete on/off logic) */
+  /** The switch pulses this join to switch on (discrete on/off logic) */
   onJoin?: DigitalJoin;
-  /** Pulsed to switch off */
+  /** The switch pulses this join to switch off */
   offJoin?: DigitalJoin;
-  /** High = switched on. Default: join, otherwise onJoin. */
+  /** High = on. Default: join, or else onJoin. */
   feedbackJoin?: DigitalJoin;
 }
 
-/** On/off switch that only shows what the processor reports */
+/** On/off switch. It shows only the state that the processor sends. */
 export function CrToggle({
   join,
   onJoin,

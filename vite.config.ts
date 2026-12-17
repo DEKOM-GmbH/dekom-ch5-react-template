@@ -4,14 +4,14 @@ import react from "@vitejs/plugin-react";
 import { viteSingleFile } from "vite-plugin-singlefile";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
-// Crestron libraries are loaded as classic <script> tags from index.html, so they
-// must sit flat next to index.html in dist/. They are copied from node_modules so
-// they always match the versions in package.json.
-// Images, logos and the favicon live in public/assets/ and need no copy target.
+// index.html loads the Crestron libraries as classic <script> tags. Thus, they
+// must be next to index.html in dist/, not in a subfolder. The build copies them from
+// node_modules, so that they always agree with the versions in package.json.
+// Images, logos and the favicon are in public/assets/. They do not need a copy target.
 const crestronLibraries = [
-  // WebXPanel first (index.html loads it before CrComLib)
+  // WebXPanel is first (index.html loads it before CrComLib)
   "node_modules/@crestron/ch5-webxpanel/dist/umd/index.js",
-  // The WebXPanel worker has a hashed file name: match it by glob so an update can't drop it
+  // The WebXPanel worker has a hashed file name. A glob finds it, so that an update cannot remove it.
   "node_modules/@crestron/ch5-webxpanel/dist/umd/*.worker.js",
   "node_modules/@crestron/ch5-crcomlib/build_bundles/umd/cr-com-lib.js",
 ];
@@ -33,13 +33,13 @@ export default defineConfig(({ mode }) => ({
       })),
     }),
   ],
-  // Shown on the admin page, so a panel tells you which build it runs
+  // The admin page shows the version. Thus, you can see which build a panel runs.
   define: { __APP_VERSION__: JSON.stringify(packageVersion) },
-  // Relative paths: the .ch5z is served from a sub folder on panels and processors
+  // Relative paths: panels and processors serve the .ch5z from a subfolder
   base: "./",
   build: {
     sourcemap: mode === "development",
-    // Older panel browsers: keeps rgba() colors from being converted to #rrggbbaa hex
+    // For older panel browsers: prevents the conversion of rgba() colors to #rrggbbaa hex
     cssTarget: "chrome61",
   },
 }));

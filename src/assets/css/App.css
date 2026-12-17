@@ -3,6 +3,6 @@
 @tailwind utilities;
 
 /*
-  The root font size (the global scale knob for every rem-based size)
-  is set from config.ts → ui.rootFontSize in main.tsx.
+  main.tsx sets the root font size from config.ts → ui.rootFontSize.
+  This value is the global scale for all rem-based sizes.
 */

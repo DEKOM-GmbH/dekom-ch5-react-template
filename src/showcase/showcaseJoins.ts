@@ -1,5 +1,5 @@
-// Joins used only by the showcase gallery. All in the 2000-2999 range so they
-// never collide with a project's own joins. `npm run new-project` deletes this file.
+// Joins that only the showcase gallery uses. They are all in the 2000-2999 range, so that
+// they do not conflict with the joins of a project. `npm run new-project` deletes this file.
 import {
   analogJoin,
   analogJoinRange,
@@ -11,12 +11,12 @@ import {
 } from "../core/joins";
 
 export const showcaseJoinMap = defineJoinMap({
-  /** Sidebar: one request join per gallery page */
+  /** Sidebar: one request join for each gallery page */
   navigation: digitalJoinRange({ first: 2980, count: 12 }),
 
   /**
    * Tabs of the demo room pages. The main tabs follow the DEKOM convention
-   * (21, 22 are the template's own pages), the admin tabs live in the showcase range.
+   * (21 and 22 are the pages of the template). The admin tabs are in the showcase range.
    */
   demoNavigation: {
     conference: digitalJoin(23),
@@ -31,9 +31,9 @@ export const showcaseJoinMap = defineJoinMap({
 
   /** Courtroom gallery page: attendance, start wizard, public / private display */
   courtroom: {
-    /** One toggle per seat on the seating plan, feedback on the same join */
+    /** One toggle for each seat on the seating plan, with feedback on the same join */
     seats: digitalJoinRange({ first: 2461, count: 9 }),
-    /** Press: start the system (last wizard step); feedback: system running */
+    /** Press: starts the system (last wizard step). Feedback: the system runs. */
     startSystem: digitalJoin(2471),
     systemRunning: digitalJoin(2472),
     stopSystem: digitalJoin(2473),
@@ -53,13 +53,13 @@ export const showcaseJoinMap = defineJoinMap({
     outputMutes: digitalJoinRange({ first: 2191, count: 4 }),
   },
 
-  /** Teams Room page of the demo room, on top of the conferencing joins */
+  /** Teams Room page of the demo room. These joins are in addition to the conferencing joins. */
   meeting: {
     nextTitle: serialJoin(2751),
     nextTime: serialJoin(2752),
     join: digitalJoin(2751),
     cameraOff: digitalJoin(2752),
-    /** Content shared into the call, interlocked */
+    /** Content that the user shares into the call, interlocked */
     shareSources: digitalJoinRange({ first: 2761, count: 3 }),
     stopSharing: digitalJoin(2769),
   },
@@ -71,7 +71,7 @@ export const showcaseJoinMap = defineJoinMap({
     microphoneMute: digitalJoin(2021),
     speakerMute: digitalJoin(2022),
     variants: digitalJoinRange({ first: 2031, count: 5 }),
-    /** Switches that drive the visible / enabled / loading demo */
+    /** Switches that control the visible / enabled / loading demo */
     demoVisible: digitalJoin(2041),
     demoEnabled: digitalJoin(2042),
     demoLoading: digitalJoin(2043),
@@ -80,7 +80,7 @@ export const showcaseJoinMap = defineJoinMap({
     floorIsOff: digitalJoin(2052),
     projectorPower: digitalJoin(2061),
     projectorWarmup: analogJoin(2061),
-    /** One analog join, one value per button: 1 HDMI 1, 2 HDMI 2, 3 DisplayPort, 4 Stream */
+    /** One analog join, one value for each button: 1 HDMI 1, 2 HDMI 2, 3 DisplayPort, 4 Stream */
     displayInput: analogJoin(2071),
   },
 
@@ -141,7 +141,7 @@ export const showcaseJoinMap = defineJoinMap({
     presetRecall: digitalJoinRange({ first: 2511, count: 6 }),
     presetSave: digitalJoinRange({ first: 2521, count: 6 }),
     tracking: digitalJoin(2531),
-    /** Which camera the controls move, interlocked */
+    /** The camera that the controls move, interlocked */
     select: digitalJoinRange({ first: 2541, count: 2 }),
     position: serialJoin(2501),
   },
@@ -165,7 +165,7 @@ export const showcaseJoinMap = defineJoinMap({
     hangUp: digitalJoin(2702),
     inCall: digitalJoin(2703),
     callStatus: serialJoin(2702),
-    /** Seconds since the call started */
+    /** Seconds after the start of the call */
     callDuration: analogJoin(2703),
     privacyMute: digitalJoin(2711),
     backToTeams: digitalJoin(2721),

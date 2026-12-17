@@ -1,5 +1,5 @@
-// Which page the panel shows for each value of the analog page join (analog 1).
-// The processor sets the number; the panel only follows.
+// This file tells which page the panel shows for each value of the analog page join (analog 1).
+// The processor sets the number. The panel only follows it.
 // DEKOM convention: 10 start, 15 loading, 99 shutdown, 100-400 main pages, 1000+ admin.
 import {
   ComputerScreenShareIcon,
@@ -26,7 +26,7 @@ export const pageNumbers = {
 } as const;
 
 export const pageRoutes = definePageRoutes([
-  // Full-screen pages without navigation
+  // Full-screen pages with no navigation
   {
     pageNumber: pageNumbers.start,
     path: "/",
@@ -46,7 +46,7 @@ export const pageRoutes = definePageRoutes([
     page: PageShutdown,
   },
 
-  // Main pages: top bar, bottom navigation, volume strip
+  // Main pages: top bar, bottom navigation and volume strip
   {
     pageNumber: pageNumbers.presentation,
     path: "/main/presentation",
@@ -72,7 +72,7 @@ export const pageRoutes = definePageRoutes([
   },
   ...showcaseRoutes.afterMicrophones, // showcase
 
-  // Admin pages: own bottom navigation, "Admin verlassen" in the top bar
+  // Admin pages: they have their own bottom navigation and "Admin verlassen" in the top bar
   {
     pageNumber: pageNumbers.admin,
     path: "/admin",
@@ -81,7 +81,7 @@ export const pageRoutes = definePageRoutes([
     page: PageAdmin,
     navigation: {
       label: "System",
-      // Asking for the admin start page again is the same as entering admin
+      // A request for the admin start page is the same as a request to enter admin
       requestJoin: joinMap.admin.enter,
       icon: InformationCircleIcon,
     },

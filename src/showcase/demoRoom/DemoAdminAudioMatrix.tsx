@@ -9,10 +9,10 @@ import { audioInputs, audioOutputs } from "./matrixDevices";
 
 const { audioMatrix } = showcaseJoinMap;
 
-/** The first four inputs are the room microphones: their meters come from the template's joins */
+/** The first four inputs are the room microphones. Their meters come from the joins of the template. */
 const inputLevels = joinMap.microphones.levels;
 
-/** One crosspoint: toggles, several inputs can feed the same output (it is a mixer) */
+/** One crosspoint. It toggles. Two or more inputs can go to the same output (it is a mixer). */
 function Crosspoint({
   outputIndex,
   inputIndex,
@@ -36,8 +36,8 @@ function Crosspoint({
 }
 
 /**
- * Demo admin page 1400: which inputs feed which outputs of the DSP.
- * Unlike video, an audio output mixes any number of inputs.
+ * Demo admin page 1400: shows which inputs go to which outputs of the DSP.
+ * An audio output can mix all inputs. A video output cannot.
  */
 export default function DemoAdminAudioMatrix() {
   return (

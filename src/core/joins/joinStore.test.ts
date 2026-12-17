@@ -8,7 +8,7 @@ import {
   sendJoin,
 } from "./joinStore";
 
-/** Minimal stand-in for CrComLib: keeps subscriptions and records published events */
+/** Minimal replacement for CrComLib: it keeps the subscriptions and records the published events */
 function createFakeCrComLib() {
   let nextSubscriptionId = 1;
   const subscriptions = new Map<
@@ -43,7 +43,7 @@ function createFakeCrComLib() {
     publishEvent(signalType: string, name: string, value: unknown) {
       publishedEvents.push({ signalType, name, value });
     },
-    /** Pretend the processor sent a value */
+    /** Simulates a value from the processor */
     sendFromProcessor(signalType: string, name: string, value: unknown) {
       for (const subscription of subscriptions.values()) {
         if (

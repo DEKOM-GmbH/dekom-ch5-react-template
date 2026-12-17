@@ -1,16 +1,16 @@
-// Where `npm run deploy` sends the .ch5z, with the login of each device.
+// This file tells `npm run deploy` where to send the .ch5z. It also holds the login of each device.
 //
-// This file is on purpose NOT part of src/config.ts: nothing in here is
-// bundled into the .ch5z, so the panel and processor logins stay in git and
-// never end up on a panel or in an XPanel that anyone can download.
+// This file is intentionally NOT part of src/config.ts. The .ch5z bundle does not
+// contain this file. Thus, the panel and processor logins stay in git. They do not
+// go onto a panel or into an XPanel that all persons can download.
 //
-//   npm run deploy                  list the devices
-//   npm run deploy -- xpanel        one device
-//   npm run deploy -- xpanel panel  several
-//   npm run deploy -- --all         every device
+//   npm run deploy                  shows the list of devices
+//   npm run deploy -- xpanel        deploys to one device
+//   npm run deploy -- xpanel panel  deploys to two or more devices
+//   npm run deploy -- --all         deploys to all devices
 //
 // target: "touchscreen" (TSW/TS panels) or "controlsystem" (XPanel on the processor)
-// username / password empty: ch5-cli asks for them.
+// If username and password are empty, ch5-cli asks for them.
 
 /** @type {import("./scripts/deploy.mjs").DeployConfig} */
 export default {
@@ -28,7 +28,7 @@ export default {
       target: "touchscreen",
       username: "",
       password: "",
-      // Extra upload step against sporadic "Permission denied" on panels
+      // Adds an upload step. This prevents the occasional "Permission denied" error on panels.
       slowMode: true,
     },
   },

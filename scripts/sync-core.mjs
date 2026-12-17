@@ -1,16 +1,16 @@
-// npm run sync-core: brings src/core and the shared scripts of a project up to
-// date with the template. Project files (config, joins, routes, strings,
-// pages, emulator scenario) are never touched.
+// npm run sync-core: updates src/core and the shared scripts of a project to
+// the state of the template. The script does not change the project files (config,
+// joins, routes, strings, pages, emulator scenario).
 //
-//   npm run sync-core                       latest core-v* tag of the template on GitHub
-//   npm run sync-core -- --ref claude/main  any branch, tag or commit
-//   npm run sync-core -- --from ../dekom-ch5-react-template   a local template folder
-//   npm run sync-core -- --check            only report: behind? edited locally?
-//   npm run sync-core -- --force            replace core even if it was edited here
-//   npm run sync-core -- --keep-dependencies   leave package.json versions alone
+//   npm run sync-core                       uses the latest core-v* tag of the template on GitHub
+//   npm run sync-core -- --ref claude/main  uses a branch, tag or commit
+//   npm run sync-core -- --from ../dekom-ch5-react-template   uses a local template folder
+//   npm run sync-core -- --check            only reports: is core old? Is it edited locally?
+//   npm run sync-core -- --force            replaces core, also if it was edited in this project
+//   npm run sync-core -- --keep-dependencies   does not change the versions in package.json
 //
-// core.lock.json remembers the template commit and a hash of every shared file,
-// so an edit to core inside a project is found before the next sync wipes it.
+// core.lock.json records the template commit and a hash of each shared file.
+// Thus, the script finds a core edit in a project before the next sync deletes it.
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
@@ -64,27 +64,29 @@ function git(args, options = {}) {
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 
-// ---- 1. Where the project stands ----
+// ---- 1. The current state of the project ----
 
 const lock = readLock(projectRoot);
 const projectPackage = readJson(join(projectRoot, "package.json"));
 if (!lock && projectPackage.name === "dekom-ch5-react-template") {
-  stop("This is the template itself; sync-core runs in projects made from it.");
+  stop(
+    "This is the template. Run sync-core only in a project that you made from the template.",
+  );
 }
 const source = lock?.source ?? templateRepositoryUrl;
 
 const drift = lock ? findDrift(projectRoot, lock) : undefined;
 if (drift?.hasDrift) {
-  console.log(`\nCore was changed inside this project since the last sync:`);
+  console.log(`\nCore files changed in this project after the last sync:`);
   for (const file of drift.edited) console.log(`  edited   ${file}`);
   for (const file of drift.deleted) console.log(`  deleted  ${file}`);
   for (const file of drift.added) console.log(`  added    ${file}`);
   console.log(
-    "\nMove fixes into the template first, so every project gets them.",
+    "\nPut the fixes into the template first, so that all projects get them.",
   );
 }
 
-// ---- 2. The template to sync from ----
+// ---- 2. The template that is the source of the sync ----
 
 let templateRoot;
 let temporaryFolder;
@@ -108,7 +110,9 @@ try {
   if (localTemplate) {
     templateRoot = realpathSync(resolve(localTemplate));
     if (templateRoot === realpathSync(projectRoot)) {
-      throw new Error("--from points at this project itself.");
+      throw new Error(
+        "--from points to this project. Give the path of the template.",
+      );
     }
     try {
       targetCommit = git(["-C", templateRoot, "rev-parse", "HEAD"]);
@@ -130,7 +134,7 @@ try {
           "core-v*",
         ]);
       } catch {
-        // not on a core tag: the branch name stays
+        // The commit has no core tag. Keep the branch name.
       }
       const uncommitted = git([
         "-C",
@@ -143,24 +147,24 @@ try {
       ]);
       if (uncommitted) {
         console.warn(
-          `\n⚠ The local template has uncommitted core changes; ${lockFileName} can't point at them:\n${uncommitted}`,
+          `\n⚠ The local template has core changes that are not committed. ${lockFileName} cannot record them:\n${uncommitted}`,
         );
       }
     } catch {
       targetRef = "local folder";
       targetCommit = "unknown";
     }
-    console.log(`\nUsing the local template in ${templateRoot}`);
+    console.log(`\nThe source is the local template in ${templateRoot}`);
   } else {
     targetRef = requestedRef ?? latestCoreTag();
     if (!targetRef) {
       throw new Error(
-        `No core-v* tag in ${source} yet. Name a branch or commit: npm run sync-core -- --ref claude/main`,
+        `${source} has no core-v* tag. Give a branch or commit: npm run sync-core -- --ref claude/main`,
       );
     }
     temporaryFolder = mkdtempSync(join(tmpdir(), "dekom-core-"));
-    // Blobless clone: the full history for the changelog, file contents only for the ref
-    console.log(`\nFetching ${source} at ${targetRef} ...`);
+    // Blobless clone: it gets the full history for the changelog, but the file contents only for the ref
+    console.log(`\nGetting ${source} at ${targetRef} ...`);
     git([
       "clone",
       "--quiet",
@@ -174,7 +178,7 @@ try {
     targetCommit = git(["-C", templateRoot, "rev-parse", "HEAD"]);
   }
 
-  // ---- 3. What changed in the template since the last sync ----
+  // ---- 3. The template changes after the last sync ----
 
   const isUpToDate =
     lock?.commit === targetCommit && targetCommit !== "unknown";
@@ -193,33 +197,34 @@ try {
         ...sharedFiles,
       ]);
     } catch {
-      changelog = "(the last synced commit is not in this template's history)";
+      changelog =
+        "(the history of this template does not contain the last synced commit)";
     }
   }
 
   console.log(
-    `\nProject: ${lock ? `${lock.ref} (${lock.commit.slice(0, 7)})` : "never synced"}`,
+    `\nProject: ${lock ? `${lock.ref} (${lock.commit.slice(0, 7)})` : "no sync yet"}`,
   );
   console.log(`Template: ${targetRef} (${targetCommit.slice(0, 7)})`);
   if (isUpToDate) console.log("Core is up to date.");
   if (changelog)
-    console.log(`\nCore changes since the last sync:\n${changelog}`);
+    console.log(`\nCore changes after the last sync:\n${changelog}`);
 
   if (isCheckOnly) {
     process.exitCode = drift?.hasDrift ? 1 : 0;
   } else {
     if (drift?.hasDrift && !isForced) {
       throw new Error(
-        "Nothing changed. Run again with --force to replace those files.",
+        "The script did not change files. To replace the files above, run the script again with --force.",
       );
     }
     if (!lock && existsSync(join(projectRoot, "src/core")) && !isForced) {
       throw new Error(
-        `No ${lockFileName} yet, so local edits to src/core can't be told apart. Run again with --force to replace src/core.`,
+        `There is no ${lockFileName}. Thus, the script cannot find local edits to src/core. To replace src/core, run the script again with --force.`,
       );
     }
 
-    // ---- 4. Copy ----
+    // ---- 4. Copy the files ----
     for (const folder of sharedFolders) {
       rmSync(join(projectRoot, folder), { recursive: true, force: true });
       cpSync(join(templateRoot, folder), join(projectRoot, folder), {
@@ -271,7 +276,7 @@ try {
       console.log(`✔ package.json:\n  ${changes.join("\n  ")}`);
     }
 
-    // ---- 6. Lock ----
+    // ---- 6. Write the lock file ----
     writeLock(projectRoot, {
       source,
       ref: targetRef,
@@ -280,7 +285,7 @@ try {
     console.log(`✔ ${lockFileName} → ${targetRef}`);
 
     console.log(
-      `\nNext: ${changes.length > 0 ? "npm install, then " : ""}npm run compile, and commit core, scripts, package.json and ${lockFileName} together.`,
+      `\nNext steps: ${changes.length > 0 ? "run npm install. Then " : ""}run npm run compile. Commit core, scripts, package.json and ${lockFileName} together.`,
     );
   }
 } catch (error) {

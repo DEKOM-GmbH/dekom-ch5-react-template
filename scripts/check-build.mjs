@@ -1,5 +1,5 @@
-// Fails the build when dist/ is missing a file the panel needs to start.
-// Runs after `vite build`, so a broken static copy is caught before `npm run archive`.
+// Stops the build with an error if dist/ does not contain a file that the panel needs to start.
+// This script runs after `vite build`. Thus, it finds a bad static copy before `npm run archive`.
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -14,12 +14,14 @@ if (!distFiles.some((file) => file.endsWith(".worker.js"))) {
 }
 
 if (missingFiles.length > 0) {
-  console.error(`\n✖ Build check failed. Missing in ${join(distFolder, "/")}:`);
+  console.error(
+    `\n✖ The build check failed. These files are not in ${join(distFolder, "/")}:`,
+  );
   for (const file of missingFiles) console.error(`  - ${file}`);
-  console.error("  Check the viteStaticCopy targets in vite.config.ts.\n");
+  console.error("  Examine the viteStaticCopy targets in vite.config.ts.\n");
   process.exit(1);
 }
 
 console.log(
-  `✔ Build check passed: ${requiredFiles.join(", ")} and the WebXPanel worker are in dist/.`,
+  `✔ The build check passed. ${requiredFiles.join(", ")} and the WebXPanel worker are in dist/.`,
 );

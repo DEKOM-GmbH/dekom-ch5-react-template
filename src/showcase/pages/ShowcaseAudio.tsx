@@ -12,14 +12,14 @@ import { showcaseJoinMap } from "../showcaseJoins";
 
 const { audio } = showcaseJoinMap;
 
-/** Converts 0..65535 to a dB label, the way audio people read a fader */
+/** Converts 0..65535 to a dB label. Audio technicians read a fader in this unit. */
 const formatDecibel = (value: number) => {
   if (value <= 0) return "-∞";
   const decibel = Math.round(((value / 65535) * 70 - 60) * 10) / 10;
   return `${decibel > 0 ? "+" : ""}${decibel} dB`;
 };
 
-/** Bass/treble: 0..65535 shown as -12..+12 dB */
+/** Bass/treble: shows 0..65535 as -12..+12 dB */
 const formatTone = (value: number) => {
   const decibel = Math.round((value / 65535) * 24 - 12);
   return `${decibel > 0 ? "+" : ""}${decibel} dB`;

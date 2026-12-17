@@ -1,5 +1,5 @@
-// Starts the XPanel connection once, before React renders (called from main.tsx).
-// Does nothing on a touch panel, in Crestron One container mode or in the emulator.
+// Starts the XPanel connection one time, before React renders (main.tsx calls it).
+// It does nothing on a touch panel, in Crestron One container mode or in the emulator.
 
 import type { ProjectConfig } from "../config/defineProjectConfig";
 import { updateConnectionState } from "./connectionStore";
@@ -26,7 +26,9 @@ export function startWebXPanel(xpanelConfig: ProjectConfig["xpanel"]) {
   });
 
   if (import.meta.env.MODE === "emulator") {
-    console.info("[XPanel] Emulator mode: no processor connection.");
+    console.info(
+      "[XPanel] Emulator mode: there is no connection to a processor.",
+    );
     return;
   }
 
@@ -34,7 +36,7 @@ export function startWebXPanel(xpanelConfig: ProjectConfig["xpanel"]) {
     window.WebXPanel.getWebXPanel(!window.WebXPanel.runsInContainerApp());
 
   updateConnectionState({ isWebXPanelActive: isActive });
-  if (!isActive) return; // touch panel or Crestron One: the firmware connects
+  if (!isActive) return; // Touch panel or Crestron One: the firmware makes the connection
 
   const connectionSettings = {
     host: selected.environment.host,
@@ -79,7 +81,7 @@ export function startWebXPanel(xpanelConfig: ProjectConfig["xpanel"]) {
   on(WebXPanelEvents.NOT_AUTHORIZED, (event) => {
     const redirectTo = (event as CustomEvent<{ redirectTo?: string }>).detail
       ?.redirectTo;
-    console.warn(`[XPanel] Not authorized, redirecting to ${redirectTo}`);
+    console.warn(`[XPanel] Not authorized. The page goes to ${redirectTo}`);
     if (redirectTo) window.location.href = redirectTo;
   });
 

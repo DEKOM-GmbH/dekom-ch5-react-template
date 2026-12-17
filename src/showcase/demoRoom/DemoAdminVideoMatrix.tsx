@@ -11,7 +11,7 @@ const crosspointsOfOutput = (outputIndex: number) =>
     videoMatrixCrosspoint(outputIndex, inputIndex),
   );
 
-/** One output: name, what it shows now, then one button per input */
+/** One output: name, the current picture, and one button for each input */
 function OutputRow({ outputIndex }: { outputIndex: number }) {
   const output = videoOutputs[outputIndex];
   const routed = useDigitalJoinValues(crosspointsOfOutput(outputIndex));
@@ -46,8 +46,8 @@ function OutputRow({ outputIndex }: { outputIndex: number }) {
 }
 
 /**
- * Demo admin page 1300: video crosspoints, one row per output.
- * Each row is interlocked by the processor: one input per output, "Aus" blanks it.
+ * Demo admin page 1300: video crosspoints, one row for each output.
+ * The processor interlocks each row: one input for each output. "Aus" removes the picture.
  */
 export default function DemoAdminVideoMatrix() {
   return (

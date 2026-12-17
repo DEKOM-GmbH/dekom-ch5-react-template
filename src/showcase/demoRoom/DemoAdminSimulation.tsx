@@ -46,7 +46,7 @@ const events: {
   },
 ];
 
-/** Demo admin page 1300: start what the processor would do on its own */
+/** Demo admin page 1500: starts events that the processor usually starts by itself */
 export default function DemoAdminSimulation() {
   return (
     <div className="flex flex-col gap-4 p-6">

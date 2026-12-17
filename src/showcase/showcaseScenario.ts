@@ -1,5 +1,5 @@
-// What the fake processor does on the gallery pages (npm run dev:emu).
-// Also a cookbook: every typical processor behaviour written with the cue builders.
+// The behavior of the simulated processor on the gallery pages (npm run dev:emu).
+// It is also a set of examples: it shows all usual processor behaviors with the cue builders.
 import type {
   IEmulatorAction,
   IEmulatorCue,
@@ -62,7 +62,7 @@ const {
   courtroom,
 } = showcaseJoinMap;
 
-/** Emulator-only signals */
+/** Signals that only the emulator uses */
 const internal = {
   messageVisible: digitalJoin("emulator.showcase.messageVisible"),
   clearMessage: digitalJoin("emulator.showcase.clearMessage"),
@@ -75,7 +75,7 @@ const internal = {
   liftDirection: analogJoin("emulator.showcase.liftDirection"),
 };
 
-/** A processor message that becomes a toast, cleared again after 1.5 s */
+/** A processor message that becomes a toast. The processor removes it after 1.5 s. */
 const showMessage = (text: string): IEmulatorAction[] => [
   setSerial(overlays.message, text),
   setDigital(internal.messageVisible, true),
@@ -85,7 +85,7 @@ const showMessage = (text: string): IEmulatorAction[] => [
 const toggles = (joins: DigitalJoin[]) =>
   joins.map((join) => onPress(join, [toggleDigital(join)]));
 
-/** Each button selects itself, the others go low */
+/** Each button selects itself. The other buttons go low. */
 const interlocked = (
   joins: DigitalJoin[],
   extraActions: IEmulatorAction[][] = [],
@@ -102,7 +102,7 @@ const crosspointRow = (outputIndex: number) =>
     matrixCrosspoint(outputIndex, inputIndex),
   );
 
-/** Routing of the three matrix presets: input index per output */
+/** Routing of the three matrix presets: the input index for each output */
 const matrixPresets = [
   [0, 0, 0, 4],
   [4, 3, 0, 4],
@@ -154,7 +154,7 @@ export const showcaseCues: IEmulatorCue[] = [
   ...interlocked(camera.select),
 
   // ---- Demo room: admin matrices ----
-  // Video: one input per output, the processor interlocks the row
+  // Video: one input for each output. The processor interlocks the row.
   ...videoOutputs.flatMap((_, outputIndex) => {
     const row = videoInputs.map((_, inputIndex) =>
       videoMatrixCrosspoint(outputIndex, inputIndex),
@@ -163,7 +163,7 @@ export const showcaseCues: IEmulatorCue[] = [
       onPress(crosspoint, [selectOneDigital(crosspoint, row)]),
     );
   }),
-  // Audio: every crosspoint toggles on its own (a mixer)
+  // Audio: each crosspoint toggles independently (a mixer)
   ...toggles(
     audioOutputs.flatMap((_, outputIndex) =>
       audioInputs.map((_, inputIndex) =>
@@ -214,7 +214,7 @@ export const showcaseCues: IEmulatorCue[] = [
   onAnalogChange(audio.masterVolume, [followAnalog(audio.masterVolume)]),
   onAnalogChange(audio.bass, [followAnalog(audio.bass)]),
   onAnalogChange(audio.treble, [followAnalog(audio.treble)]),
-  // Held high while pressed; the periodic "volumeRamp" event moves the volume
+  // High while you push the button. The periodic "volumeRamp" event moves the volume.
   onPressAndRelease(audio.volumeUp, [followDigital(audio.volumeUp)]),
   onPressAndRelease(audio.volumeDown, [followDigital(audio.volumeDown)]),
   onAnalogChange("emulator.showcase.volumeRamp", [
@@ -332,7 +332,7 @@ export const showcaseCues: IEmulatorCue[] = [
   ...interlocked(displays.multiviewLayouts),
 
   // ---- Conferencing ----
-  // The dialled address becomes the call status, like a codec shows the far end
+  // The dialed address becomes the call status. A codec also shows the far end in this way.
   onSerialChange(conferencing.dialString, [
     followSerial(conferencing.callStatus),
   ]),
@@ -443,7 +443,7 @@ export const showcaseOnStart: TScenarioOnStart[] = [
   startSerial(inputs.signage, "Willkommen, DEKOM"),
   startSerial(inputs.processorPin, "2468"),
   startAnalog(buttons.displayInput, 1),
-  // Judge and clerk are already seated
+  // The judge and the clerk are already in their seats
   startDigital(courtroom.seats[0], true),
   startDigital(courtroom.seats[3], true),
 ];
@@ -473,7 +473,7 @@ export const showcaseDelayedEvents: DelayedEvent[] = [
 
 const clamp = (value: number) => Math.min(65535, Math.max(0, value));
 
-/** Moves a position while its direction state is 1 (up = towards 0) or 2 (down) */
+/** Moves a position while its direction state is 1 (up = to 0) or 2 (down) */
 const moveWhileDriving =
   (direction: { name: string }, position: { name: string }, step: number) =>
   () => {
@@ -482,7 +482,7 @@ const moveWhileDriving =
     return clamp(current + (drive === 1 ? -step : drive === 2 ? step : 0));
   };
 
-/** A plausible, lively audio level */
+/** A realistic audio level that changes continuously */
 const noisyLevel = (base: number, seed: number) => (tick: number) =>
   clamp(
     base +

@@ -8,19 +8,19 @@ export interface CrPresetButtonProps extends Omit<
   ButtonProps,
   "onPressStart" | "onPressEnd" | "onPress"
 > {
-  /** Pulsed on a short tap */
+  /** The button pulses this join on a short tap */
   recallJoin: DigitalJoin;
-  /** Pulsed after holding for `saveAfterMs` */
+  /** The button pulses this join after you hold it for `saveAfterMs` */
   saveJoin: DigitalJoin;
   /** High = this preset is active. Default: recallJoin. */
   feedbackJoin?: DigitalJoin;
-  /** Default 2000 ms, the usual camera preset convention */
+  /** Default 2000 ms. This is the usual time for camera presets. */
   saveAfterMs?: number;
-  /** Shown briefly after saving. Default "Gespeichert". */
+  /** The button shows this text for a short time after a save. Default "Gespeichert". */
   savedLabel?: string;
 }
 
-/** Tap to recall, hold to save: camera presets, audio presets, matrix presets */
+/** Tap to recall, hold to save: for camera presets, audio presets and matrix presets */
 export function CrPresetButton({
   recallJoin,
   saveJoin,

@@ -3,7 +3,7 @@ import { Moon02Icon, Sun03Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTheme } from "./themeStore";
 
-/** Icon button that switches between light and dark; shows what you switch to */
+/** Icon button that switches between light and dark. It shows the mode that it switches to. */
 export function ThemeToggleButton(props: Omit<ButtonProps, "onPress">) {
   const { isDark, toggleTheme } = useTheme();
 

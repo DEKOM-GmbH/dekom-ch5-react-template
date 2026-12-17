@@ -3,8 +3,8 @@ import { FullScreenMessage } from "./FullScreenMessage";
 import { useSystemStatus, type SystemStatusJoins } from "./useSystemStatus";
 
 /**
- * Covers the UI while the processor is offline, or online but its program
- * has not reported ready yet. Offline wins when both are true.
+ * Covers the UI while the processor is offline. It also covers the UI while the processor
+ * is online but its program is not ready. If both are true, the overlay shows "offline".
  */
 export function SystemStatusOverlay({ joins }: { joins: SystemStatusJoins }) {
   const { isOffline, isProcessorStarting } = useSystemStatus(joins);

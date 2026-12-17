@@ -1,6 +1,6 @@
 // Readable builders for CrComLib emulator actions and cues.
-// Every builder returns plain IEmulatorAction / IEmulatorCue objects, so a scenario
-// reads like a description of the processor program instead of a wall of JSON.
+// Each builder returns plain IEmulatorAction / IEmulatorCue objects. Thus, a scenario
+// is a description of the processor program, not a large block of JSON.
 import type {
   IEmulatorAction,
   IEmulatorCue,
@@ -8,13 +8,13 @@ import type {
 } from "@crestron/ch5-crcomlib";
 import type { Join } from "../joins";
 
-/** A join from the join map, or a bare number / name for emulator-only signals */
+/** A join from the join map, or a bare number / name for signals that only the emulator uses */
 export type JoinName = Join | string | number;
 
 const asJoinName = (join: JoinName) =>
   typeof join === "object" ? join.name : String(join);
 
-// ---- Actions: what the "processor" does with its feedback states ----
+// ---- Actions: the changes that the "processor" makes to its feedback states ----
 
 export const setDigital = (
   join: JoinName,
@@ -52,14 +52,14 @@ export const setAnalog = (join: JoinName, value: number): IEmulatorAction => ({
   value,
 });
 
-/** Feedback follows the sent value (e.g. slider position = volume feedback). */
+/** Feedback follows the sent value (for example, slider position = volume feedback). */
 export const followAnalog = (join: JoinName): IEmulatorAction => ({
   type: "number",
   state: asJoinName(join),
   logic: "link",
 });
 
-/** Copies the triggering event's value into another feedback (use in onAnalogChange). */
+/** Copies the value of the trigger event into a different feedback (use it in onAnalogChange). */
 export const followAnalogInto = (targetJoin: JoinName): IEmulatorAction => ({
   type: "number",
   state: asJoinName(targetJoin),
@@ -87,8 +87,8 @@ export const decreaseAnalog = (
 });
 
 /**
- * Moves an analog feedback from one value to another over time, like a ramp
- * on the processor. Built from delayed "rcb" actions, one per step.
+ * Moves an analog feedback from one value to a different value over time, as a ramp
+ * on the processor does. It uses delayed "rcb" actions, one for each step.
  */
 export const rampAnalog = (
   join: JoinName,
@@ -111,14 +111,14 @@ export const setSerial = (join: JoinName, value: string): IEmulatorAction => ({
   value,
 });
 
-/** Feedback follows the sent text (e.g. a text input). */
+/** Feedback follows the sent text (for example, a text input). */
 export const followSerial = (join: JoinName): IEmulatorAction => ({
   type: "string",
   state: asJoinName(join),
   logic: "link",
 });
 
-/** Exactly one of the joins is high, the others low (e.g. source select, page tabs). */
+/** Only one of the joins is high. The other joins are low (for example, source select, page tabs). */
 export const selectOneDigital = (
   activeJoin: JoinName,
   allJoins: JoinName[],
@@ -127,9 +127,9 @@ export const selectOneDigital = (
     setDigital(join, asJoinName(join) === asJoinName(activeJoin)),
   );
 
-// ---- Cues: which button press or value triggers which actions ----
+// ---- Cues: the button presses or values that start the actions ----
 
-/** Runs the actions when the button is pressed (digital event goes high). */
+/** Runs the actions when you push the button (the digital event goes high). */
 export const onPress = (
   join: JoinName,
   actions: (IEmulatorAction | IEmulatorAction[])[],
@@ -140,7 +140,7 @@ export const onPress = (
   actions: actions.flat(),
 });
 
-/** Runs the actions on every press and release (use with followDigital). */
+/** Runs the actions on each press and release (use it with followDigital). */
 export const onPressAndRelease = (
   join: JoinName,
   actions: (IEmulatorAction | IEmulatorAction[])[],
@@ -151,7 +151,7 @@ export const onPressAndRelease = (
   actions: actions.flat(),
 });
 
-/** Runs the actions whenever an analog event changes (sliders). */
+/** Runs the actions each time an analog event changes (sliders). */
 export const onAnalogChange = (
   join: JoinName,
   actions: (IEmulatorAction | IEmulatorAction[])[],
@@ -162,7 +162,7 @@ export const onAnalogChange = (
   actions: actions.flat(),
 });
 
-/** Runs the actions whenever a serial event changes (text inputs). */
+/** Runs the actions each time a serial event changes (text inputs). */
 export const onSerialChange = (
   join: JoinName,
   actions: (IEmulatorAction | IEmulatorAction[])[],
@@ -173,7 +173,7 @@ export const onSerialChange = (
   actions: actions.flat(),
 });
 
-// ---- Start values: the processor state right after boot ----
+// ---- Start values: the processor state immediately after boot ----
 
 export const startDigital = (
   join: JoinName,

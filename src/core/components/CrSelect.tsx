@@ -4,7 +4,7 @@ import { useAnalogJoin } from "../joins/useJoins";
 import { useJoinState, type JoinStateProps } from "../joins/useJoinState";
 
 export interface CrSelectOption {
-  /** Analog value sent when chosen, and expected as feedback */
+  /** The analog value that the select sends when you choose this option. The feedback must have the same value. */
   value: number;
   label: string;
 }
@@ -16,13 +16,13 @@ export interface CrSelectProps
       "children" | "selectedKeys" | "onSelectionChange" | "isDisabled" | "items"
     >,
     Omit<JoinStateProps, "loadingJoin"> {
-  /** Sends the chosen option's value */
+  /** Sends the value of the option that you choose */
   join: AnalogJoin;
   feedbackJoin?: AnalogJoin;
   options: CrSelectOption[];
 }
 
-/** Dropdown bound to one analog join: input select, scene, layout, language */
+/** Dropdown for one analog join: input select, scene, layout, language */
 export function CrSelect({
   join,
   feedbackJoin,

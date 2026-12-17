@@ -9,7 +9,7 @@ import {
   TypingDots,
 } from "../components/StatusAnimations";
 
-// Approximate brand colors of past jobs; the real values go in tailwind.config.js
+// Approximate brand colors of past jobs. Put the real values in tailwind.config.js.
 const brandPresets = [
   { name: "DEKOM", primary: "#c44700", secondary: "#009999" },
   { name: "PwC", primary: "#d04a02", secondary: "#eb8c00" },
@@ -18,7 +18,7 @@ const brandPresets = [
   { name: "Justiz", primary: "#1f4e8c", secondary: "#8c7a3d" },
 ];
 
-/** HeroUI stores colors as "h s% l%" in CSS variables */
+/** HeroUI keeps colors as "h s% l%" in CSS variables */
 function hexToHeroUiHsl(hex: string) {
   const red = parseInt(hex.slice(1, 3), 16) / 255;
   const green = parseInt(hex.slice(3, 5), 16) / 255;
@@ -39,7 +39,7 @@ function hexToHeroUiHsl(hex: string) {
   return `${hue} ${(saturation * 100).toFixed(1)}% ${(lightness * 100).toFixed(1)}%`;
 }
 
-/** Same shade mixing as brandColor() in tailwind.config.js */
+/** The same shade mix as brandColor() in tailwind.config.js */
 function mixHex(hex: string, target: number, amount: number) {
   return (
     "#" +
@@ -98,7 +98,7 @@ function AnimationTile({
   );
 }
 
-/** Light / dark: the same switch as in the top bar, plus where the default lives */
+/** Light / dark: the same switch as in the top bar, and the location of the default */
 function ThemeSection() {
   const { theme, setTheme } = useTheme();
 

@@ -1,13 +1,14 @@
-// Turns a fresh copy of the template into a customer project:
+// Changes a new copy of the template into a customer project:
 //   npm run new-project -- --name af12345_kunde-raum
 //
-// - deletes the showcase gallery (src/showcase)
-// - removes every line marked `// showcase` and every block between
+// - Deletes the showcase gallery (src/showcase).
+// - Removes each line with the marker `// showcase`. Removes each block between
 //   `// showcase:start` and `// showcase:end` (also `{/* showcase:start */}` in JSX
-//   and `<!-- showcase:start -->` in Markdown)
-// - optionally sets the project name in package.json (archive and deploy file names)
+//   and `<!-- showcase:start -->` in Markdown).
+// - If you give --name, sets the project name in package.json (archive and deploy file names).
 //
-// Run it once, right after copying the template, on a clean git working tree.
+// Run this script one time, immediately after you copy the template.
+// The git working tree must be clean.
 import { execSync } from "node:child_process";
 import {
   existsSync,
@@ -23,7 +24,7 @@ import { templateRepositoryUrl, writeLock } from "./coreFiles.mjs";
 
 const projectRoot = fileURLToPath(new URL("..", import.meta.url));
 
-/** Which template state this project starts from: its tag if there is one, else the branch */
+/** Gets the template state that this project starts from: its tag if there is one, or else the branch */
 function describeTemplateState() {
   const run = (command) =>
     execSync(command, { cwd: projectRoot, stdio: ["ignore", "pipe", "ignore"] })
@@ -60,17 +61,17 @@ if (!isForced) {
       cwd: projectRoot,
     }).toString();
   } catch {
-    // not a git repository: nothing to protect
+    // This is not a git repository. There is nothing to protect.
   }
   if (gitStatus.trim()) {
-    fail(
-      "The working tree has changes. Commit them first, or run with --force.",
-    );
+    fail("The working tree has changes. Commit them first, or use --force.");
   }
 }
 
 if (newName !== undefined && !/^[a-z0-9][a-z0-9._-]*$/.test(newName)) {
-  fail(`"${newName}" is not a valid package name (lowercase, digits, . _ -).`);
+  fail(
+    `"${newName}" is not a valid package name. Use only lowercase letters, digits and . _ -`,
+  );
 }
 
 // 1. Delete the gallery
@@ -79,10 +80,10 @@ if (existsSync(showcaseFolder)) {
   rmSync(showcaseFolder, { recursive: true });
   console.log("✔ Deleted src/showcase");
 } else {
-  console.log("• src/showcase is already gone");
+  console.log("• src/showcase does not exist. There is nothing to delete.");
 }
 
-// 2. Remove marked lines and blocks
+// 2. Remove the lines and blocks that have a showcase marker
 const markedFileTypes = /\.(ts|tsx|js|mjs|md)$/;
 const blockStart = /(\/\/|<!--|\/\*)\s*showcase:start/;
 const blockEnd = /(\/\/|<!--|\/\*)\s*showcase:end/;
@@ -117,49 +118,49 @@ for (const path of walk(projectRoot)) {
   if (keptLines.length !== lines.length) {
     writeFileSync(path, keptLines.join("\n"));
     console.log(
-      `✔ Cleaned ${relative(projectRoot, path)} (${lines.length - keptLines.length} lines)`,
+      `✔ Removed ${lines.length - keptLines.length} lines from ${relative(projectRoot, path)}`,
     );
   }
 }
 
-// 3. Project name
+// 3. Set the project name
 if (newName) {
   const packagePath = join(projectRoot, "package.json");
   const packageText = readFileSync(packagePath, "utf8");
   const oldName = JSON.parse(packageText).name;
   writeFileSync(packagePath, packageText.split(oldName).join(newName));
-  console.log(`✔ Renamed ${oldName} → ${newName} in package.json`);
-  // The template's own build is not this project's first archive
+  console.log(`✔ Changed the name ${oldName} → ${newName} in package.json`);
+  // The archive of the template is not the first archive of this project. Delete it.
   rmSync(join(projectRoot, "archive", `${oldName}.ch5z`), { force: true });
   rmSync(join(projectRoot, "archive", "join-list.csv"), { force: true });
 }
 
-// 4. The script is only needed once
+// 4. Remove this script. The project needs it only one time.
 const packagePath = join(projectRoot, "package.json");
 const packageJson = JSON.parse(readFileSync(packagePath, "utf8"));
 delete packageJson.scripts["new-project"];
 writeFileSync(packagePath, JSON.stringify(packageJson, null, 2) + "\n");
 rmSync(join(projectRoot, "scripts/new-project.mjs"));
-console.log("✔ Removed the new-project script itself");
+console.log("✔ Removed the new-project script");
 
-// 5. Tidy up formatting
+// 5. Format the files
 execSync("npx prettier --write src README.md package.json --log-level warn", {
   cwd: projectRoot,
   stdio: "inherit",
 });
 
-// 6. Remember which core this project starts from (npm run sync-core reads it)
+// 6. Record the core version that this project starts from (npm run sync-core reads it)
 writeLock(projectRoot, { source: templateRepositoryUrl, ...templateState });
 console.log(
-  `✔ core.lock.json: core from ${templateState.ref} (${templateState.commit.slice(0, 7)})`,
+  `✔ core.lock.json: the core comes from ${templateState.ref} (${templateState.commit.slice(0, 7)})`,
 );
 
 console.log(`
-Done. Next steps:
-  1. src/config.ts   project name, logo, XPanel site + dev processors, admin PIN
-  2. src/joins.ts    the joins agreed with the processor programmer
-  3. src/routes.ts   page numbers and navigation tabs
-  4. deploy.config.js panel and XPanel addresses and logins
-  5. npm run dev:emu, then npm run compile and npm run deploy -- <device>
-  Later: npm run sync-core pulls core fixes from the template.
+Done. Do these steps next:
+  1. src/config.ts    Set the project name, logo, XPanel site and dev processors, and admin PIN.
+  2. src/joins.ts     Write the joins that you agreed with the processor programmer.
+  3. src/routes.ts    Set the page numbers and navigation tabs.
+  4. deploy.config.js Write the panel and XPanel addresses and logins.
+  5. Run npm run dev:emu. Then run npm run compile and npm run deploy -- <device>.
+  Later: npm run sync-core gets core fixes from the template.
 `);

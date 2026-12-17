@@ -4,9 +4,9 @@ import { useConnectionState } from "./connectionStore";
 import { storeIpId } from "./ipIdStorage";
 
 /**
- * Lets an XPanel user choose between the IPIDs of the current environment.
- * Shown only on XPanel and only when the environment lists more than one IPID.
- * Changing it reloads the page, because WebXPanel cannot reconnect with a new IPID.
+ * An XPanel user can choose one of the IPIDs of the current environment with this picker.
+ * It shows only on XPanel, and only if the environment has two or more IPIDs.
+ * A change loads the page again, because WebXPanel cannot connect again with a new IPID.
  */
 export function XPanelIpIdPicker({ className }: { className?: string }) {
   const connection = useConnectionState();

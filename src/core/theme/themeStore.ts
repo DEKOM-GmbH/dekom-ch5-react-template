@@ -25,19 +25,19 @@ const applyTheme = (theme: Theme) => {
 };
 
 /**
- * Once, before React renders: the theme this panel chose last,
- * or the default from config.ts when it never switched.
+ * Runs one time, before React renders. Gets the last theme of this panel,
+ * or the default from config.ts if the panel did not switch the theme yet.
  */
 export function startTheme(defaultTheme: Theme) {
   applyTheme(readStoredTheme() ?? defaultTheme);
 }
 
-/** Switches the theme and remembers it on this panel (localStorage survives a reload) */
+/** Switches the theme and keeps it on this panel (localStorage stays after a reload) */
 export function setTheme(theme: Theme) {
   try {
     window.localStorage.setItem(storageKey, theme);
   } catch {
-    // Private mode or a locked-down browser: the switch still works until reload
+    // Private mode or a locked browser: the switch operates until the next reload
   }
   applyTheme(theme);
 }
@@ -48,7 +48,7 @@ const listen = (notify: () => void) => {
 };
 const read = () => currentTheme;
 
-/** The current theme, re-rendering when it changes */
+/** The current theme. Renders again when the theme changes. */
 export function useTheme() {
   const theme = useSyncExternalStore(listen, read, read);
   return {

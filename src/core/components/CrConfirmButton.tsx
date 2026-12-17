@@ -12,26 +12,26 @@ import type { DigitalJoin } from "../joins";
 import { useDigitalJoin } from "../joins/useJoins";
 
 export interface CrConfirmButtonProps extends Omit<ButtonProps, "onPress"> {
-  /** Pulsed only after the user confirmed */
+  /** The button pulses this join only after the user confirms */
   join: DigitalJoin;
-  /** Feedback that marks the button as active. Default: the same join. */
+  /** Feedback that shows the button as active. Default: the same join. */
   feedbackJoin?: DigitalJoin;
   activeColor?: ButtonProps["color"];
   confirmTitle: string;
-  /** What happens, in one or two sentences ("Das Bild ist dann für alle Zuschauer sichtbar.") */
+  /** The result of the action, in one or two sentences ("Das Bild ist dann für alle Zuschauer sichtbar.") */
   confirmMessage: ReactNode;
-  /** Text of the confirming button. Default: "Bestätigen". */
+  /** The text of the confirm button. Default: "Bestätigen". */
   confirmLabel?: string;
   cancelLabel?: string;
-  /** HeroUI color of the confirming button. Default: "primary". */
+  /** The HeroUI color of the confirm button. Default: "primary". */
   confirmColor?: ButtonProps["color"];
-  /** Ask only when this is true, e.g. only when switching on. Default: always. */
+  /** Asks only when this is true, for example only for the switch-on action. Default: always. */
   isConfirmNeeded?: boolean;
 }
 
 /**
- * A button that asks first: sharing to a public display, recording, calling
- * out. Cheaper than hold-to-confirm when the user should read what happens.
+ * A button that asks first: for example, to share to a public display, to record, or to
+ * make a call. Use it instead of hold-to-confirm when the user must read the result first.
  */
 export function CrConfirmButton({
   join,

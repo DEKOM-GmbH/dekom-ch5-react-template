@@ -5,20 +5,20 @@ import { useJoinState, type JoinStateProps } from "../joins/useJoinState";
 
 export interface CrAnalogButtonProps
   extends Omit<ButtonProps, "onPress" | "isLoading" | "value">, JoinStateProps {
-  /** Analog join that receives `value` on press */
+  /** The analog join that gets `value` on press */
   join: AnalogJoin;
-  /** The value this button stands for, e.g. input 3 of a display */
+  /** The value of this button, for example input 3 of a display */
   value: number;
-  /** Feedback that marks the button as active when it equals `value`. Default: the same join. */
+  /** Feedback that shows the button as active when it is equal to `value`. Default: the same join. */
   feedbackJoin?: AnalogJoin;
   /** HeroUI color while active. Default: "primary". */
   activeColor?: ButtonProps["color"];
 }
 
 /**
- * One choice of a value list on a single analog join: input select, layout,
- * language. Several buttons on the same join act as an interlock without
- * the processor needing one digital join per choice.
+ * One option of a value list on one analog join: input select, layout,
+ * language. Two or more buttons on the same join operate as an interlock.
+ * The processor does not need one digital join for each option.
  */
 export function CrAnalogButton({
   join,

@@ -2,12 +2,12 @@ import { Button } from "@heroui/react";
 import { useState } from "react";
 
 export interface OnScreenKeyboardProps {
-  /** Called with a character, or "Backspace" / "Enter" */
+  /** The keyboard calls this function with a character, or with "Backspace" / "Enter" */
   onKey: (key: string) => void;
   className?: string;
 }
 
-// German QWERTZ, the layout people expect on a panel in Germany
+// German QWERTZ. Users in Germany expect this layout on a panel.
 const letterRows = [
   ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "ß"],
   ["q", "w", "e", "r", "t", "z", "u", "i", "o", "p", "ü"],
@@ -17,7 +17,7 @@ const letterRows = [
 
 /**
  * Touch keyboard for serial text on panels (room names, dial strings, search).
- * It only reports keys; the caller keeps the text and decides when to send it.
+ * It only reports the keys. The caller keeps the text and decides when to send it.
  */
 export function OnScreenKeyboard({
   onKey,

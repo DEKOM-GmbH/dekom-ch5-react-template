@@ -2,7 +2,7 @@ import { CrMuteButton, CrSlider } from "../core/components";
 import { joinMap } from "../joins";
 import { strings } from "../strings";
 
-/** Master volume on every main page, the most used control in a meeting room */
+/** Master volume on all main pages. It is the control that users use most in a meeting room. */
 export default function VolumeStrip() {
   const { audio } = joinMap;
 

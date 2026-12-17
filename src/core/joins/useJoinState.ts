@@ -2,15 +2,15 @@ import type { DigitalJoin } from "./joinDefinitions";
 import { useDigitalJoin } from "./useJoins";
 
 export interface JoinStateProps {
-  /** High = visible. Without a join the element is always visible. */
+  /** High = visible. If there is no join, the element is always visible. */
   visibleJoin?: DigitalJoin;
-  /** High = enabled. Without a join the element is always enabled. */
+  /** High = enabled. If there is no join, the element is always enabled. */
   enabledJoin?: DigitalJoin;
-  /** High = loading spinner. Without a join it never loads. */
+  /** High = loading spinner. If there is no join, the element does not show the spinner. */
   loadingJoin?: DigitalJoin;
 }
 
-/** Shared visible / enabled / loading handling for all Cr components */
+/** Shared visible / enabled / loading logic for all Cr components */
 export function useJoinState({
   visibleJoin,
   enabledJoin,

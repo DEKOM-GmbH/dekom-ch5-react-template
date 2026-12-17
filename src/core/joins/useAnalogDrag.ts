@@ -3,9 +3,9 @@ import type { AnalogJoin } from "./joinDefinitions";
 import { useAnalogJoin } from "./useJoins";
 
 /**
- * Shared logic of every draggable analog control (slider, knob):
- * - while dragging, the control shows its own value and sends at most every `sendIntervalMs`
- * - on release it sends the final value and follows the processor's feedback again
+ * Shared logic of all analog controls that you can drag (slider, knob):
+ * - During a drag, the control shows its own value. It sends a value one time in each `sendIntervalMs`, maximum.
+ * - On release, it sends the last value. Then it follows the feedback from the processor again.
  */
 export function useAnalogDrag({
   join,
@@ -46,7 +46,7 @@ export function useAnalogDrag({
   };
 
   return {
-    /** What the control should show right now */
+    /** The value that the control must show now */
     shownValue: dragValue ?? feedback.value,
     isDragging: dragValue !== undefined,
     drag,

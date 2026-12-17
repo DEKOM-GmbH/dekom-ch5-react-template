@@ -1,4 +1,4 @@
-/* Small looping animations for live states. Plain CSS, so they run on old panel Chromium. */
+/* Small animations that repeat, for live states. They use plain CSS, so that they run on old panel Chromium. */
 
 .equalizer-bar {
   transform-origin: bottom;

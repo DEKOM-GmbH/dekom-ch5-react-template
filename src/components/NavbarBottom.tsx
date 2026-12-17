@@ -8,10 +8,10 @@ import { pageRoutes } from "../routes";
 const firstPathSegment = (path: string) => path.split("/")[1];
 
 /**
- * One tab per route with `navigation` in src/routes.ts, for the section of the
- * current page (main pages show the main tabs, admin pages the admin tabs).
- * A tab only asks for its page; the processor answers with the page join,
- * so the highlighted tab always shows the page the processor really shows.
+ * One tab for each route with `navigation` in src/routes.ts, for the section of the
+ * current page (main pages show the main tabs, admin pages show the admin tabs).
+ * A tab only sends a request for its page. The processor answers with the page join.
+ * Thus, the highlighted tab always agrees with the page that the processor shows.
  */
 export default function NavbarBottom() {
   const { pathname } = useLocation();
@@ -20,7 +20,7 @@ export default function NavbarBottom() {
     (route) => route.navigation && routeSection(route) === currentSection,
   );
 
-  // The exact page, or else the tab of the same area (e.g. any gallery page)
+  // The exact page, or else the tab of the same area (for example, a gallery page)
   const selectedPath =
     navigationRoutes.find((route) => route.path === pathname)?.path ??
     navigationRoutes.find(

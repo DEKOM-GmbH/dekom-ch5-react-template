@@ -19,7 +19,7 @@ export default function ShowcaseOverlays() {
         title="Prozessor startet neu"
         description="processorReady (digital 4) geht auf Low: das echte Overlay aus der App erscheint, bis der Prozessor wieder bereit ist."
         joins={{ Auslösen: overlays.simulateProcessorRestart }}
-        code={`// Already in App.tsx for every project:
+        code={`// App.tsx of each project already contains this:
 <SystemStatusOverlay joins={joinMap.system} />`}
       >
         <CrButton

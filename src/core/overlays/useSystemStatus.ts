@@ -8,10 +8,10 @@ export interface SystemStatusJoins {
 }
 
 /**
- * Is the processor reachable, and is its program running?
+ * Tells if the panel can reach the processor, and if the processor program runs.
  * - Touch panel: the firmware sets Csig.Control_Systems_Offline_fb.
  * - XPanel in a browser: the CIP connection from WebXPanel.
- * - Emulator: always online; processorReady comes from the scenario.
+ * - Emulator: always online. processorReady comes from the scenario.
  */
 export function useSystemStatus(joins: SystemStatusJoins) {
   const connection = useConnectionState();

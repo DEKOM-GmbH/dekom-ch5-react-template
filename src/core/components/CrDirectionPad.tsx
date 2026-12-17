@@ -10,15 +10,15 @@ import type { DigitalJoin } from "../joins";
 import { CrButton } from "./CrButton";
 
 export interface CrDirectionPadProps {
-  /** Held high while pressed: the camera moves as long as the finger is down */
+  /** High while you push it: the camera moves while your finger is on the button */
   upJoin: DigitalJoin;
   downJoin: DigitalJoin;
   leftJoin: DigitalJoin;
   rightJoin: DigitalJoin;
-  /** Optional centre button, e.g. "home" or "OK" */
+  /** Optional center button, for example "home" or "OK" */
   centerJoin?: DigitalJoin;
   centerLabel?: ReactNode;
-  /** Greys out the whole pad, e.g. while auto tracking moves the camera */
+  /** Disables the full pad, for example while auto tracking moves the camera */
   isDisabled?: boolean;
   className?: string;
 }

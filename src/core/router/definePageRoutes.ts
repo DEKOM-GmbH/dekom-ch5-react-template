@@ -3,36 +3,36 @@ import type { IconSvgElement } from "@hugeicons/react";
 import type { DigitalJoin } from "../joins";
 
 /**
- * One page of the panel. The processor shows it by setting the analog page join
- * (system.currentPage) to `pageNumber`. The panel never navigates on its own.
+ * One page of the panel. To show it, the processor sets the analog page join
+ * (system.currentPage) to `pageNumber`. The panel does not navigate without the processor.
  */
 export interface PageRoute<TLayout extends string = string> {
-  /** Value of the analog page join, e.g. 10 start, 15 loading, 100 first main page */
+  /** The value of the analog page join, for example 10 start, 15 loading, 100 first main page */
   pageNumber: number;
-  /** Internal path for React Router (never visible on a panel) */
+  /** Internal path for React Router (not visible on a panel) */
   path: string;
-  /** Which layout wraps the page, e.g. "start" (full screen) or "main" (top bar + navigation) */
+  /** The layout around the page, for example "start" (full screen) or "main" (top bar + navigation) */
   layout: TLayout;
   page: ComponentType;
   /**
-   * Which bottom navigation the page belongs to. The navigation shows only the
-   * tabs of the current page's section, e.g. the admin tabs on admin pages.
+   * The bottom navigation of the page. The navigation shows only the
+   * tabs of the section of the current page, for example the admin tabs on admin pages.
    * Default: "main".
    */
   section?: string;
-  /** Shown in the bottom navigation when set */
+  /** If set, the bottom navigation shows this tab */
   navigation?: {
     label: string;
-    /** Pulsed when the tab is touched; the processor answers with the page join */
+    /** The panel pulses this join when you touch the tab. The processor answers with the page join. */
     requestJoin: DigitalJoin;
-    /** A Hugeicons icon, e.g. VolumeHighIcon from @hugeicons/core-free-icons */
+    /** A Hugeicons icon, for example VolumeHighIcon from @hugeicons/core-free-icons */
     icon?: IconSvgElement;
   };
 }
 
 /**
- * Identity helper that checks the route table once at startup:
- * duplicate page numbers or paths are logged, not silently shadowed.
+ * Identity helper. It checks the route table one time at startup.
+ * It logs duplicate page numbers or paths. It does not hide them.
  */
 export function definePageRoutes<TLayout extends string>(
   routes: PageRoute<TLayout>[],
@@ -40,7 +40,7 @@ export function definePageRoutes<TLayout extends string>(
   const problems = findRouteProblems(routes);
   if (problems.length > 0) {
     console.error(
-      `[Router] src/routes.ts has problems:\n - ${problems.join("\n - ")}`,
+      `[Router] src/routes.ts has errors:\n - ${problems.join("\n - ")}`,
     );
   }
   return routes;
@@ -66,7 +66,7 @@ export function findRouteProblems(routes: PageRoute[]): string[] {
   return problems;
 }
 
-/** The route for a page join value, or undefined for an unknown number (e.g. 0 before the processor answers) */
+/** The route for a page join value, or undefined for an unknown number (for example 0 before the processor answers) */
 export function findRouteForPage<TRoute extends PageRoute>(
   routes: TRoute[],
   pageNumber: number,
@@ -74,11 +74,11 @@ export function findRouteForPage<TRoute extends PageRoute>(
   return routes.find((route) => route.pageNumber === pageNumber);
 }
 
-/** Section of a route, "main" when not set */
+/** The section of a route. "main" if not set. */
 export const routeSection = (route: PageRoute | undefined) =>
   route?.section ?? "main";
 
-/** The route shown at a router path, e.g. the current location */
+/** The route at a router path, for example the current location */
 export function findRouteForPath<TRoute extends PageRoute>(
   routes: TRoute[],
   path: string,

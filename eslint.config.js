@@ -12,8 +12,8 @@ export default defineConfig([
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
-      // React Compiler-era rules: catch subscriptions rebuilt every render,
-      // side effects during render, and other bugs found in past projects
+      // React Compiler rules: they find subscriptions that each render makes again,
+      // side effects during render, and other bugs from past projects
       reactHooks.configs.flat["recommended-latest"],
       reactRefresh.configs.vite,
     ],
@@ -23,9 +23,9 @@ export default defineConfig([
     },
   },
   {
-    // Pages and components talk to the processor only through core hooks
-    // (useDigitalJoin, CrButton, sendJoin, ...). Raw CrComLib calls were the
-    // source of most subscription leaks in past projects.
+    // Pages and components must use only the core hooks to communicate with the processor
+    // (useDigitalJoin, CrButton, sendJoin, ...). In past projects, direct CrComLib
+    // calls caused most of the subscription leaks.
     files: ["src/**/*.{ts,tsx}"],
     ignores: ["src/core/**"],
     rules: {

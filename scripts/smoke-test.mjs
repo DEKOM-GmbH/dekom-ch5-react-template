@@ -1,8 +1,8 @@
-// npm run smoke: opens every page of src/routes.ts once in the emulator, in a
-// headless Chromium, and fails when a page throws, stays blank or isn't reached.
-// The same check runs by hand in the browser console with `await dev.smokeTest()`.
+// npm run smoke: opens each page of src/routes.ts one time in the emulator, in a
+// headless Chromium. The test fails if a page throws an error, stays blank or does not open.
+// To do the same check manually, type `await dev.smokeTest()` in the browser console.
 //
-// First time on a machine: npx playwright install chromium
+// Before the first run on a computer, run: npx playwright install chromium
 import { chromium } from "playwright";
 import { createServer } from "vite";
 
@@ -27,7 +27,7 @@ try {
 
   await page.goto(`http://localhost:${port}/`);
   await page.waitForFunction(() => globalThis.dev, null, { timeout: 30000 });
-  // Let the emulator set its start state before the walk
+  // Give the emulator time to set its start state before the test opens the pages
   await page.waitForTimeout(1500);
 
   const results = await page.evaluate(() => globalThis.dev.smokeTest(400));
@@ -40,22 +40,26 @@ try {
   const failedPages = results.filter((result) => !result.isOk);
   failedCount = failedPages.length + pageErrors.length;
   if (pageErrors.length > 0) {
-    console.log(`\nErrors outside the walk:\n  ${pageErrors.join("\n  ")}`);
+    console.log(
+      `\nErrors that did not come from a page:\n  ${pageErrors.join("\n  ")}`,
+    );
   }
   console.log(
     failedCount === 0
-      ? `\n✔ Smoke test passed: ${results.length} pages.`
-      : `\n✖ Smoke test failed: ${failedPages.length} of ${results.length} pages.`,
+      ? `\n✔ The smoke test passed: ${results.length} pages.`
+      : `\n✖ The smoke test failed: ${failedPages.length} of ${results.length} pages.`,
   );
 } catch (error) {
   couldNotRun = true;
-  console.error(`\n✖ Smoke test could not run: ${error.message}`);
+  console.error(`\n✖ The smoke test did not run: ${error.message}`);
   if (String(error.message).includes("Executable doesn't exist")) {
-    console.error("  Run once: npx playwright install chromium");
+    console.error(
+      "  Run this command one time: npx playwright install chromium",
+    );
   }
 } finally {
   await browser?.close();
   await server.close();
 }
-// 0 passed, 1 failed, 2 could not run (e.g. no browser installed)
+// Exit codes: 0 = passed, 1 = failed, 2 = did not run (for example, no browser is installed)
 process.exit(couldNotRun ? 2 : failedCount === 0 ? 0 : 1);

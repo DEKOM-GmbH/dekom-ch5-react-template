@@ -1,47 +1,47 @@
 import type { Theme } from "../theme";
 
 export interface XPanelEnvironment {
-  /** Processor IP or host name */
+  /** The IP address or host name of the processor */
   host: string;
-  /** One or more IPIDs. More than one shows the IPID picker on XPanel. */
+  /** One or more IPIDs. If there are two or more, XPanel shows the IPID picker. */
   ipIds: string[];
   roomId?: string;
-  /** Websocket token from the processor (`websocketTokenGenerate`); empty = processor login */
+  /** Websocket token from the processor (`websocketTokenGenerate`). If empty, the processor login is used. */
   authToken?: string;
-  /** Dev server only: pick this environment automatically when the page is opened on this host name */
+  /** Only for the dev server: selects this environment automatically when you open the page on this host name */
   whenOpenedOnHost?: string;
 }
 
 export interface ProjectConfig {
   project: {
     name: string;
-    /** Path below public/, e.g. "./assets/logo.png" */
+    /** Path below public/, for example "./assets/logo.png" */
     logo: string;
   };
   xpanel: {
-    /** The real site. Every production build uses this, always. */
+    /** The real site. All production builds always use this entry. */
     site: XPanelEnvironment;
     /**
-     * Dev server only. Wrap the object in `import.meta.env.DEV ? { ... } : {}`
-     * so these hosts and tokens never end up in a .ch5z.
+     * Only for the dev server. Put the object in `import.meta.env.DEV ? { ... } : {}`,
+     * so that these hosts and tokens do not go into a .ch5z.
      */
     development: Record<string, XPanelEnvironment>;
   };
   admin: {
     /**
-     * PIN for the admin pages, checked on the panel. When the processor sends
-     * a PIN on joinMap.admin.processorPin, that one wins and this is the fallback.
+     * The PIN for the admin pages. The panel checks it. If the processor sends
+     * a PIN on joinMap.admin.processorPin, the panel uses that PIN. This PIN is then the fallback.
      */
     pin: string;
-    /** Close the PIN dialog after this many seconds without a key press (0 = never) */
+    /** Closes the PIN dialog after this number of seconds with no key press (0 = never) */
     pinDialogTimeoutSeconds: number;
   };
   ui: {
-    /** Root font size in px; scales every rem-based size */
+    /** Root font size in px. It scales all rem-based sizes. */
     rootFontSize: number;
-    /** Design on the first start. A panel keeps what it was switched to last. */
+    /** The design at the first start. A panel keeps the last design that it was set to. */
     theme: Theme;
-    /** Show the light / dark switch in the top bar */
+    /** Shows the light / dark switch in the top bar */
     showThemeToggle: boolean;
   };
 }
@@ -75,7 +75,7 @@ export const defineProjectConfig = (config: ProjectConfig): ProjectConfig => {
   }
   if (problems.length > 0) {
     console.error(
-      `[Config] src/config.ts has problems:\n - ${problems.join("\n - ")}`,
+      `[Config] src/config.ts has errors:\n - ${problems.join("\n - ")}`,
     );
   }
   return config;

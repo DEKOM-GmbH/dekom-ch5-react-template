@@ -1,9 +1,9 @@
-// Tailwind helpers shared by every DEKOM panel project. Part of src/core, so
-// `npm run sync-core` keeps them up to date; tailwind.config.js only imports them.
+// Tailwind helpers that all DEKOM panel projects share. They are part of src/core.
+// Thus, `npm run sync-core` keeps them up to date. tailwind.config.js only imports them.
 import colors from "tailwindcss/colors";
 import plugin from "tailwindcss/plugin";
 
-// Fractions of the screen used for touch panel layouts (e.g. w-3/8, h-7/8, w-5/16)
+// Fractions of the screen for touch panel layouts (for example w-3/8, h-7/8, w-5/16)
 export const touchPanelFractions = Object.fromEntries(
   [8, 12, 16].flatMap((denominator) =>
     Array.from({ length: denominator - 1 }, (_, index) => {
@@ -14,9 +14,9 @@ export const touchPanelFractions = Object.fromEntries(
   ),
 );
 
-// HeroUI's flat, light and bordered variants use shades like primary-600.
-// Without a full scale they fall back to HeroUI's default blue, so every brand
-// color gets 50-900 mixed from its DEFAULT (500) towards white and black.
+// The flat, light and bordered variants of HeroUI use shades such as primary-600.
+// If the scale is not full, they use the default blue of HeroUI. Thus, each brand
+// color gets the shades 50-900. They are mixed from its DEFAULT (500) with white and black.
 export function brandColor(hex, foreground = "#ffffff") {
   const channels = [1, 3, 5].map((start) =>
     parseInt(hex.slice(start, start + 2), 16),
@@ -46,11 +46,11 @@ export function brandColor(hex, foreground = "#ffffff") {
   };
 }
 
-// Dark mode: the stone scale is the panel's neutral color (page background,
-// bars, secondary text). It reads from CSS variables that flip under .dark,
-// so bg-stone-100 is a light page in light mode and a dark page in dark mode,
-// and no page needs dark: classes. Anything that must stay dark in both modes
-// (overlays, a mixing console) uses black or zinc instead.
+// Dark mode: the stone scale is the neutral color of the panel (page background,
+// bars, secondary text). It reads from CSS variables that change to the reverse order under .dark.
+// Thus, bg-stone-100 is a light page in light mode and a dark page in dark mode.
+// No page needs dark: classes. For items that must stay dark in the two modes
+// (overlays, a mixing console), use black or zinc.
 const stoneShades = [
   "50",
   "100",
@@ -70,7 +70,7 @@ const darkStoneShade = {
   200: "800",
   300: "700",
   400: "600",
-  // Secondary text stays readable on the dark page
+  // Secondary text stays easy to read on the dark page
   500: "400",
   600: "400",
   700: "300",

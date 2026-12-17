@@ -4,14 +4,14 @@ import type { SerialJoin } from "../joins";
 import { useSerialJoin } from "../joins/useJoins";
 
 export interface SerialJoinToastsProps {
-  /** Each new non-empty text from the processor becomes a toast */
+  /** Each new text from the processor that is not empty becomes a toast */
   join: SerialJoin;
   title?: string;
   color?:
     "default" | "primary" | "secondary" | "success" | "warning" | "danger";
 }
 
-/** Lets the processor show messages ("Projektor 1: Lampe tauschen") without a page of its own */
+/** The processor can show messages ("Projektor 1: Lampe tauschen") without a dedicated page */
 export function SerialJoinToasts({
   join,
   title = "Hinweis",

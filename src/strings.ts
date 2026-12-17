@@ -1,4 +1,4 @@
-// All UI text of the project, German only for now.
+// All the UI text of the project. At this time, the text is only in German.
 export const strings = {
   offline: {
     title: "Verbindung zum Prozessor wird hergestellt...",

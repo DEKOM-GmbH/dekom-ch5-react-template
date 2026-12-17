@@ -4,14 +4,14 @@ import { JoinsChip, type JoinsChipProps } from "./JoinsChip";
 
 export interface ShowcaseSectionProps extends Partial<JoinsChipProps> {
   title: string;
-  /** One sentence: when would a panel builder use this? */
+  /** One sentence: when does a panel builder use this example? */
   description?: string;
   children: ReactNode;
   className?: string;
   bodyClassName?: string;
 }
 
-/** One example on a gallery page: title, short description, joins chip, the live example */
+/** One example on a gallery page: title, short description, joins chip and the live example */
 export function ShowcaseSection({
   title,
   description,
@@ -37,7 +37,7 @@ export function ShowcaseSection({
   );
 }
 
-/** Page frame: heading plus a responsive grid of sections */
+/** Page frame: a heading and a responsive grid of sections */
 export function ShowcasePage({
   title,
   intro,

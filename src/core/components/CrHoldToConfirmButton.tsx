@@ -7,18 +7,18 @@ export interface CrHoldToConfirmButtonProps extends Omit<
   ButtonProps,
   "onPressStart" | "onPressEnd" | "onPress"
 > {
-  /** Pulsed once the button was held long enough */
+  /** The button pulses this join after you hold it for the full time */
   join: DigitalJoin;
-  /** How long to hold. Default 1500 ms. */
+  /** The hold time. Default 1500 ms. */
   holdMs?: number;
-  /** Text while holding, e.g. "Halten…" */
+  /** The text while you hold the button, for example "Halten…" */
   holdingLabel?: string;
 }
 
 /**
- * For actions that must not happen by accident (switch off the whole floor,
- * save a preset over an old one): the button fills up while held and only
- * pulses its join when full. Releasing early cancels.
+ * For actions that must not occur by accident (switch off the full floor,
+ * write a preset over an old preset). The button fills while you hold it. It
+ * pulses its join only when it is full. If you release it too early, it cancels the action.
  */
 export function CrHoldToConfirmButton({
   join,

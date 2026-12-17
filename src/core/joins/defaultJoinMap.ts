@@ -6,38 +6,38 @@ import {
 } from "./joinDefinitions";
 
 /**
- * DEKOM standard joins, as used across past projects.
- * A project spreads this map in src/joins.ts and overrides only what differs.
+ * DEKOM standard joins, from past projects.
+ * A project spreads this map in src/joins.ts and overrides only the joins that are different.
  */
 export const defaultJoinMap = defineJoinMap({
   system: {
-    /** Analog page join: the processor decides which page is shown */
+    /** Analog page join: the processor selects the page that the panel shows */
     currentPage: analogJoin(1),
-    /** High once the processor program is running */
+    /** High when the processor program runs */
     processorReady: digitalJoin(4),
-    /** Reserved join set by the panel firmware when the processor is unreachable */
+    /** Reserved join. The panel firmware sets it when the panel cannot reach the processor. */
     controlSystemOffline: digitalJoin("Csig.Control_Systems_Offline_fb"),
   },
   power: {
-    /** Press: switch the system on */
+    /** Press: switches the system on */
     start: digitalJoin(11),
-    /** Feedback: system is starting (loading page) */
+    /** Feedback: the system starts (loading page) */
     starting: digitalJoin(15),
     /** Feedback: start-up progress 0..65535 */
     startupProgress: analogJoin(15),
-    /** Press: switch the system off (after the confirm dialog) */
+    /** Press: switches the system off (after the confirm dialog) */
     shutdown: digitalJoin(99),
   },
   admin: {
-    /** Pulsed after the correct PIN was entered */
+    /** The panel pulses this join after a user enters the correct PIN */
     enter: digitalJoin(6),
-    /** Pulsed when leaving the admin pages */
+    /** The panel pulses this join when the user leaves the admin pages */
     leave: digitalJoin(7),
-    /** Optional: the processor sends the admin PIN; empty = config.ts admin.pin */
+    /** Optional: the processor sends the admin PIN. If empty, the panel uses admin.pin from config.ts. */
     processorPin: serialJoin(6),
   },
   room: {
-    /** Room name shown in the top bar */
+    /** The room name in the top bar */
     title: serialJoin(1),
   },
 });
