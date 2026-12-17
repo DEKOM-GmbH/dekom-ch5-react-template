@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-emulator
 # archive/ is committed on purpose: every built .ch5z stays in the repo
 dist-ssr
 *.local

@@ -22,6 +22,7 @@ export const joinMap = defineJoinMap({
   navigation: {
     presentation: digitalJoin(21),
     microphones: digitalJoin(22),
+    camera: digitalJoin(23),
   },
   presentation: {
     /** One button for each source. The processor interlocks them. */
@@ -49,6 +50,29 @@ export const joinMap = defineJoinMap({
     /** Discrete on/off: pulse 33 = on, 34 = off, feedback on 33 */
     echoCancellationOn: digitalJoin(33),
     echoCancellationOff: digitalJoin(34),
+  },
+  camera: {
+    /** High while you push the button: the selected camera moves */
+    up: digitalJoin(401),
+    down: digitalJoin(402),
+    left: digitalJoin(403),
+    right: digitalJoin(404),
+    zoomIn: digitalJoin(405),
+    zoomOut: digitalJoin(406),
+    /** Pulse: home position. Feedback 407 = the selected camera has a home position. */
+    home: digitalJoin(407),
+    homeAvailable: digitalJoin(408),
+    /** One button for each camera, interlocked by the processor */
+    select: digitalJoinRange({ first: 441, count: 2 }),
+    names: serialJoinRange({ first: 441, count: 2 }),
+    /** Tap = recall, hold = save. Feedback on the recall join = active preset. */
+    presetRecall: digitalJoinRange({ first: 411, count: 4 }),
+    presetSave: digitalJoinRange({ first: 421, count: 4 }),
+    presetNames: serialJoinRange({ first: 411, count: 4 }),
+    /** Speaker tracking on/off; the manual controls are locked while it is on */
+    tracking: digitalJoin(431),
+    /** Status text from the processor, for example "Preset 2" */
+    position: serialJoin(401),
   },
   microphones: {
     /** One channel for each microphone: fader, mute, level and name */

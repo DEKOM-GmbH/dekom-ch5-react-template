@@ -128,7 +128,6 @@ export const showcaseCues: IEmulatorCue[] = [
   ...(
     [
       [demoNavigation.conference, demoPageNumbers.conference],
-      [demoNavigation.camera, demoPageNumbers.camera],
       [demoNavigation.room, demoPageNumbers.room],
       [demoNavigation.roomSetup, demoPageNumbers.roomSetup],
       [demoNavigation.mediaTechnology, demoPageNumbers.mediaTechnology],
@@ -151,7 +150,6 @@ export const showcaseCues: IEmulatorCue[] = [
   onPress(meeting.stopSharing, [
     ...meeting.shareSources.map((sourceJoin) => setDigital(sourceJoin, false)),
   ]),
-  ...interlocked(camera.select),
 
   // ---- Demo room: admin matrices ----
   // Video: one input for each output. The processor interlocks the row.
@@ -423,7 +421,6 @@ export const showcaseOnStart: TScenarioOnStart[] = [
   startAnalog(room.setpoint, 215),
   startSerial(room.currentTemperature, "22,4 °C"),
   startDigital(camera.presetRecall[0], true),
-  startDigital(camera.select[0], true),
   ...videoStartRouting.map((inputIndex, outputIndex) =>
     startDigital(videoMatrixCrosspoint(outputIndex, inputIndex), true),
   ),

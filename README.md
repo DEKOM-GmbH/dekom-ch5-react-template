@@ -25,22 +25,24 @@ This template is the start point for all DEKOM Crestron HTML5 (CH5) touch panel 
 
 ## Scripts
 
-| Script              | What it does                                                                              |
-| ------------------- | ----------------------------------------------------------------------------------------- |
-| `npm run dev`       | Starts the dev server on localhost                                                        |
-| `npm run dev:host`  | Starts the dev server for other devices too (for example, a panel browser)                |
-| `npm run dev:emu`   | Starts the dev server with the built-in emulator. You do not need a processor.            |
-| `npm run check`     | Runs the Prettier check, ESLint, TypeScript and the unit tests                            |
-| `npm run test`      | Runs only the unit tests (Vitest)                                                         |
-| `npm run build`     | Makes a production build in `dist/`, then runs the build check                            |
-| `npm run build:dev` | Same as `build`, with sourcemaps and eruda                                                |
-| `npm run archive`   | Puts `dist/` into `archive/<name>.ch5z`                                                   |
-| `npm run compile`   | Runs all steps before a delivery: check, smoke test, version bump, build, archive, joins  |
-| `npm run deploy`    | Uploads the archive to the devices in `deploy.config.js`                                  |
-| `npm run smoke`     | Opens each page one time in the emulator (headless Chromium) and reports errors           |
-| `npm run joins`     | Writes `archive/join-list.csv` from `src/joins.ts` for the processor programmer           |
-| `npm run sync-core` | Updates `src/core/` and the shared scripts from the template (refer to the section below) |
-| `npm run format`    | Formats all files with Prettier                                                           |
+| Script                | What it does                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| `npm run dev`         | Starts the dev server on localhost                                                          |
+| `npm run dev:host`    | Starts the dev server for other devices too (for example, a panel browser)                  |
+| `npm run dev:emu`     | Starts the dev server with the built-in emulator. You do not need a processor.              |
+| `npm run check`       | Runs the Prettier check, ESLint, TypeScript and the unit tests                              |
+| `npm run test`        | Runs only the unit tests (Vitest)                                                           |
+| `npm run build`       | Makes a production build in `dist/`, then runs the build check                              |
+| `npm run build:dev`   | Same as `build`, with sourcemaps and eruda                                                  |
+| `npm run build:emu`   | Makes a static web build with the emulator in `dist-emulator/` (refer to the section below) |
+| `npm run preview:emu` | Serves `dist-emulator/` on localhost. Use it to examine the web build before you upload it. |
+| `npm run archive`     | Puts `dist/` into `archive/<name>.ch5z`                                                     |
+| `npm run compile`     | Runs all steps before a delivery: check, smoke test, version bump, build, archive, joins    |
+| `npm run deploy`      | Uploads the archive to the devices in `deploy.config.js`                                    |
+| `npm run smoke`       | Opens each page one time in the emulator (headless Chromium) and reports errors             |
+| `npm run joins`       | Writes `archive/join-list.csv` from `src/joins.ts` for the processor programmer             |
+| `npm run sync-core`   | Updates `src/core/` and the shared scripts from the template (refer to the section below)   |
+| `npm run format`      | Formats all files with Prettier                                                             |
 
 ## From the clone to the panel
 
@@ -132,6 +134,7 @@ The pages of the template are a small but real meeting room:
 
 - **Präsentation** (100): source tiles with names and signal state from the processor, and display power with warm-up. A small drawing of the display shows what the room sees.
 - **Mikrofone** (200): fader, mute and live level meter for each microphone, mute all, and echo cancellation.
+- **Kamera** (300): camera select, PTZ direction pad and zoom, presets (tap to recall, hold to save), and speaker tracking that locks the manual control. The processor sends the camera and preset names. The home button is visible only while `camera.homeAvailable` (digital 408) is high. In the emulator, select "Kamera hinten" to see the pad with no center button.
 - **System** (1000): the admin page.
 
 These pages stay after `npm run new-project`. They are the start point for the project.
@@ -166,8 +169,7 @@ Run `npm run dev:emu` and push **System einschalten**. The template then operate
 
 | Tab            | Page | Shows                                                                                                                                          |
 | -------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Videokonferenz | 300  | Teams Room: next meeting and join, call with a video address (on-screen keyboard), mute, camera off, leave, share content after a confirmation |
-| Kamera         | 400  | Camera select, PTZ pad and zoom, presets (tap to recall, hold to save), speaker tracking that locks the manual control                         |
+| Videokonferenz | 400  | Teams Room: next meeting and join, call with a video address (on-screen keyboard), mute, camera off, leave, share content after a confirmation |
 | Raum           | 500  | Light scenes and dimmers, sun protection with live position, climate setpoint knob                                                             |
 | Galerie        | 2000 | The component gallery below                                                                                                                    |
 
@@ -196,7 +198,7 @@ Admin pages (PIN from `src/config.ts`):
 | Look & Feel  | Brand color presets, root font size, light / dark, animated status icons (equalizer, connecting, live, loading)                                                                                    |
 | Sitzungssaal | Patterns for court and council rooms: start wizard with a seating plan for attendance, attendance list, public display only after a confirmation (`CrConfirmButton`)                               |
 
-The showcase joins are in the range 2000–2999. The main tabs of the demo room are an exception: they follow the convention (digital 23–25). All showcase files are in `src/showcase/`.
+The showcase joins are in the range 2000–2999. The main tabs of the demo room are an exception: they follow the convention (digital 24–25). All showcase files are in `src/showcase/`.
 
 ### Starting a customer project
 
@@ -259,9 +261,18 @@ onAnalogChange(audio.volume, [followAnalog(audio.volume)]),
 onPress(audio.microphoneMute, [toggleDigital(audio.microphoneMute)]),
 ```
 
-For actions that need time on a real system (start-up, warm-up), use a delayed event (`emulatorDelayedEvents`). Only `dev:emu` contains the emulator. Panel builds do not contain it.
+For actions that need time on a real system (start-up, warm-up), use a delayed event (`emulatorDelayedEvents`). Only `dev:emu` and `build:emu` contain the emulator. Panel builds do not contain it.
 
 **Start presets.** `emulatorStartPresets` contains named start states. They override `onStart`: `running` (system on, Präsentation page) and `admin`. To select one, put `VITE_EMULATOR_PRESET=running` in your own `.env.local`. For jobs with two or more rooms or sites, add one preset for each room.
+
+**Web preview for the client.** `npm run build:emu` makes a static build with the emulator in `dist-emulator/`. You do not need a processor or a panel to open it.
+
+1. Run `npm run build:emu`.
+2. Run `npm run preview:emu` and examine the build in the browser.
+3. Upload the contents of `dist-emulator/` to a static web host, for example a folder on the company web server.
+4. Send the link to the client.
+
+The build uses relative paths. Thus, it operates in a subfolder too. It contains `window.dev`, but not eruda. The build also reads `VITE_EMULATOR_PRESET` from your `.env.local`. Remove that line before the build if the client must start on the start page. Do not use `dist-emulator/` for a panel: `npm run archive` uses only `dist/`.
 
 **Smoke test.** `npm run smoke` starts the emulator and opens each page of `src/routes.ts` one time through the page join. The test fails if a page throws an error, stays blank or does not open. `npm run compile` runs the smoke test before each build.
 

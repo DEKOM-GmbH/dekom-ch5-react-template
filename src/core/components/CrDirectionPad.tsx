@@ -18,6 +18,10 @@ export interface CrDirectionPadProps {
   /** Optional center button, for example "home" or "OK" */
   centerJoin?: DigitalJoin;
   centerLabel?: ReactNode;
+  /** Set to false to hide the center button. Use this when the device has no function for it. Default: true. */
+  showCenterButton?: boolean;
+  /** High = the center button is visible. Use this when the processor knows if the selected device has a home function. */
+  centerVisibleJoin?: DigitalJoin;
   /** Disables the full pad, for example while auto tracking moves the camera */
   isDisabled?: boolean;
   className?: string;
@@ -31,6 +35,8 @@ export function CrDirectionPad({
   rightJoin,
   centerJoin,
   centerLabel,
+  showCenterButton = true,
+  centerVisibleJoin,
   isDisabled = false,
   className = "",
 }: CrDirectionPadProps) {
@@ -69,9 +75,10 @@ export function CrDirectionPad({
         "Links",
         "col-start-1 row-start-2",
       )}
-      {centerJoin && (
+      {centerJoin && showCenterButton && (
         <CrButton
           join={centerJoin}
+          visibleJoin={centerVisibleJoin}
           isDisabled={isDisabled}
           radius="full"
           className="col-start-2 row-start-2 size-16 min-w-0 bg-content1 shadow"

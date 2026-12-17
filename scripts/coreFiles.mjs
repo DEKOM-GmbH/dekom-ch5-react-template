@@ -27,6 +27,8 @@ export const sharedFiles = [
 export const sharedPackageScripts = [
   "build",
   "build:dev",
+  "build:emu",
+  "preview:emu",
   "check",
   "compile",
   "deploy",

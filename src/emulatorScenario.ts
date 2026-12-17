@@ -43,6 +43,7 @@ const {
   presentation,
   audio,
   microphones,
+  camera,
   room,
   admin,
 } = joinMap;
@@ -61,6 +62,10 @@ const showPage = (pageNumber: number) =>
 const sourceNames = ["Laptop HDMI", "ClickShare", "Raum-PC", "Media-Player"];
 const sourceHasSignal = [true, true, false, true];
 const microphoneNames = ["Decke", "Funk 1", "Funk 2", "Pult"];
+const cameraNames = ["Kamera vorne", "Kamera hinten"];
+/** Camera 2 has no home position. Select it to see the direction pad without the center button. */
+const cameraHasHome = [true, false];
+const cameraPresetNames = ["Totale", "Tisch", "Rednerpult", "Whiteboard"];
 
 /** Display on: the feedback is high, and the warm-up runs for 3 seconds */
 const switchDisplayOn: IEmulatorAction[] = [
@@ -114,6 +119,7 @@ const powerCues: IEmulatorCue[] = [
 const navigationCues: IEmulatorCue[] = [
   onPress(navigation.presentation, [showPage(pageNumbers.presentation)]),
   onPress(navigation.microphones, [showPage(pageNumbers.microphones)]),
+  onPress(navigation.camera, [showPage(pageNumbers.camera)]),
   onPress(admin.enter, [showPage(pageNumbers.admin)]),
   onPress(admin.leave, [showPage(pageNumbers.presentation)]),
 ];
@@ -156,6 +162,40 @@ const audioCues: IEmulatorCue[] = [
   ),
 ];
 
+const cameraCues: IEmulatorCue[] = [
+  // Each movement button shows what the camera does in the status text
+  ...(
+    [
+      [camera.up, "Neigen hoch"],
+      [camera.down, "Neigen runter"],
+      [camera.left, "Schwenk links"],
+      [camera.right, "Schwenk rechts"],
+      [camera.zoomIn, "Zoom hinein"],
+      [camera.zoomOut, "Zoom heraus"],
+      [camera.home, "Grundstellung"],
+    ] as const
+  ).map(([join, text]) => onPress(join, [setSerial(camera.position, text)])),
+  ...camera.select.map((selectJoin, index) =>
+    onPress(selectJoin, [
+      selectOneDigital(selectJoin, camera.select),
+      setDigital(camera.homeAvailable, cameraHasHome[index]),
+      setSerial(camera.position, cameraNames[index]),
+    ]),
+  ),
+  ...camera.presetRecall.map((recallJoin, index) =>
+    onPress(recallJoin, [
+      selectOneDigital(recallJoin, camera.presetRecall),
+      setSerial(camera.position, cameraPresetNames[index]),
+    ]),
+  ),
+  ...camera.presetSave.map((saveJoin, index) =>
+    onPress(saveJoin, [
+      setSerial(camera.position, `${cameraPresetNames[index]} gespeichert`),
+    ]),
+  ),
+  onPress(camera.tracking, [toggleDigital(camera.tracking)]),
+];
+
 export const emulatorScenario: IEmulatorScenario = {
   // The processor state immediately after boot: the program runs, start page
   onStart: [
@@ -176,6 +216,14 @@ export const emulatorScenario: IEmulatorScenario = {
       startSerial(microphones.names[index], name),
     ),
     ...microphones.faders.map((fader) => startAnalog(fader, 45000)),
+    ...cameraNames.map((name, index) => startSerial(camera.names[index], name)),
+    ...cameraPresetNames.map((name, index) =>
+      startSerial(camera.presetNames[index], name),
+    ),
+    startDigital(camera.select[0], true),
+    startDigital(camera.homeAvailable, cameraHasHome[0]),
+    startDigital(camera.presetRecall[0], true),
+    startSerial(camera.position, cameraPresetNames[0]),
     ...showcaseOnStart, // showcase
   ],
   cues: [
@@ -183,6 +231,7 @@ export const emulatorScenario: IEmulatorScenario = {
     ...navigationCues,
     ...presentationCues,
     ...audioCues,
+    ...cameraCues,
     ...showcaseCues, // showcase
   ],
 };
