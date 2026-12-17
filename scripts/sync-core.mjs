@@ -110,12 +110,47 @@ try {
     if (templateRoot === realpathSync(projectRoot)) {
       throw new Error("--from points at this project itself.");
     }
-    targetRef = `local:${templateRoot}`;
     try {
       targetCommit = git(["-C", templateRoot, "rev-parse", "HEAD"]);
+      targetRef = git([
+        "-C",
+        templateRoot,
+        "rev-parse",
+        "--abbrev-ref",
+        "HEAD",
+      ]);
+      try {
+        targetRef = git([
+          "-C",
+          templateRoot,
+          "describe",
+          "--tags",
+          "--exact-match",
+          "--match",
+          "core-v*",
+        ]);
+      } catch {
+        // not on a core tag: the branch name stays
+      }
+      const uncommitted = git([
+        "-C",
+        templateRoot,
+        "status",
+        "--porcelain",
+        "--",
+        ...sharedFolders,
+        ...sharedFiles,
+      ]);
+      if (uncommitted) {
+        console.warn(
+          `\n⚠ The local template has uncommitted core changes; ${lockFileName} can't point at them:\n${uncommitted}`,
+        );
+      }
     } catch {
+      targetRef = "local folder";
       targetCommit = "unknown";
     }
+    console.log(`\nUsing the local template in ${templateRoot}`);
   } else {
     targetRef = requestedRef ?? latestCoreTag();
     if (!targetRef) {
