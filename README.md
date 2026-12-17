@@ -40,13 +40,14 @@ This template is the start point for all DEKOM Crestron HTML5 (CH5) touch panel 
 | `npm run compile`     | Runs all steps before a delivery: check, smoke test, version bump, build, archive, joins    |
 | `npm run deploy`      | Uploads the archive to the devices in `deploy.config.js`                                    |
 | `npm run smoke`       | Opens each page one time in the emulator (headless Chromium) and reports errors             |
+| `npm run smoke:build` | Makes `dist-emulator/` and runs the same smoke test on it over `file:///`                   |
 | `npm run joins`       | Writes `archive/join-list.csv` from `src/joins.ts` for the processor programmer             |
 | `npm run sync-core`   | Updates `src/core/` and the shared scripts from the template (refer to the section below)   |
 | `npm run format`      | Formats all files with Prettier                                                             |
 
 ## From the clone to the panel
 
-1. **Set up each computer one time.** Run `npm install`. Then run `npx playwright install chromium` (the browser for the smoke test).
+1. **Set up each computer one time.** Run `npm install`. Set the environment variable `CHROMIUM_95_PATH` to the `chrome.exe` of your Chromium 95 (refer to "Smoke test" below). If you do not have Chromium 95, run `npx playwright install chromium`.
 2. **Start a project.** Run `npm run new-project -- --name af12345_kunde-raum`. This command removes the showcase and changes the project name. Then edit `src/config.ts` (name, logo, XPanel site, admin PIN), `src/joins.ts`, `src/routes.ts`, `src/strings.ts` and `src/pages/`.
 3. **Build the UI with the emulator.** Run `npm run dev:emu`. Write the behavior of the processor in `src/emulatorScenario.ts`. Thus, you can click through all pages without a processor. To start with the system on, put `VITE_EMULATOR_PRESET=running` in your own `.env.local`.
 4. **Test the UI with the real processor.** `npm run dev` connects through WebXPanel to an entry of `config.xpanel.development`. To select an entry, put `VITE_XPANEL_ENVIRONMENT=office` in `.env.local`. With `npm run dev:host`, the browser of a panel can also open the dev server.
@@ -274,7 +275,17 @@ For actions that need time on a real system (start-up, warm-up), use a delayed e
 
 The build uses relative paths. Thus, it operates in a subfolder too. It contains `window.dev`, but not eruda. The build also reads `VITE_EMULATOR_PRESET` from your `.env.local`. Remove that line before the build if the client must start on the start page. Do not use `dist-emulator/` for a panel: `npm run archive` uses only `dist/`.
 
-**Smoke test.** `npm run smoke` starts the emulator and opens each page of `src/routes.ts` one time through the page join. The test fails if a page throws an error, stays blank or does not open. `npm run compile` runs the smoke test before each build.
+**Smoke test.** `npm run smoke` starts the emulator and opens each page of `src/routes.ts` one time through the page join. `npm run smoke:build` does the same with the emulator build over `file:///`, the same way a panel opens the app. `npm run compile` runs `npm run smoke` before each build.
+
+The test fails if a page throws an error, stays blank or does not open. In light and in dark mode, it also fails if an element has a `bg-` color class but no background color, or if a hover class (`hover:` or `data-[hover=true]:`) has no effect. It saves a light and a dark screenshot of each page in `smoke-screenshots/`.
+
+Chromium 95 is the reference panel browser (TSx60 series). If the colors or the layout are not correct in Chromium 95, the build is not ready. Set `CHROMIUM_95_PATH` to its `chrome.exe`. Without it, the test uses the Chromium of Playwright and shows a warning. On Windows (PowerShell), for the current window:
+
+```powershell
+$env:CHROMIUM_95_PATH = "C:\Tools\chromium-95\chrome.exe"
+```
+
+To keep the value, run `setx CHROMIUM_95_PATH "C:\Tools\chromium-95\chrome.exe"` one time and open a new terminal.
 
 ## Debugging
 
