@@ -77,5 +77,10 @@
       "eslint --fix"
     ],
     "*.{json,css,html,md}": "prettier --write"
+  },
+  "allowScripts": {
+    "@heroui/shared-utils@2.1.12": true,
+    "simple-git-hooks@2.14.0": true,
+    "ssh2@1.17.0": true
   }
 }
