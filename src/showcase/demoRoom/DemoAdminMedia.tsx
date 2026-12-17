@@ -17,7 +17,7 @@ const inputOptions = [
   { value: 3, label: "HDBaseT" },
 ];
 
-/** Power with warm-up, input selection only while the device is on */
+/** Power with warm-up. The input select is available only while the device is on. */
 function DisplayCard({ index }: { index: number }) {
   const isOn = useDigitalJoin(displays.isOn[index]).value;
   const warmup = useAnalogJoin(displays.warmup[index]).value;
@@ -68,7 +68,7 @@ function DisplayCard({ index }: { index: number }) {
   );
 }
 
-/** Projector lift: moves while held, position comes back as analog */
+/** Projector lift: it moves while you hold the button. The position comes back as an analog value. */
 function LiftCard() {
   const position = useAnalogJoin(displays.liftPosition).value / 65535;
 
@@ -127,7 +127,7 @@ function LiftCard() {
   );
 }
 
-/** Demo admin page 1200: what the technician needs, not the meeting guest */
+/** Demo admin page 1200: the controls for the technician, not for the meeting guest */
 export default function DemoAdminMedia() {
   return (
     <div className="flex flex-col gap-6 p-6">

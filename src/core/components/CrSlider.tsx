@@ -16,14 +16,14 @@ export interface CrSliderProps
       | "maxValue"
     >,
     Omit<JoinStateProps, "loadingJoin"> {
-  /** Analog value sent while dragging */
+  /** The slider sends this analog value while you drag it */
   join: AnalogJoin;
-  /** Feedback shown when not dragging. Default: the same join. */
+  /** The slider shows this feedback when you do not drag it. Default: the same join. */
   feedbackJoin?: AnalogJoin;
   minimum?: number;
-  /** Default 65535, the full analog range */
+  /** Default 65535. This is the full analog range. */
   maximum?: number;
-  /** How often values are sent while dragging. Default 100 ms. */
+  /** The interval between values during a drag. Default 100 ms. */
   sendIntervalMs?: number;
 }
 
@@ -31,8 +31,8 @@ const formatPercent = (value: number, minimum: number, maximum: number) =>
   `${Math.round(((value - minimum) / (maximum - minimum)) * 100)}%`;
 
 /**
- * Analog slider. While the finger is down it shows its own value and sends at most
- * every `sendIntervalMs`; on release it sends the final value and follows feedback again.
+ * Analog slider. While your finger is on it, it shows its own value. It sends a value
+ * one time in each `sendIntervalMs`, maximum. On release, it sends the last value and follows the feedback again.
  */
 export function CrSlider({
   join,

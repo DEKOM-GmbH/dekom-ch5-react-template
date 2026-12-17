@@ -19,7 +19,7 @@ import { showcaseJoinMap } from "../showcaseJoins";
 
 const { courtroom } = showcaseJoinMap;
 
-/** Seats in the order of courtroom.seats, placed in percent of the plan */
+/** Seats in the sequence of courtroom.seats. Their positions are in percent of the plan. */
 const seats = [
   { label: "Vorsitz", left: 50, top: 14 },
   { label: "Beisitz links", left: 32, top: 14 },
@@ -33,8 +33,8 @@ const seats = [
 ];
 
 /**
- * Attendance on a drawing of the room: every seat is a toggle at its place.
- * Faster to read than a list, and the processor can use it for microphones,
+ * Attendance on a drawing of the room: each seat is a toggle at its position.
+ * It is faster to read than a list. The processor can use it for microphones,
  * name signs or the minutes.
  */
 function SeatingPlan({ className = "" }: { className?: string }) {
@@ -42,7 +42,7 @@ function SeatingPlan({ className = "" }: { className?: string }) {
     <div
       className={`relative aspect-[16/6] w-full overflow-hidden rounded-2xl border-2 border-stone-300 bg-stone-50 ${className}`}
     >
-      {/* Bench, witness stand and public area, drawn behind the seats */}
+      {/* Bench, witness stand and public area, behind the seats */}
       <div className="absolute inset-x-[22%] top-[4%] h-[22%] rounded-xl bg-stone-200" />
       <div className="absolute inset-x-[42%] top-[42%] h-[16%] rounded-xl bg-stone-200" />
       <div className="absolute inset-x-0 bottom-0 flex h-[12%] items-center justify-center border-t-2 border-dashed border-stone-300 text-sm text-stone-500">
@@ -78,7 +78,7 @@ function useAttendance() {
 
 const wizardSteps = ["Willkommen", "Anwesenheit", "Anlage starten"];
 
-/** Step circles with a line between them; done steps show a tick */
+/** Step circles with a line between them. Completed steps show a tick. */
 function WizardSteps({ currentStep }: { currentStep: number }) {
   return (
     <ol className="flex items-center gap-3">
@@ -113,7 +113,7 @@ function WizardSteps({ currentStep }: { currentStep: number }) {
   );
 }
 
-/** Start in three steps, like a court session: who is here, then switch on */
+/** Start in three steps, as in a court session: first the attendance, then switch on */
 function StartWizard() {
   const [currentStep, setCurrentStep] = useState(0);
   const isRunning = useDigitalJoin(courtroom.systemRunning).value;
@@ -199,7 +199,7 @@ function StartWizard() {
   );
 }
 
-/** Same seat joins, read as a list: what the minutes or a name display would get */
+/** The same seat joins, as a list: the data for the minutes or a name display */
 function AttendanceList() {
   const { presentCount, presentLabels } = useAttendance();
 

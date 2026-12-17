@@ -6,15 +6,15 @@ import { findRouteForPage, type PageRoute } from "./definePageRoutes";
 import { rememberShownPath } from "./shownPath";
 
 export interface AnalogPageRouterProps {
-  /** The analog page join, normally joinMap.system.currentPage (analog 1) */
+  /** The analog page join, usually joinMap.system.currentPage (analog 1) */
   pageJoin: AnalogJoin;
   routes: PageRoute[];
 }
 
 /**
- * Follows the processor's analog page join: value 100 shows the route with
- * pageNumber 100. Unknown values (0 before the first update, or a number the
- * panel has no page for) keep the current page and log a warning once.
+ * Follows the analog page join of the processor. The value 100 shows the route with
+ * pageNumber 100. Unknown values (0 before the first update, or a number with no
+ * page on the panel) keep the current page. They log a warning one time.
  */
 export function AnalogPageRouter({ pageJoin, routes }: AnalogPageRouterProps) {
   const pageNumber = useAnalogJoin(pageJoin).value;

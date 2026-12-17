@@ -13,8 +13,8 @@ const doNothing = () => {};
 const listenToNothing = () => doNothing;
 
 /**
- * Reads a join from the shared store and re-renders when it changes.
- * An undefined join is allowed (optional props): it returns the default value.
+ * Reads a join from the shared store. Renders again when the join changes.
+ * An undefined join is permitted (optional props). Then the hook returns the default value.
  */
 function useJoinValue<TJoin extends Join>(
   join: TJoin | undefined,
@@ -22,8 +22,8 @@ function useJoinValue<TJoin extends Join>(
   const kind = join?.kind;
   const name = join?.name;
 
-  // Memoized on kind + name, so a new join object with the same number
-  // does not re-subscribe on every render
+  // Memoized on kind + name. Thus, a new join object with the same number
+  // does not subscribe again on each render.
   const listen = useCallback(
     (notify: () => void) =>
       kind && name !== undefined
@@ -49,7 +49,7 @@ export interface DigitalJoinControls {
   set: (value: boolean) => void;
   setHigh: () => void;
   setLow: () => void;
-  /** High then low, like a short button press */
+  /** High and then low, as a short button press does */
   pulse: () => void;
 }
 
@@ -120,8 +120,8 @@ export function useSerialJoin(
 }
 
 /**
- * Feedback of a whole list of digital joins at once, e.g. "is any source selected?".
- * One hook call however long the list is, so it is safe with join ranges.
+ * Feedback of a full list of digital joins at the same time, for example "is a source selected?".
+ * It is one hook call for all lengths of the list. Thus, it is safe with join ranges.
  */
 export function useDigitalJoinValues(joins: DigitalJoin[]): boolean[] {
   const names = joins.map((join) => join.name).join("|");
@@ -136,7 +136,7 @@ export function useDigitalJoinValues(joins: DigitalJoin[]): boolean[] {
     [names],
   );
 
-  // A string snapshot ("1010") stays equal between renders when nothing changed
+  // A string snapshot ("1010") stays the same between renders if no value changed
   const read = useCallback(
     () =>
       names

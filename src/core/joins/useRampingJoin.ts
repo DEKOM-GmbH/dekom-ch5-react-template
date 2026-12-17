@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import type { AnalogJoin } from "./joinDefinitions";
 
 // RCB ("ramp, change by") feedback: the processor sends a target value and a
-// ramp time instead of every step, e.g. a volume or a projector warm-up.
-// CrComLib delivers it as an object: { rcb: { value, time, startv, startt } }.
+// ramp time. It does not send each step, for example for a volume or a projector warm-up.
+// CrComLib gives it as an object: { rcb: { value, time, startv, startt } }.
 
 interface RampObject {
   rcb?: {
@@ -21,7 +21,7 @@ const toNumber = (value: unknown, fallback: number) => {
     : fallback;
 };
 
-/** Analog feedback that animates smoothly while the processor ramps it */
+/** Analog feedback that moves smoothly while the processor ramps it */
 export function useRampingJoin(join: AnalogJoin | undefined): number {
   const [currentValue, setCurrentValue] = useState(0);
   const name = join?.name;

@@ -4,7 +4,7 @@ import { CrProgressBar } from "../core/components";
 import { joinMap } from "../joins";
 import { strings } from "../strings";
 
-/** Page 15: the processor switches displays, DSP and cameras on */
+/** Page 15: the processor switches on the displays, the DSP and the cameras */
 export default function PageLoading() {
   return (
     <>

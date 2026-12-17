@@ -1,16 +1,16 @@
-// The CrComLib emulator reacts instantly; real processors take time (projector warm-up,
-// system start, DSP presets). A delayed event lets a scenario say:
-// "when feedback X turns on, wait N ms, then press internal button Y",
-// and a normal cue on Y finishes the job.
+// The CrComLib emulator reacts immediately. Real processors need time (projector warm-up,
+// system start, DSP presets). With a delayed event, a scenario can say:
+// "when feedback X comes on, wait N ms, then push internal button Y".
+// A normal cue on Y then does the remaining work.
 
 import type { DigitalJoin } from "../joins";
 
 export interface DelayedEvent {
-  /** Feedback (state) to watch */
+  /** The feedback (state) to monitor */
   whenDigitalStateTurnsOn: DigitalJoin;
-  /** How long the "processor" takes */
+  /** The time that the "processor" needs */
   delayMs: number;
-  /** Internal event to pulse afterwards; handle it with onPress(...) in a cue */
+  /** The internal event to pulse after the delay. Use onPress(...) in a cue to handle it. */
   thenPulseEvent: string;
 }
 

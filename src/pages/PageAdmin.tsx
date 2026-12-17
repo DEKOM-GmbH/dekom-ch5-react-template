@@ -3,8 +3,8 @@ import { useConnectionState } from "../core/xpanel";
 import { strings } from "../strings";
 
 /**
- * Page 1000: reached after the admin PIN; the processor decides what is shown.
- * "Admin verlassen" sits in the top bar on every admin page.
+ * Page 1000: opens after the admin PIN. The processor selects what the panel shows.
+ * "Admin verlassen" is in the top bar on all admin pages.
  */
 export default function PageAdmin() {
   const connection = useConnectionState();

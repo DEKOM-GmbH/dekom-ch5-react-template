@@ -9,7 +9,7 @@ const outputNames = ["Display L", "Display R", "Projektor", "Stream"];
 const crosspointsOfOutput = (outputIndex: number) =>
   inputNames.map((_, inputIndex) => matrixCrosspoint(outputIndex, inputIndex));
 
-/** "Display L ← Laptop 1": what each output shows right now */
+/** "Display L ← Laptop 1": the current picture of each output */
 function RoutingSummaryLine({ outputIndex }: { outputIndex: number }) {
   const routed = useDigitalJoinValues(crosspointsOfOutput(outputIndex));
   const inputIndex = routed.indexOf(true);

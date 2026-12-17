@@ -25,10 +25,10 @@ const lightScenes = [
   { label: "Video", icon: Video01Icon },
   { label: "Aus", icon: Moon02Icon },
 ];
-/** The first two of the three dimmer circuits; the third is in the gallery */
+/** The first two of the three dimmer circuits. The third circuit is in the gallery. */
 const dimmerNames = ["Decke", "Tisch"];
 
-/** Window with the blind drawn at the reported position */
+/** Window with the blind at the reported position */
 function BlindsPicture() {
   const position = useAnalogJoin(room.blindsPosition).value / 65535;
 

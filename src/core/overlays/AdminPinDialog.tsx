@@ -14,22 +14,22 @@ import { useSerialJoin } from "../joins/useJoins";
 export interface AdminPinDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  /** The PIN from config.ts; used whenever the processor sends none */
+  /** The PIN from config.ts. The dialog uses it when the processor does not send a PIN. */
   fallbackPin: string;
-  /** Optional serial join on which the processor sends the PIN (digits only) */
+  /** Optional serial join. The processor sends the PIN on it (only digits). */
   processorPinJoin?: SerialJoin;
-  /** Close after this many seconds without a key press; 0 or left out = stay open */
+  /** Closes after this number of seconds with no key press. 0 or no value = the dialog stays open. */
   timeoutSeconds?: number;
-  /** Pulsed when the PIN is right; the processor then shows the admin page */
+  /** The dialog pulses this join when the PIN is correct. The processor then shows the admin page. */
   enterAdminJoin: DigitalJoin;
 }
 
 const keypadDigits = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 /**
- * Number pad for the admin PIN. Checks as soon as enough digits are typed.
- * A PIN from the processor can be changed on site without a new panel file;
- * the config PIN is the fallback. Either way it keeps guests out, not attackers.
+ * Number pad for the admin PIN. It checks the PIN when the user types all the digits.
+ * You can change a PIN from the processor on site. The panel does not need a new file.
+ * The config PIN is the fallback. The PIN stops guests. It does not stop attackers.
  */
 export function AdminPinDialog({
   isOpen,
@@ -41,7 +41,7 @@ export function AdminPinDialog({
 }: AdminPinDialogProps) {
   const [typedPin, setTypedPin] = useState("");
   const [isWrong, setIsWrong] = useState(false);
-  // Counts key presses, so every press restarts the timeout
+  // Counts the key presses. Thus, each press starts the timeout again.
   const [keyPressCount, setKeyPressCount] = useState(0);
   const processorPin = useSerialJoin(processorPinJoin).value;
   const pin = /^\d+$/.test(processorPin) ? processorPin : fallbackPin;

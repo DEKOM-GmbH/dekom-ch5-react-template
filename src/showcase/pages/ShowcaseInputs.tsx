@@ -21,7 +21,7 @@ import { showcaseJoinMap } from "../showcaseJoins";
 
 const { inputs } = showcaseJoinMap;
 
-/** Edit a serial join with the touch keyboard; sent only on OK */
+/** Edit a serial join with the touch keyboard. The panel sends it only on OK. */
 function RoomNameEditor() {
   const roomName = useSerialJoin(inputs.roomName);
   const [isOpen, setOpen] = useState(false);

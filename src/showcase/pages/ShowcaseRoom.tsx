@@ -21,7 +21,7 @@ import { showcaseJoinMap } from "../showcaseJoins";
 
 const { room } = showcaseJoinMap;
 
-// Floor plan in SVG units; any shape works, e.g. traced from the architect's PDF
+// Floor plan in SVG units. All shapes are possible, for example a copy of the plan from the PDF of the architect.
 const zones = [
   {
     name: "Bühne",

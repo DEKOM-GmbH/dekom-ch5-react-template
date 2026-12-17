@@ -13,11 +13,11 @@ import { sendJoin } from "../joins/joinStore";
 export interface ShutdownDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
-  /** Pulsed when the user confirms */
+  /** The dialog pulses this join when the user confirms */
   shutdownJoin: DigitalJoin;
 }
 
-/** "Really switch off?" Confirm pulses the shutdown join and closes. */
+/** "Switch off?" dialog. Confirm pulses the shutdown join and closes the dialog. */
 export function ShutdownDialog({
   isOpen,
   onOpenChange,

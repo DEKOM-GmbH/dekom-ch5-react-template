@@ -1,6 +1,6 @@
 import "./statusAnimations.css";
 
-/** Bars that bounce while audio is playing */
+/** Bars that move up and down while audio plays */
 export function EqualizerIcon({ className = "" }: { className?: string }) {
   return (
     <span className={`flex h-8 items-end gap-1 ${className}`} aria-hidden>
@@ -15,7 +15,7 @@ export function EqualizerIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Three dots for "connecting", "dialling", "waiting for the processor" */
+/** Three dots for "connecting", "dialing", "waiting for the processor" */
 export function TypingDots({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-1.5 ${className}`} aria-hidden>

@@ -12,7 +12,7 @@ export interface CrMuteButtonProps extends Omit<
   CrButtonProps,
   "children" | "isIconOnly"
 > {
-  /** Which icon pair to show */
+  /** The icon pair that the button shows */
   device: "microphone" | "speaker";
   iconSize?: number;
 }

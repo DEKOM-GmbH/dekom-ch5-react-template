@@ -7,7 +7,7 @@ export interface CrSerialTextProps extends Omit<
   "loadingJoin" | "enabledJoin"
 > {
   join: SerialJoin;
-  /** Shown while the processor has not sent any text */
+  /** The component shows this text until the processor sends a text */
   fallback?: string;
   className?: string;
 }

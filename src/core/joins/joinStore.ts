@@ -1,10 +1,10 @@
 // One shared store for all join feedback.
 //
-// - The first component that reads a join makes the single CrComLib subscription.
-// - Every value from the processor is kept and all listeners are notified.
-// - When the last listener goes away the subscription is closed, but the last
-//   value is kept, so a page you come back to renders the right state at once.
-// - Nothing is ever published to the processor on unmount.
+// - The first component that reads a join makes the only CrComLib subscription for it.
+// - The store keeps each value from the processor and tells all listeners.
+// - When the last listener stops, the store closes the subscription. But it keeps the last
+//   value. Thus, when you open a page again, it shows the correct state immediately.
+// - The store does not send a value to the processor on unmount.
 
 import {
   crComLibSignalType,
@@ -42,13 +42,13 @@ function getOrCreateEntry(join: Join): JoinEntry {
   return entry;
 }
 
-/** Last known value of a join (the default if nothing was received yet) */
+/** The last known value of a join (the default value if no value came yet) */
 export function readJoin<TJoin extends Join>(join: TJoin): JoinValue<TJoin> {
   const entry = joinEntries.get(joinKey(join));
   return (entry?.value ?? defaultJoinValue[join.kind]) as JoinValue<TJoin>;
 }
 
-/** Listen to a join; returns the function that stops listening */
+/** Listens to a join. Returns the function that stops the listener. */
 export function listenToJoin(join: Join, listener: () => void): () => void {
   const entry = getOrCreateEntry(join);
   entry.listeners.add(listener);
@@ -78,7 +78,7 @@ export function listenToJoin(join: Join, listener: () => void): () => void {
   };
 }
 
-/** Send a value to the processor */
+/** Sends a value to the processor */
 export function sendJoinValue<TJoin extends Join>(
   join: TJoin,
   value: JoinValue<TJoin>,
@@ -97,7 +97,7 @@ export const sendJoin = {
   },
 };
 
-/** Snapshot for the dev console: every join the UI has touched and its value */
+/** Snapshot for the dev console: all joins that the UI used, with their values */
 export function listKnownJoins() {
   return [...joinEntries.values()].map((entry) => ({
     join: `${entry.join.kind} ${entry.join.name}`,
@@ -107,7 +107,7 @@ export function listKnownJoins() {
   }));
 }
 
-/** Only for tests: forget every entry */
+/** Only for tests: removes all entries */
 export function resetJoinStoreForTests() {
   joinEntries.clear();
 }

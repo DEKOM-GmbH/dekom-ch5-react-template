@@ -11,14 +11,14 @@ export interface CrLevelMeterProps extends Omit<
   /** Number of LED segments. Default 16. */
   segments?: number;
   orientation?: "vertical" | "horizontal";
-  /** From this fraction on, segments are yellow. Default 0.7. */
+  /** At this fraction and above, the segments are yellow. Default 0.7. */
   warningFrom?: number;
-  /** From this fraction on, segments are red. Default 0.9. */
+  /** At this fraction and above, the segments are red. Default 0.9. */
   clipFrom?: number;
   className?: string;
 }
 
-/** LED-style audio level meter (read-only) */
+/** LED-style audio level meter (it only shows the value) */
 export function CrLevelMeter({
   join,
   maximum = 65535,

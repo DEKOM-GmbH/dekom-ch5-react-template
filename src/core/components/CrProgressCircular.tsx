@@ -14,7 +14,7 @@ export interface CrProgressCircularProps
   isRamping?: boolean;
 }
 
-/** Read-only analog feedback as a ring */
+/** Shows analog feedback as a ring */
 export function CrProgressCircular({
   join,
   minimum = 0,

@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { strings } from "../../strings";
 import { useConnectionState } from "./connectionStore";
 
-/** Shows a toast whenever the XPanel CIP connection comes up or goes down */
+/** Shows a toast each time the XPanel CIP connection starts or stops */
 export function ConnectionToasts() {
   const { isCipConnected, isWebXPanelActive } = useConnectionState();
   const previousConnected = useRef(isCipConnected);

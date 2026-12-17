@@ -11,11 +11,11 @@ export interface CrProgressBarProps
   join: AnalogJoin;
   minimum?: number;
   maximum?: number;
-  /** Animate RCB ramps from the processor (e.g. warm-up timers) */
+  /** Animates RCB ramps from the processor (for example, warm-up timers) */
   isRamping?: boolean;
 }
 
-/** Read-only analog feedback as a bar: levels, start-up progress, timers */
+/** Shows analog feedback as a bar: levels, start-up progress, timers */
 export function CrProgressBar({
   join,
   minimum = 0,

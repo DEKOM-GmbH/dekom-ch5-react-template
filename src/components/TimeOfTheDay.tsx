@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-/** Weekday, date and time, updated every second */
+/** Weekday, date and time. It updates each second. */
 export default function TimeOfTheDay({
   locale = "de-DE",
 }: {

@@ -24,7 +24,7 @@ const sourceIcons = [
   Tv01Icon,
 ];
 
-/** Big tile: icon, name from a serial join, "kein Signal" when the input is dark */
+/** Large tile: icon, name from a serial join, and "kein Signal" when the input has no signal */
 function SourceTile({ index }: { index: number }) {
   const isSelected = useDigitalJoin(sources.select[index]).value;
   const hasSignal = useDigitalJoin(sources.hasSignal[index]).value;

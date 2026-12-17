@@ -19,7 +19,7 @@ const inputOptions = [
   { value: 4, label: "HDBaseT" },
 ];
 
-/** One display: on/off, warm-up ring, input */
+/** One display: on/off, warm-up ring and input */
 function DisplayCard({ index }: { index: number }) {
   const isOn = useDigitalJoin(displays.isOn[index]).value;
   const warmup = useAnalogJoin(displays.warmup[index]).value / 65535;

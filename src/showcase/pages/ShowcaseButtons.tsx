@@ -17,7 +17,7 @@ const sceneNames = ["Präsentation", "Video", "Diskussion", "Pause"];
 const variants = ["solid", "bordered", "flat", "faded", "shadow"] as const;
 const displayInputs = ["HDMI 1", "HDMI 2", "DisplayPort", "Stream"];
 
-/** A button with a live status ring: power state plus warm-up progress around it */
+/** A button with a live status ring: the power state, and the warm-up progress around it */
 function ProjectorPowerButton() {
   const isOn = useDigitalJoin(buttons.projectorPower).value;
   const warmup = useAnalogJoin(buttons.projectorWarmup).value / 65535;

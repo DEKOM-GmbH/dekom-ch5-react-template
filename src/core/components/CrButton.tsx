@@ -7,17 +7,17 @@ export interface CrButtonProps
   extends
     Omit<ButtonProps, "onPressStart" | "onPressEnd" | "isLoading">,
     JoinStateProps {
-  /** Sent high while the button is held, low on release (like a hard key) */
+  /** High while you hold the button, low on release (as a hard key) */
   join: DigitalJoin;
-  /** Feedback that marks the button as active. Default: the same join. */
+  /** Feedback that shows the button as active. Default: the same join. */
   feedbackJoin?: DigitalJoin;
   /** HeroUI color while the feedback is high. Default: "primary". */
   activeColor?: ButtonProps["color"];
 }
 
 /**
- * Momentary button: high on press, low on release, highlighted by feedback.
- * All other HeroUI Button props (size, variant, radius, startContent, ...) pass through.
+ * Momentary button: high on press, low on release. The feedback highlights it.
+ * The component passes all other HeroUI Button props (size, variant, radius, startContent, ...) to HeroUI.
  */
 export function CrButton({
   join,

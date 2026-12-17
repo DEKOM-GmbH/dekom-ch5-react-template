@@ -11,8 +11,8 @@ import { pageRoutes } from "./routes";
 document.documentElement.style.fontSize = `${projectConfig.ui.rootFontSize}px`;
 startTheme(projectConfig.ui.theme);
 
-// npm run dev:emu: run the whole UI against the CrComLib emulator, no processor needed.
-// The import is behind a build-time constant, so panel builds don't contain the emulator.
+// npm run dev:emu: runs the full UI with the CrComLib emulator. You do not need a processor.
+// A build-time constant controls the import. Thus, panel builds do not contain the emulator.
 if (import.meta.env.MODE === "emulator") {
   Promise.all([import("./core/emulator"), import("./emulatorScenario")]).then(
     ([{ startEmulator }, scenario]) =>
@@ -26,7 +26,7 @@ if (import.meta.env.MODE === "emulator") {
   );
 }
 
-// window.dev in the browser console (and in eruda on a panel); not in panel builds
+// window.dev in the browser console (and in eruda on a panel). Panel builds do not contain it.
 if (import.meta.env.MODE !== "production") {
   import("./core/dev/devConsole").then(({ installDevConsole }) =>
     installDevConsole({
@@ -37,18 +37,18 @@ if (import.meta.env.MODE !== "production") {
   );
 }
 
-// eruda: on-screen dev tools for panels (npm run build:dev only)
+// eruda: on-screen dev tools for panels (only in npm run build:dev)
 if (import.meta.env.MODE === "development") {
   import("eruda").then(({ default: eruda }) => eruda.init());
 }
 
 console.info(`[App] ${projectConfig.project.name}, version ${__APP_VERSION__}`);
 
-// Once, before React: never re-initialised by StrictMode or a re-render
+// Starts one time, before React. StrictMode and a new render do not start it again.
 startWebXPanel(projectConfig.xpanel);
 
-// MemoryRouter: the .ch5z runs from a sub folder on panels and processors,
-// so the URL bar is never used for navigation. Pages follow the processor's page joins.
+// MemoryRouter: the .ch5z runs from a subfolder on panels and processors.
+// Thus, the navigation does not use the URL bar. The pages follow the page joins of the processor.
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <MemoryRouter>

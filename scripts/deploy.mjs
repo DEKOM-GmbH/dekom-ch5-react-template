@@ -1,5 +1,5 @@
 // npm run deploy: uploads archive/<name>.ch5z to the devices in deploy.config.js.
-// Run `npm run compile` first; this script only uploads what is in archive/.
+// Run `npm run compile` first. This script uploads only the file that is in archive/.
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import deployConfig from "../deploy.config.js";
@@ -26,13 +26,13 @@ const requestedNames = process.argv.slice(2);
 function listDevices() {
   console.log("Devices in deploy.config.js:\n");
   for (const [deviceName, device] of Object.entries(devices)) {
-    const login = device.username ? "login saved" : "asks for login";
+    const login = device.username ? "login is saved" : "asks for the login";
     console.log(
       `  ${deviceName.padEnd(16)} ${device.target.padEnd(14)} ${device.host.padEnd(16)} ${device.title} (${login})`,
     );
   }
   console.log(
-    "\nnpm run deploy -- <name> [<name> ...]   or   npm run deploy -- --all",
+    "\nUse: npm run deploy -- <name> [<name> ...]   or   npm run deploy -- --all",
   );
 }
 
@@ -47,13 +47,15 @@ const deviceNames = requestedNames.includes("--all")
 
 const unknownNames = deviceNames.filter((deviceName) => !devices[deviceName]);
 if (unknownNames.length > 0) {
-  console.error(`✖ Unknown device: ${unknownNames.join(", ")}\n`);
+  console.error(
+    `✖ This device is not in deploy.config.js: ${unknownNames.join(", ")}\n`,
+  );
   listDevices();
   process.exit(1);
 }
 
 if (!existsSync(archivePath)) {
-  console.error(`✖ ${archivePath} not found. Run npm run compile first.`);
+  console.error(`✖ ${archivePath} does not exist. Run npm run compile first.`);
   process.exit(1);
 }
 
@@ -61,12 +63,12 @@ function deployTo(deviceName) {
   const device = devices[deviceName];
   if (!allowedTargets.includes(device.target)) {
     console.error(
-      `✖ ${deviceName}: target "${device.target}" is not allowed (only ${allowedTargets.join(", ")})`,
+      `✖ ${deviceName}: the target "${device.target}" is not permitted. Use only ${allowedTargets.join(", ")}.`,
     );
     return Promise.resolve(false);
   }
   if (!device.host || device.host === "0.0.0.0") {
-    console.error(`✖ ${deviceName}: host is not set in deploy.config.js`);
+    console.error(`✖ ${deviceName}: the host is not set in deploy.config.js`);
     return Promise.resolve(false);
   }
 
@@ -78,7 +80,7 @@ function deployTo(deviceName) {
     "-t",
     device.target,
     ...(device.slowMode ? ["--slow-mode"] : []),
-    // Without a saved login, ch5-cli asks for it
+    // If there is no saved login, ch5-cli asks for it
     ...(device.username ? [] : ["-p"]),
     archivePath,
   ];
@@ -106,13 +108,13 @@ function deployTo(deviceName) {
 }
 
 const failedDevices = [];
-// One after the other: parallel SFTP uploads to the same processor fail
+// Upload to one device at a time. Parallel SFTP uploads to the same processor fail.
 for (const deviceName of deviceNames) {
   if (!(await deployTo(deviceName))) failedDevices.push(deviceName);
 }
 
 if (failedDevices.length > 0) {
-  console.error(`\n✖ Deploy failed for: ${failedDevices.join(", ")}`);
+  console.error(`\n✖ The deploy failed for: ${failedDevices.join(", ")}`);
   process.exit(1);
 }
 console.log(`\n✔ Deployed ${archivePath} to ${deviceNames.join(", ")}`);

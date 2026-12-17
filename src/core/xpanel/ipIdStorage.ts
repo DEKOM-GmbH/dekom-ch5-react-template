@@ -1,5 +1,5 @@
-// The IPID picker remembers the chosen IPID per XPanel environment in localStorage,
-// so a colleague on XPanel 0x04 keeps 0x04 after a reload.
+// The IPID picker keeps the selected IPID for each XPanel environment in localStorage.
+// Thus, a colleague on XPanel 0x04 keeps 0x04 after a reload.
 
 const storageKey = (environmentName: string) =>
   `dekom.xpanel.${environmentName}.ipId`;

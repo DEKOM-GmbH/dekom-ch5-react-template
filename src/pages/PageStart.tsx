@@ -4,7 +4,7 @@ import { CrButton, CrSerialText } from "../core/components";
 import { joinMap } from "../joins";
 import { strings } from "../strings";
 
-/** Page 10: system off, one big button */
+/** Page 10: the system is off. The page shows one large button. */
 export default function PageStart() {
   const { power, room } = joinMap;
 

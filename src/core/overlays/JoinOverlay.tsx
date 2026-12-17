@@ -5,18 +5,18 @@ import type { DigitalJoin } from "../joins";
 import { useDigitalJoin } from "../joins/useJoins";
 
 export interface JoinOverlayProps {
-  /** High = overlay shown. The processor clears it, never the user. */
+  /** High = the overlay shows. Only the processor can remove it. The user cannot. */
   join: DigitalJoin;
   title: string;
   hint?: string;
   icon?: IconSvgElement;
-  /** danger: pulsing red (fire alarm). info: calm (room combined, maintenance). */
+  /** danger: red that pulses (fire alarm). info: calm (room combined, maintenance). */
   tone?: "danger" | "info";
-  /** Extra content, e.g. a button that is still allowed */
+  /** Extra content, for example a button that the user can still use */
   children?: ReactNode;
 }
 
-/** Full-screen state the processor forces on the panel: fire alarm, room combined, service mode */
+/** Full-screen state that the processor sets on the panel: fire alarm, room combined, service mode */
 export function JoinOverlay({
   join,
   title,

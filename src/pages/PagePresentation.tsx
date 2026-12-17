@@ -25,7 +25,7 @@ import { strings } from "../strings";
 
 const { presentation } = joinMap;
 
-/** Icons in the order of presentation.sources; the names come from the processor */
+/** Icons in the sequence of presentation.sources. The names come from the processor. */
 const sourceIcons: IconSvgElement[] = [
   LaptopIcon,
   CastIcon,
@@ -40,7 +40,7 @@ interface SourceTileProps {
   icon: IconSvgElement;
 }
 
-/** Big source button with its name from the processor and a signal indicator */
+/** Large source button with its name from the processor and a signal indicator */
 function SourceTile({ join, nameJoin, hasSignalJoin, icon }: SourceTileProps) {
   const name = useSerialJoin(nameJoin).value;
   const hasSignal = useDigitalJoin(hasSignalJoin).value;
@@ -66,9 +66,9 @@ function SourceTile({ join, nameJoin, hasSignalJoin, icon }: SourceTileProps) {
 }
 
 /**
- * A small drawing of the room display: dark when off, pulsing while it warms
- * up, the active source's icon when a picture is on. People see at a glance
- * what the room sees, before they look at the room.
+ * A small drawing of the room display. It is dark when the display is off. It pulses
+ * during the warm-up. It shows the icon of the active source when there is a picture.
+ * Thus, users see quickly what the room sees, before they look at the room.
  */
 function DisplayPreview() {
   const isDisplayOn = useDigitalJoin(presentation.displayOn).value;
@@ -109,7 +109,7 @@ function DisplayPreview() {
   );
 }
 
-/** Page 100: choose what the room display shows */
+/** Page 100: select what the room display shows */
 export default function PagePresentation() {
   const isDisplayOn = useDigitalJoin(presentation.displayOn).value;
   const warmup = useAnalogJoin(presentation.displayWarmup).value;

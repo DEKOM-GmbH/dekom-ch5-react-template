@@ -9,9 +9,9 @@ import { useState } from "react";
 import { describeJoin, type Join } from "../../core/joins";
 
 export interface JoinsChipProps {
-  /** Readable name → join, e.g. { "Mikrofon stumm": joinMap.audio.microphoneMute } */
+  /** Readable name → join, for example { "Mikrofon stumm": joinMap.audio.microphoneMute } */
   joins: Record<string, Join | Join[]>;
-  /** Copy-ready example */
+  /** An example that you can copy */
   code?: string;
 }
 
@@ -20,7 +20,7 @@ const describeJoins = (joins: Join | Join[]) =>
     ? `${joins[0].kind} ${joins[0].name}–${joins[joins.length - 1].name}`
     : describeJoin(joins);
 
-/** Small "Joins" chip on every showcase example: which joins it uses, and the code to copy */
+/** Small "Joins" chip on each showcase example. It shows the joins of the example and the code to copy. */
 export function JoinsChip({ joins, code }: JoinsChipProps) {
   const [wasCopied, setWasCopied] = useState(false);
 
@@ -31,7 +31,7 @@ export function JoinsChip({ joins, code }: JoinsChipProps) {
       setWasCopied(true);
       window.setTimeout(() => setWasCopied(false), 1500);
     } catch {
-      // Panels usually have no clipboard; the code is still readable on screen
+      // Usually, panels have no clipboard. But you can read the code on the screen.
     }
   };
 

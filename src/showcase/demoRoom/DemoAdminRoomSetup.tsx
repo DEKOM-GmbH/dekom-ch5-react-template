@@ -5,7 +5,7 @@ import { showcaseJoinMap } from "../showcaseJoins";
 
 const { room } = showcaseJoinMap;
 
-/** Floor plan of the two rooms; the partition wall follows the feedback */
+/** Floor plan of the two rooms. The partition wall follows the feedback. */
 function PartitionPlan() {
   const isCombined = useDigitalJoin(room.wallOpen).value;
   const roomClass = `flex flex-1 flex-col items-center justify-center gap-1 transition-colors duration-500 ${isCombined ? "bg-secondary/15" : "bg-stone-100"}`;

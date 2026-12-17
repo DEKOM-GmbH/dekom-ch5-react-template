@@ -1,10 +1,10 @@
-// A join is described once, with its kind, and then passed around as a value.
-// Components and hooks take these objects instead of bare "33" strings, so the
-// type of the join (digital / analog / serial) is checked by TypeScript.
+// You describe a join one time, with its kind. Then you use it as a value.
+// Components and hooks use these objects, not bare "33" strings. Thus,
+// TypeScript checks the type of the join (digital / analog / serial).
 
 export interface DigitalJoin {
   readonly kind: "digital";
-  /** Join number as text ("33") or a contract / reserved name ("Csig.Control_Systems_Offline_fb") */
+  /** The join number as text ("33"), or a contract / reserved name ("Csig.Control_Systems_Offline_fb") */
   readonly name: string;
 }
 
@@ -20,14 +20,14 @@ export interface SerialJoin {
 
 export type Join = DigitalJoin | AnalogJoin | SerialJoin;
 
-/** The JavaScript value a join carries */
+/** The JavaScript value of a join */
 export type JoinValue<TJoin extends Join> = TJoin extends DigitalJoin
   ? boolean
   : TJoin extends AnalogJoin
     ? number
     : string;
 
-/** CrComLib signal type names for each join kind */
+/** The CrComLib signal type name for each join kind */
 export const crComLibSignalType = {
   digital: "boolean",
   analog: "number",
@@ -55,7 +55,7 @@ export const serialJoin = (numberOrName: number | string): SerialJoin => ({
   name: String(numberOrName),
 });
 
-/** A block of consecutive digital joins, e.g. 18 source buttons starting at 101 */
+/** A block of consecutive digital joins, for example 18 source buttons that start at 101 */
 export const digitalJoinRange = (range: {
   first: number;
   count: number;
@@ -80,12 +80,12 @@ export const serialJoinRange = (range: {
     serialJoin(range.first + index),
   );
 
-/** Readable label for logs and the dev console, e.g. "digital 33" */
+/** A readable label for logs and the dev console, for example "digital 33" */
 export const describeJoin = (join: Join) => `${join.kind} ${join.name}`;
 
 /**
- * Identity helper that keeps the exact types of a join map.
- * Lets a project spread the default map and override only what differs.
+ * Identity helper. It keeps the exact types of a join map.
+ * With it, a project can spread the default map and override only the joins that are different.
  */
 export const defineJoinMap = <TJoinMap extends object>(
   joinMap: TJoinMap,

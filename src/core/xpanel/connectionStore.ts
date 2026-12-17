@@ -1,5 +1,5 @@
 // Connection state of the XPanel (browser / Crestron One without a panel).
-// On a real touch panel WebXPanel is not active: the panel firmware handles the
+// On a real touch panel, WebXPanel is not active. The panel firmware controls the
 // connection and reports it with the Csig.Control_Systems_Offline_fb join.
 
 import { useSyncExternalStore } from "react";
@@ -7,20 +7,20 @@ import { useSyncExternalStore } from "react";
 export interface ConnectionState {
   /** True when this page runs as XPanel in a browser (not on a panel, not in the emulator) */
   isWebXPanelActive: boolean;
-  /** True when running against the CrComLib emulator (npm run dev:emu) */
+  /** True when the page runs with the CrComLib emulator (npm run dev:emu) */
   isEmulator: boolean;
   isWebSocketConnected: boolean;
-  /** The CIP connection to the processor program, the one that matters */
+  /** The CIP connection to the processor program. This is the important connection. */
   isCipConnected: boolean;
-  /** Which config.xpanel entry is used, e.g. "site" or "office" */
+  /** The config.xpanel entry in use, for example "site" or "office" */
   environmentName: string;
-  /** Why that entry was chosen */
+  /** The reason for the selection of that entry */
   environmentReason: string;
   host: string;
   ipId: string;
-  /** All IPIDs of this environment; more than one shows the IPID picker */
+  /** All IPIDs of this environment. If there are two or more, the IPID picker shows. */
   availableIpIds: string[];
-  /** Last error from WebXPanel, for the dev badge and the log */
+  /** The last error from WebXPanel, for the dev badge and the log */
   lastError: string | undefined;
 }
 
@@ -53,7 +53,7 @@ export function listenToConnectionState(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
-/** Re-renders whenever the XPanel connection changes */
+/** Renders again each time the XPanel connection changes */
 export function useConnectionState(): ConnectionState {
   return useSyncExternalStore(
     listenToConnectionState,

@@ -3,8 +3,8 @@ import { JoinOverlay, SerialJoinToasts } from "../core/overlays";
 import { showcaseJoinMap } from "./showcaseJoins";
 
 /**
- * Processor-driven overlays of the demo, mounted once in App.tsx so they show
- * on every page. A real project mounts its own the same way.
+ * The overlays of the demo. The processor controls them. App.tsx mounts them one time,
+ * so that they show on all pages. A real project mounts its overlays in the same way.
  */
 export default function ShowcaseOverlays() {
   const { overlays } = showcaseJoinMap;

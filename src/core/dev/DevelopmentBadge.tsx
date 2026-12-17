@@ -1,8 +1,8 @@
 import { useConnectionState } from "../xpanel/connectionStore";
 
 /**
- * Small corner badge on the dev server: which processor, which IPID, connected or not.
- * Not rendered in production builds (the caller checks import.meta.env.DEV).
+ * Small corner badge on the dev server. It shows the processor, the IPID and the connection state.
+ * Production builds do not show it (the caller checks import.meta.env.DEV).
  */
 export function DevelopmentBadge() {
   const connection = useConnectionState();

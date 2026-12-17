@@ -1,9 +1,9 @@
 // The showcase has two parts:
-// - a demo room: extra main and admin pages that behave like a real DEKOM panel
-//   (Videokonferenz 300, Kamera 400, Raum 500, admin 1100-1500)
-// - the component gallery, numbered 2000-2110, reached through the "Galerie" tab
-// `npm run new-project` deletes the whole src/showcase folder and the lines
-// marked "showcase" in src/routes.ts, src/App.tsx and src/emulatorScenario.ts.
+// - A demo room: extra main and admin pages that operate as a real DEKOM panel
+//   (Videokonferenz 300, Kamera 400, Raum 500, admin 1100-1500).
+// - The component gallery, with the numbers 2000-2110. The "Galerie" tab opens it.
+// `npm run new-project` deletes the full src/showcase folder. It also deletes the lines
+// with the "showcase" marker in src/routes.ts, src/App.tsx and src/emulatorScenario.ts.
 import {
   AudioWave01Icon,
   CallIcon,
@@ -124,7 +124,7 @@ const galleryPages: GalleryPage[] = [
 
 export const firstGalleryPageNumber = 2000;
 
-/** Gallery pages; the sidebar reads `showcaseSidebar` */
+/** Gallery pages. The sidebar reads `showcaseSidebar`. */
 export const galleryRoutes: PageRoute<"showcase">[] = galleryPages.map(
   (galleryPage, index) => ({
     pageNumber: firstGalleryPageNumber + index * 10,
@@ -164,7 +164,7 @@ export const demoPageNumbers = {
 
 const { demoNavigation } = showcaseJoinMap;
 
-/** Spread into src/routes.ts at three places, so the tabs keep a natural order */
+/** src/routes.ts spreads these routes at three locations, so that the tabs stay in a logical sequence */
 export const showcaseRoutes = {
   afterPresentation: [
     {

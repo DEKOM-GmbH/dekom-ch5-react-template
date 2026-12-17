@@ -4,8 +4,8 @@ import NavbarTop from "../components/NavbarTop";
 import VolumeStrip from "../components/VolumeStrip";
 
 /**
- * Shell of every main page: top bar, page content with the volume strip
- * on the right, bottom navigation. Only the content area changes between pages.
+ * Frame of all main pages: top bar, page content with the volume strip
+ * on the right, and bottom navigation. Only the content area changes between pages.
  */
 export default function MainLayout() {
   return (

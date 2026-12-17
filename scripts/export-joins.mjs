@@ -1,6 +1,6 @@
-// npm run joins: writes archive/join-list.csv from src/joins.ts, for the
-// SIMPL / C# programmer. Opens in Excel (semicolons, UTF-8 with BOM).
-// Also runs as part of npm run compile, so the list always matches the archive.
+// npm run joins: writes archive/join-list.csv from src/joins.ts for the
+// SIMPL / C# programmer. Excel can open the file (semicolons, UTF-8 with BOM).
+// npm run compile also runs this script. Thus, the list always agrees with the archive.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer } from "vite";
 
@@ -8,7 +8,7 @@ const outputPath = "archive/join-list.csv";
 const kindOrder = { digital: 0, analog: 1, serial: 2 };
 const kindLabel = { digital: "Digital", analog: "Analog", serial: "Serial" };
 
-// Vite loads the TypeScript file the same way the app does
+// Vite loads the TypeScript file in the same way as the app
 const server = await createServer({
   server: { middlewareMode: true },
   appType: "custom",
@@ -24,7 +24,7 @@ try {
 const isJoin = (value) =>
   value && typeof value === "object" && "kind" in value && "name" in value;
 
-/** Flattens the nested map: presentation.sources[0] becomes "presentation.sources 1" */
+/** Makes the nested map flat. For example, presentation.sources[0] becomes "presentation.sources 1". */
 function collectJoins(node, path, rows) {
   if (isJoin(node)) {
     rows.push({ kind: node.kind, number: node.name, name: path });
@@ -58,7 +58,7 @@ const lines = [
 mkdirSync("archive", { recursive: true });
 writeFileSync(outputPath, "﻿" + lines.join("\r\n") + "\r\n");
 
-// Same join under two names is often wanted (press + feedback), but worth a look
+// One join with two names is frequently correct (press and feedback). But tell the user, so that they can examine it.
 const namesByJoin = new Map();
 for (const row of rows) {
   const key = `${kindLabel[row.kind]} ${row.number}`;

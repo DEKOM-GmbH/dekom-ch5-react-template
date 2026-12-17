@@ -12,7 +12,7 @@ import { strings } from "../strings";
 
 const { audio, microphones } = joinMap;
 
-/** One microphone: name, level meter next to the fader, mute below */
+/** One microphone: name, level meter next to the fader, mute below the fader */
 function MicrophoneChannel({ index }: { index: number }) {
   const isMuted = useDigitalJoin(microphones.mutes[index]).value;
 
@@ -45,7 +45,7 @@ function MicrophoneChannel({ index }: { index: number }) {
   );
 }
 
-/** Page 200: microphone levels and mutes, plus room-wide settings */
+/** Page 200: microphone levels and mutes, and the settings for the full room */
 export default function PageMicrophones() {
   return (
     <div className="flex h-full gap-6 p-6">

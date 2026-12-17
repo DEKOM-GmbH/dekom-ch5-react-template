@@ -1,14 +1,14 @@
 // window.dev: helpers for the browser console (or eruda on a panel).
-// Installed in every mode except production builds, see main.tsx.
+// All modes have it, but production builds do not. See main.tsx.
 //
-//   dev.help()                      what is available
-//   dev.joins()                     every join the UI uses right now, with its value
-//   dev.pages()                     all page numbers from src/routes.ts
-//   dev.page(100)                   show page 100, as if the processor set the page join
-//   dev.press(21)                   pulse digital 21 to the processor (or the emulator)
-//   dev.send("analog", 31, 30000)   send a value to the processor
-//   dev.feedback("digital", 121, true)  fake feedback on the panel only, no processor involved
-//   await dev.smokeTest()           open every page once and report errors
+//   dev.help()                      shows the list of commands
+//   dev.joins()                     shows all joins that the UI uses now, with their values
+//   dev.pages()                     shows all page numbers from src/routes.ts
+//   dev.page(100)                   shows page 100, as if the processor set the page join
+//   dev.press(21)                   pulses digital 21 to the processor (or the emulator)
+//   dev.send("analog", 31, 30000)   sends a value to the processor
+//   dev.feedback("digital", 121, true)  simulates feedback only on the panel, without the processor
+//   await dev.smokeTest()           opens each page one time and reports errors
 
 import {
   analogJoin,
@@ -31,8 +31,8 @@ const makeJoin = (kind: JoinKind, numberOrName: number | string): Join =>
       : serialJoin(numberOrName);
 
 /**
- * Feedback as if it came from the processor: published into CrComLib's own
- * state signal, so the join store and every component see it like a real update.
+ * Feedback as if it came from the processor. It goes into the state signal of
+ * CrComLib. Thus, the join store and all components see it as a real update.
  */
 export function fakeFeedback(join: Join, value: boolean | number | string) {
   const { Ch5Signal, Ch5SignalFactory } = window.CrComLib;
@@ -59,9 +59,9 @@ const wait = (milliseconds: number) =>
   new Promise((resolve) => window.setTimeout(resolve, milliseconds));
 
 /**
- * Shows every page from src/routes.ts once, through the page join, and
- * collects errors on the way: a page that throws, a blank screen, or a
- * page the router doesn't reach.
+ * Shows each page from src/routes.ts one time, through the page join.
+ * Collects these errors: a page that throws an error, a blank screen, or a
+ * page that the router does not open.
  */
 async function runSmokeTest(
   routes: PageRoute[],
@@ -98,7 +98,7 @@ async function runSmokeTest(
         rememberError("Blank screen");
       }
       if (shownPath !== route.path) {
-        rememberError(`Router shows ${shownPath || "nothing"}`);
+        rememberError(`The router shows ${shownPath || "no page"}`);
       }
       results.push({
         pageNumber: route.pageNumber,
@@ -146,13 +146,13 @@ function createDevConsole({ routes, pageJoin, version }: DevConsoleOptions) {
     help: () =>
       console.info(
         [
-          "dev.joins()                         joins in use and their values",
-          "dev.pages()                         page numbers from src/routes.ts",
-          "dev.page(100)                       show a page (fakes the page join)",
-          "dev.press(21)                       pulse a digital join to the processor",
-          'dev.send("analog", 31, 30000)       send a value to the processor',
-          'dev.feedback("digital", 121, true)  fake feedback on this panel only',
-          "await dev.smokeTest()               open every page, report errors",
+          "dev.joins()                         shows the joins in use and their values",
+          "dev.pages()                         shows the page numbers from src/routes.ts",
+          "dev.page(100)                       shows a page (simulates the page join)",
+          "dev.press(21)                       pulses a digital join to the processor",
+          'dev.send("analog", 31, 30000)       sends a value to the processor',
+          'dev.feedback("digital", 121, true)  simulates feedback only on this panel',
+          "await dev.smokeTest()               opens each page and reports errors",
         ].join("\n"),
       ),
     joins: () => {

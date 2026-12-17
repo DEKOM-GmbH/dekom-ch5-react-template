@@ -1,5 +1,5 @@
-// Inputs and outputs of the demo room's matrices, shared by the admin pages and
-// the emulator. In a project these names usually come from the processor (serials).
+// Inputs and outputs of the matrices of the demo room. The admin pages and the emulator
+// share them. In a project, these names usually come from the processor (serials).
 
 export const videoInputs = [
   "Laptop HDMI",
@@ -19,7 +19,7 @@ export const videoOutputs = [
   { name: "Aufzeichnung", zone: "Recorder" },
 ];
 
-/** Start routing: input index per video output */
+/** Start routing: the input index for each video output */
 export const videoStartRouting = [0, 0, 1, 0, 5];
 
 export const audioInputs = [
@@ -39,7 +39,7 @@ export const audioOutputs = [
   "Höranlage",
 ];
 
-/** Start routing: which inputs feed each audio output */
+/** Start routing: the inputs that go to each audio output */
 export const audioStartRouting = [
   [4, 5, 6],
   [0, 1, 2, 3, 4],

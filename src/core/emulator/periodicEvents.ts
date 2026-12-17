@@ -1,16 +1,16 @@
-// Some feedback changes all the time on a real system: audio levels, call timers,
-// room temperature. A periodic event sends a new value to an emulator-only analog
-// event every few ms; a cue copies it to the real feedback with followAnalogInto().
+// On a real system, some feedback changes continuously: audio levels, call timers,
+// room temperature. A periodic event sends a new value to an analog event of the
+// emulator at a short interval. A cue copies it to the real feedback with followAnalogInto().
 
 export interface PeriodicAnalogEvent {
-  /** Emulator-only event name, e.g. "emulator.level.1" */
+  /** The name of an event that only the emulator uses, for example "emulator.level.1" */
   eventName: string;
   everyMs: number;
-  /** Next value from the tick counter, e.g. a noisy level */
+  /** The next value from the tick counter, for example a level with noise */
   nextValue: (tick: number) => number;
 }
 
-/** Current emulator feedback, for periodic events that depend on it (e.g. "while held") */
+/** The current emulator feedback, for periodic events that use it (for example "while held") */
 export function readEmulatorState(
   kind: "digital" | "analog",
   join: { name: string },

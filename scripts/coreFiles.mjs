@@ -1,5 +1,5 @@
-// What `npm run sync-core` shares between the template and the projects, and
-// how core.lock.json records it. Used by sync-core.mjs and new-project.mjs.
+// This file tells which files `npm run sync-core` shares between the template and the projects.
+// It also tells how core.lock.json records them. sync-core.mjs and new-project.mjs use this file.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -9,10 +9,10 @@ export const templateRepositoryUrl =
 
 export const lockFileName = "core.lock.json";
 
-/** Copied as a whole: everything inside is replaced, files removed in the template are removed */
+/** The sync copies these folders fully. It replaces all files in them and removes the files that the template does not have. */
 export const sharedFolders = ["src/core"];
 
-/** Tooling that belongs to core; project files (src/config.ts, joins, pages, ...) are never listed */
+/** Tooling that is part of core. Do not put project files (src/config.ts, joins, pages, ...) in this list. */
 export const sharedFiles = [
   "scripts/coreFiles.mjs",
   "scripts/sync-core.mjs",
@@ -23,7 +23,7 @@ export const sharedFiles = [
   "scripts/check-build.mjs",
 ];
 
-/** package.json scripts that call the shared tooling */
+/** The package.json scripts that call the shared tooling */
 export const sharedPackageScripts = [
   "build",
   "build:dev",
@@ -47,7 +47,7 @@ function listFolder(root, folder) {
     );
 }
 
-/** Every shared file that exists below root, as posix paths, sorted */
+/** All shared files below root, as sorted posix paths */
 export function listSharedFiles(root) {
   return [
     ...sharedFolders.flatMap((folder) => listFolder(root, folder)),
@@ -55,7 +55,7 @@ export function listSharedFiles(root) {
   ].sort();
 }
 
-/** Content hash; line endings are ignored, so Windows checkouts don't look edited */
+/** Content hash. It ignores line endings, so that a Windows checkout does not look edited. */
 export function hashFile(root, file) {
   const content = readFileSync(join(root, file), "utf8").replace(/\r\n/g, "\n");
   return createHash("sha256").update(content).digest("hex");
@@ -87,8 +87,8 @@ export function writeLock(root, { source, ref, commit }) {
 }
 
 /**
- * Shared files changed inside the project since the last sync:
- * edited, deleted, or added next to the synced ones.
+ * Finds the shared files that changed in the project after the last sync:
+ * the files that are edited or deleted, and the new files next to the synced files.
  */
 export function findDrift(root, lock) {
   const current = hashSharedFiles(root);

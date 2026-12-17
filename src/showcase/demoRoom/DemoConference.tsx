@@ -49,7 +49,7 @@ const shareSources = [
 const formatDuration = (totalSeconds: number) =>
   `${String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:${String(totalSeconds % 60).padStart(2, "0")}`;
 
-/** Video address typed on the panel; sent only with "Anrufen" */
+/** The video address that the user types on the panel. The panel sends it only with "Anrufen". */
 function DialAddressDialog({
   isOpen,
   onOpenChange,
@@ -104,7 +104,7 @@ function DialAddressDialog({
   );
 }
 
-/** Before the meeting: what is next, one button to join */
+/** Before the meeting: the next meeting, and one button to join */
 function MeetingLobby() {
   const [isDialOpen, setDialOpen] = useState(false);
 
@@ -151,7 +151,7 @@ function MeetingLobby() {
   );
 }
 
-/** A round call control with its state written below */
+/** A round call control with its state below it */
 function CallControl({
   join,
   isActive,
@@ -186,7 +186,7 @@ function CallControl({
   );
 }
 
-/** During the meeting: status, duration and the controls people look for */
+/** During the meeting: status, duration and the controls that users need */
 function MeetingInProgress() {
   const callSeconds = useAnalogJoin(conferencing.callDuration).value;
   const isMicrophoneMuted = useDigitalJoin(conferencing.privacyMute).value;
@@ -240,7 +240,7 @@ function MeetingInProgress() {
   );
 }
 
-/** Content into the call: one source at a time, only while in a meeting */
+/** Content into the call: one source at a time, only during a meeting */
 function ShareContent() {
   const isInCall = useDigitalJoin(conferencing.inCall).value;
   const sharing = useDigitalJoinValues(meeting.shareSources);
@@ -263,7 +263,7 @@ function ShareContent() {
           <CrConfirmButton
             key={source.label}
             join={meeting.shareSources[index]}
-            // Ask before something new goes out to everyone; switching back needs no question
+            // Ask before new content goes to all participants. A switch back does not need a question.
             isConfirmNeeded={!sharing[index]}
             confirmTitle={`${source.label} teilen?`}
             confirmMessage="Das Bild ist dann für alle Teilnehmer im Meeting sichtbar, auch für externe Gäste."
@@ -291,7 +291,7 @@ function ShareContent() {
   );
 }
 
-/** Demo page 300: a Teams Room, as most DEKOM meeting rooms have one */
+/** Demo page 300: a Teams Room. Most DEKOM meeting rooms have one. */
 export default function DemoConference() {
   const isInCall = useDigitalJoin(conferencing.inCall).value;
 

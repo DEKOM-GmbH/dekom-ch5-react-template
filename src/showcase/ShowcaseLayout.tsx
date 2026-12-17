@@ -7,8 +7,8 @@ import { sendJoin } from "../core/joins";
 import { showcaseSidebar } from "./showcaseRoutes";
 
 /**
- * Gallery shell: the normal top bar and bottom navigation, plus a sidebar with
- * every gallery page. The sidebar asks the processor for a page like any tab.
+ * Gallery frame: the normal top bar and bottom navigation, and a sidebar with
+ * all gallery pages. The sidebar sends a page request to the processor, the same as a tab.
  */
 export default function ShowcaseLayout() {
   const { pathname } = useLocation();

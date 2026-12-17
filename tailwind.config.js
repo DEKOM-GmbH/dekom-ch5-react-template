@@ -7,7 +7,7 @@ import {
   touchPanelFractions,
 } from "./src/core/theme/tailwindTheme.js";
 
-// Per project: change the brand colors here (used by the light and the dark theme)
+// For each project: change the brand colors here. The light theme and the dark theme use them.
 const brandColors = {
   primary: brandColor("#c44700"),
   secondary: brandColor("#009999"),
@@ -19,7 +19,7 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
-    // HeroUI 2.8 nests its theme package; this is the same path the live projects use
+    // HeroUI 2.8 has its theme package in a nested folder. The live projects use the same path.
     "./node_modules/@heroui/react/node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
@@ -27,7 +27,7 @@ export default {
       // Fractions of the screen for panel layouts (w-3/8, h-7/8, w-5/16)
       width: touchPanelFractions,
       height: touchPanelFractions,
-      // Neutral scale that flips in dark mode (see src/core/theme/tailwindTheme.js)
+      // Neutral scale that changes to the reverse order in dark mode (see src/core/theme/tailwindTheme.js)
       colors: { stone: switchingStoneColors },
     },
   },
@@ -43,7 +43,7 @@ export default {
             ...brandColors,
           },
         },
-        // Used when the panel is switched to dark (config.ts → ui.theme, or the top bar toggle)
+        // The panel uses these colors in dark mode (config.ts → ui.theme, or the switch in the top bar)
         dark: {
           colors: {
             background: { DEFAULT: colors.stone[950] },

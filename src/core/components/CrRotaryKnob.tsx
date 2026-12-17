@@ -8,17 +8,17 @@ export interface CrRotaryKnobProps extends Omit<JoinStateProps, "loadingJoin"> {
   feedbackJoin?: AnalogJoin;
   minimum?: number;
   maximum?: number;
-  /** Text in the middle, e.g. (value) => `${value / 10} °C`. Default: percent. */
+  /** The text in the middle, for example (value) => `${value / 10} °C`. Default: percent. */
   formatValue?: (value: number) => string;
   label?: string;
   /** Diameter in px. Default 160. */
   size?: number;
-  /** Snap to this step (in join units) while turning */
+  /** Moves in steps of this size (in join units) while you turn the knob */
   step?: number;
   className?: string;
 }
 
-// The knob uses a 270° arc: from -135° (minimum) to +135° (maximum), 0° = up
+// The knob uses a 270° arc: from -135° (minimum) to +135° (maximum). 0° = up.
 const sweepDegrees = 270;
 const startDegrees = -135;
 
@@ -43,8 +43,8 @@ const arcPath = (
 };
 
 /**
- * Turn-to-set analog control: bass/treble, setpoints, gain.
- * Drag around the centre; works with touch, mouse and pen.
+ * Analog control that you turn to set a value: bass/treble, setpoints, gain.
+ * Drag around the center. It operates with touch, mouse and pen.
  */
 export function CrRotaryKnob({
   join,
@@ -78,7 +78,7 @@ export function CrRotaryKnob({
     const box = svgElement.current!.getBoundingClientRect();
     const deltaX = event.clientX - (box.left + box.width / 2);
     const deltaY = event.clientY - (box.top + box.height / 2);
-    // 0° = up, clockwise positive, like the arc
+    // 0° = up, clockwise is positive, the same as the arc
     let degrees = (Math.atan2(deltaX, -deltaY) * 180) / Math.PI;
     degrees = Math.min(135, Math.max(-135, degrees));
     const rawValue =

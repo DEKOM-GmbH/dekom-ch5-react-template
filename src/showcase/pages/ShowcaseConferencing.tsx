@@ -16,7 +16,7 @@ import { showcaseJoinMap } from "../showcaseJoins";
 const { conferencing } = showcaseJoinMap;
 const dialKeys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"];
 
-/** Number is typed locally; only "Anrufen" sends it (serial) and pulses dial */
+/** The user types the number on the panel. Only "Anrufen" sends it (serial) and pulses dial. */
 function DialPad() {
   const [number, setNumber] = useState("");
   const isInCall = useDigitalJoin(conferencing.inCall).value;

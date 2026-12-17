@@ -1,5 +1,5 @@
-// What the fake processor does in `npm run dev:emu`.
-// Written against the same joinMap as the UI, so a renamed join can't drift apart.
+// The behavior of the simulated processor in `npm run dev:emu`.
+// It uses the same joinMap as the UI. Thus, if you change the name of a join, the two stay the same.
 import type {
   IEmulatorAction,
   IEmulatorCue,
@@ -47,14 +47,14 @@ const {
   admin,
 } = joinMap;
 
-/** Emulator-only signals that finish slow work after a delay */
+/** Signals that only the emulator uses. They complete slow work after a delay. */
 const startupFinished = digitalJoin("emulator.startupFinished");
 const shuttingDown = digitalJoin("emulator.shuttingDown");
 const shutdownFinished = digitalJoin("emulator.shutdownFinished");
 const startupDurationMs = 3000;
 const shutdownDurationMs = 2000;
 
-/** The processor shows a page by setting the analog page join */
+/** The processor sets the analog page join to show a page */
 const showPage = (pageNumber: number) =>
   setAnalog(system.currentPage, pageNumber);
 
@@ -62,7 +62,7 @@ const sourceNames = ["Laptop HDMI", "ClickShare", "Raum-PC", "Media-Player"];
 const sourceHasSignal = [true, true, false, true];
 const microphoneNames = ["Decke", "Funk 1", "Funk 2", "Pult"];
 
-/** Display on: feedback high, warm-up runs for 3 seconds */
+/** Display on: the feedback is high, and the warm-up runs for 3 seconds */
 const switchDisplayOn: IEmulatorAction[] = [
   setDigital(presentation.displayOn, true),
   ...rampAnalog(presentation.displayWarmup, {
@@ -80,7 +80,7 @@ const switchDisplayOff: IEmulatorAction[] = [
 ];
 
 const powerCues: IEmulatorCue[] = [
-  // "System einschalten": loading page, progress runs for 3 seconds
+  // "System einschalten": shows the loading page. The progress runs for 3 seconds.
   onPress(power.start, [
     showPage(pageNumbers.loading),
     setDigital(power.starting, true),
@@ -90,7 +90,7 @@ const powerCues: IEmulatorCue[] = [
       durationMs: startupDurationMs,
     }),
   ]),
-  // Start-up done: display on, first source, first main page
+  // Start-up is complete: display on, first source, first main page
   onPress(startupFinished, [
     setDigital(power.starting, false),
     setAnalog(power.startupProgress, 0),
@@ -99,7 +99,7 @@ const powerCues: IEmulatorCue[] = [
     setSerial(presentation.activeSourceName, sourceNames[0]),
     showPage(pageNumbers.presentation),
   ]),
-  // Shutdown confirmed: shutdown page, everything off, then the start page
+  // The user confirmed the shutdown: shutdown page, all devices off, then the start page
   onPress(power.shutdown, [
     showPage(pageNumbers.shutdown),
     setDigital(shuttingDown, true),
@@ -119,7 +119,7 @@ const navigationCues: IEmulatorCue[] = [
 ];
 
 const presentationCues: IEmulatorCue[] = [
-  // A source switches the display on, like most real rooms do
+  // A source switches the display on. Most real rooms do this.
   ...presentation.sources.map((sourceJoin, index) =>
     onPress(sourceJoin, [
       selectOneDigital(sourceJoin, presentation.sources),
@@ -157,7 +157,7 @@ const audioCues: IEmulatorCue[] = [
 ];
 
 export const emulatorScenario: IEmulatorScenario = {
-  // Processor state right after boot: program running, start page
+  // The processor state immediately after boot: the program runs, start page
   onStart: [
     startDigital(system.processorReady, true),
     startAnalog(system.currentPage, pageNumbers.start),
@@ -188,12 +188,12 @@ export const emulatorScenario: IEmulatorScenario = {
 };
 
 /**
- * Start states for development, laid over onStart. Pick one in your own
- * .env.local, e.g. VITE_EMULATOR_PRESET=running, so you land where you work.
- * Multi-room jobs can add one preset per room or site here.
+ * Start states for development. They override onStart. Select one in your own
+ * .env.local, for example VITE_EMULATOR_PRESET=running. Thus, the UI starts on the page that you work on.
+ * For jobs with two or more rooms, add one preset for each room or site here.
  */
 export const emulatorStartPresets: Record<string, TScenarioOnStart[]> = {
-  // System already on: skip the start page and the loading time
+  // The system is already on: skips the start page and the loading time
   running: [
     startAnalog(system.currentPage, pageNumbers.presentation),
     startDigital(presentation.displayOn, true),
@@ -201,7 +201,7 @@ export const emulatorStartPresets: Record<string, TScenarioOnStart[]> = {
     startDigital(presentation.sources[0], true),
     startSerial(presentation.activeSourceName, sourceNames[0]),
   ],
-  // Straight to the admin pages
+  // Opens the admin pages directly
   admin: [startAnalog(system.currentPage, pageNumbers.admin)],
 };
 
@@ -219,7 +219,7 @@ export const emulatorDelayedEvents: DelayedEvent[] = [
   ...showcaseDelayedEvents, // showcase
 ];
 
-/** A lively microphone level that drops to zero while the channel is muted */
+/** A microphone level that changes continuously. It goes to zero while the channel is muted. */
 const microphoneLevel = (index: number) => (tick: number) => {
   const isMuted =
     readEmulatorState("digital", microphones.mutes[index]) ||
