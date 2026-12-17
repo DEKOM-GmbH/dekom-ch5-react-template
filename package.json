@@ -24,6 +24,7 @@
     "preview": "vite preview",
     "deploy": "node scripts/deploy.mjs",
     "smoke": "node scripts/smoke-test.mjs",
+    "smoke:build": "npm run build:emu && node scripts/smoke-test.mjs --build",
     "joins": "node scripts/export-joins.mjs",
     "sync-core": "node scripts/sync-core.mjs",
     "prepare": "simple-git-hooks",
