@@ -2,6 +2,7 @@
 // The processor sets the number. The panel only follows it.
 // DEKOM convention: 10 start, 15 loading, 99 shutdown, 100-400 main pages, 1000+ admin.
 import {
+  Camera01Icon,
   ComputerScreenShareIcon,
   InformationCircleIcon,
   Mic01Icon,
@@ -9,6 +10,7 @@ import {
 import { definePageRoutes } from "./core/router";
 import { joinMap } from "./joins";
 import PageAdmin from "./pages/PageAdmin";
+import PageCamera from "./pages/PageCamera";
 import PageLoading from "./pages/PageLoading";
 import PageMicrophones from "./pages/PageMicrophones";
 import PagePresentation from "./pages/PagePresentation";
@@ -22,6 +24,7 @@ export const pageNumbers = {
   shutdown: 99,
   presentation: 100,
   microphones: 200,
+  camera: 300,
   admin: 1000,
 } as const;
 
@@ -59,6 +62,17 @@ export const pageRoutes = definePageRoutes([
     },
   },
   ...showcaseRoutes.afterPresentation, // showcase
+  {
+    pageNumber: pageNumbers.camera,
+    path: "/main/camera",
+    layout: "main",
+    page: PageCamera,
+    navigation: {
+      label: "Kamera",
+      requestJoin: joinMap.navigation.camera,
+      icon: Camera01Icon,
+    },
+  },
   {
     pageNumber: pageNumbers.microphones,
     path: "/main/microphones",

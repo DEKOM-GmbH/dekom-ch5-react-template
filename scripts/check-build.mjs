@@ -1,9 +1,10 @@
-// Stops the build with an error if dist/ does not contain a file that the panel needs to start.
+// Stops the build with an error if the build folder does not contain a file that the panel needs to start.
 // This script runs after `vite build`. Thus, it finds a bad static copy before `npm run archive`.
+// Usage: node scripts/check-build.mjs [folder]. The default folder is dist.
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const distFolder = "dist";
+const distFolder = process.argv[2] ?? "dist";
 const requiredFiles = ["index.html", "index.js", "cr-com-lib.js"];
 
 const distFiles = existsSync(distFolder) ? readdirSync(distFolder) : [];
@@ -23,5 +24,5 @@ if (missingFiles.length > 0) {
 }
 
 console.log(
-  `✔ The build check passed. ${requiredFiles.join(", ")} and the WebXPanel worker are in dist/.`,
+  `✔ The build check passed. ${requiredFiles.join(", ")} and the WebXPanel worker are in ${join(distFolder, "/")}.`,
 );

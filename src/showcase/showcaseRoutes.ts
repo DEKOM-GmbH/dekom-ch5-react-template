@@ -33,7 +33,6 @@ import DemoAdminMedia from "./demoRoom/DemoAdminMedia";
 import DemoAdminRoomSetup from "./demoRoom/DemoAdminRoomSetup";
 import DemoAdminSimulation from "./demoRoom/DemoAdminSimulation";
 import DemoAdminVideoMatrix from "./demoRoom/DemoAdminVideoMatrix";
-import DemoCamera from "./demoRoom/DemoCamera";
 import DemoConference from "./demoRoom/DemoConference";
 import DemoRoom from "./demoRoom/DemoRoom";
 import ShowcaseAudio from "./pages/ShowcaseAudio";
@@ -152,8 +151,7 @@ export const showcaseSidebar = galleryPages.map((galleryPage, index) => ({
 }));
 
 export const demoPageNumbers = {
-  conference: 300,
-  camera: 400,
+  conference: 400,
   room: 500,
   roomSetup: 1100,
   mediaTechnology: 1200,
@@ -176,17 +174,6 @@ export const showcaseRoutes = {
         label: "Videokonferenz",
         requestJoin: demoNavigation.conference,
         icon: Video01Icon,
-      },
-    },
-    {
-      pageNumber: demoPageNumbers.camera,
-      path: "/main/camera",
-      layout: "main",
-      page: DemoCamera,
-      navigation: {
-        label: "Kamera",
-        requestJoin: demoNavigation.camera,
-        icon: Camera01Icon,
       },
     },
   ],

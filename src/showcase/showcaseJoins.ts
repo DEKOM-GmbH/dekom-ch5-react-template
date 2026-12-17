@@ -16,11 +16,10 @@ export const showcaseJoinMap = defineJoinMap({
 
   /**
    * Tabs of the demo room pages. The main tabs follow the DEKOM convention
-   * (21 and 22 are the pages of the template). The admin tabs are in the showcase range.
+   * (21 to 23 are the pages of the template). The admin tabs are in the showcase range.
    */
   demoNavigation: {
-    conference: digitalJoin(23),
-    camera: digitalJoin(24),
+    conference: digitalJoin(24),
     room: digitalJoin(25),
     roomSetup: digitalJoin(2971),
     mediaTechnology: digitalJoin(2972),
@@ -141,8 +140,6 @@ export const showcaseJoinMap = defineJoinMap({
     presetRecall: digitalJoinRange({ first: 2511, count: 6 }),
     presetSave: digitalJoinRange({ first: 2521, count: 6 }),
     tracking: digitalJoin(2531),
-    /** The camera that the controls move, interlocked */
-    select: digitalJoinRange({ first: 2541, count: 2 }),
     position: serialJoin(2501),
   },
 

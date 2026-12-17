@@ -117,6 +117,31 @@ export default function ShowcaseCamera() {
           className="font-mono text-sm text-stone-500"
         />
       </ShowcaseSection>
+
+      <ShowcaseSection
+        title="Ohne Mitte"
+        description="Nicht jede Kamera hat eine Grundstellung. Ohne Funktion bleibt die Mitte leer; per Join kann der Prozessor sie je Kamera ein- und ausblenden."
+        joins={{ Hoch: camera.up, Runter: camera.down }}
+        code={`<CrDirectionPad
+  upJoin={joinMap.camera.up}
+  downJoin={joinMap.camera.down}
+  leftJoin={joinMap.camera.left}
+  rightJoin={joinMap.camera.right}
+  centerJoin={joinMap.camera.home}
+  showCenterButton={false}            // fest aus
+  centerVisibleJoin={joinMap.camera.homeAvailable}  // oder vom Prozessor
+/>`}
+        bodyClassName="items-center"
+      >
+        <CrDirectionPad
+          upJoin={camera.up}
+          downJoin={camera.down}
+          leftJoin={camera.left}
+          rightJoin={camera.right}
+          centerJoin={camera.home}
+          showCenterButton={false}
+        />
+      </ShowcaseSection>
     </ShowcasePage>
   );
 }

@@ -45,6 +45,20 @@ export const strings = {
     signal: "Signal",
     noSignal: "Kein Signal",
   },
+  cameraPage: {
+    camera: "Kamera",
+    trackingOn:
+      "Sprecherverfolgung ist an: die Kamera folgt der Person, die spricht.",
+    trackingOff:
+      "Die Steuerung bewegt die Kamera, die gerade im Meeting zu sehen ist.",
+    followSpeaker: "Sprecher folgen",
+    zoom: "ZOOM",
+    zoomIn: "Zoom hinein",
+    zoomOut: "Zoom heraus",
+    home: "Grundstellung",
+    presets: "Positionen",
+    presetHint: "Halten speichert die Position",
+  },
   microphonesPage: {
     title: "Mikrofone",
     room: "Raum",
