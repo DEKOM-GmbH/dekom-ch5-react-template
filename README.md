@@ -2,7 +2,7 @@
 
 The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel project. Built with React, Vite, TypeScript, HeroUI and Tailwind CSS. No Construct involved.
 
-> This template is being rebuilt in phases. Done: toolchain, core (joins, components, overlays, XPanel environments), analog page router, showcase (demo room and gallery), emulator, dev and deploy tooling. Next: sharing the core across projects. <!-- showcase -->
+> This template is being rebuilt in phases. Done: toolchain, core (joins, components, overlays, XPanel environments), analog page router, showcase (demo room and gallery), emulator, dev and deploy tooling, sharing the core with projects (`npm run sync-core`). Next: moving the first live project onto it. <!-- showcase -->
 
 ## Requirements
 
@@ -39,6 +39,7 @@ The starting point for every DEKOM Crestron HTML5 (CH5) touch panel and XPanel p
 | `npm run deploy`    | Uploads the archive to the devices in `deploy.config.js`                                 |
 | `npm run smoke`     | Opens every page once in the emulator (headless Chromium) and reports errors             |
 | `npm run joins`     | Writes `archive/join-list.csv` from `src/joins.ts` for the processor programmer          |
+| `npm run sync-core` | Updates `src/core/` and the shared scripts from the template (see below)                 |
 | `npm run format`    | Formats everything with Prettier                                                         |
 
 ## From clone to panel
@@ -75,6 +76,7 @@ Everything that changes from job to job lives in these files and in `src/pages/`
 | `src/strings.ts`          | All UI text (German)                                                                  |
 | `src/emulatorScenario.ts` | What the fake processor does in `npm run dev:emu`                                     |
 | `deploy.config.js`        | Panels and XPanel to deploy to, with their logins (never bundled)                     |
+| `core.lock.json`          | Which template commit `src/core/` came from, written by `npm run sync-core`           |
 
 ### Joins
 
@@ -193,6 +195,30 @@ npm run new-project -- --name af12345_kunde-raum
 This deletes `src/showcase/`, removes every line marked `// showcase` (and `showcase:start` / `showcase:end` blocks, like this README section), sets the package name used for the archive and deploy files, and formats the result. Run it once, on a clean working tree.
 
 <!-- showcase:end -->
+
+## Keeping core up to date in a project
+
+`src/core/` and the shared scripts (`compile`, `deploy`, `smoke-test`, `export-joins`, `check-build`, `sync-core`) are the same in every project and come from this template. Project files (`src/config.ts`, `joins.ts`, `routes.ts`, `strings.ts`, `pages/`, `emulatorScenario.ts`, `deploy.config.js`, `tailwind.config.js`) are never touched.
+
+| Command                                                   | What it does                                                       |
+| --------------------------------------------------------- | ------------------------------------------------------------------ |
+| `npm run sync-core`                                       | Takes core from the latest `core-v*` tag of the template on GitHub |
+| `npm run sync-core -- --ref claude/main`                  | From a branch, tag or commit instead                               |
+| `npm run sync-core -- --from ../dekom-ch5-react-template` | From a local template folder (offline, or while working on core)   |
+| `npm run sync-core -- --check`                            | Only reports: how far behind, which core changes, edited locally?  |
+| `npm run sync-core -- --force`                            | Replaces core even where it was edited in the project              |
+| `npm run sync-core -- --keep-dependencies`                | Leaves the package versions in `package.json` alone                |
+
+How it works:
+
+1. `core.lock.json` in the project holds the template ref and commit it came from and a hash of every shared file. `npm run new-project` writes the first one.
+2. If a shared file was edited, deleted or added in the project, the sync lists it and stops. Fix core in the template instead, so every project gets the fix; `--force` overwrites.
+3. The template is fetched with your normal git login (a blobless clone into a temp folder), then `src/core/` and the shared scripts are replaced.
+4. Package versions from the template are applied (HeroUI, CrComLib, React, Vite, ...), and the shared `package.json` scripts are updated.
+5. The lock is rewritten and the template's commits that touched core since the last sync are printed.
+6. Then `npm install` if packages changed, `npm run compile`, and commit core, scripts, `package.json` and `core.lock.json` together, so the history shows which core every delivered build has.
+
+**Releasing core.** After a core change is merged here, tag it: `git tag core-v1.2.0 && git push origin core-v1.2.0`. Projects then pull a known state instead of whatever is on a branch.
 
 ## How the Crestron libraries get into the build
 
